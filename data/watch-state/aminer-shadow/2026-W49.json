@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "week": "2026-W49",
+  "items": [
+    {
+      "work_id": "doi:10.1007/s40870-019-00215-w",
+      "title": "Effects of Adiabatic Heating and Strain Rate on the Dynamic Response of a CoCrFeMnNi High-Entropy Alloy",
+      "doi": "10.1007/s40870-019-00215-w",
+      "url": "https://www.aminer.cn/pub/5db9268547c8f766461b1fd8",
+      "aminer_id": "5db9268547c8f766461b1fd8",
+      "venue": "Journal of dynamic behavior of materials",
+      "year": 2019
+    },
+    {
+      "work_id": "doi:10.1016/j.msea.2009.03.042",
+      "title": "Analysis of Adiabatic Heating and Its Influence on the Garofalo Equation Parameters of a High Nitrogen Steel",
+      "doi": "10.1016/j.msea.2009.03.042",
+      "url": "https://www.aminer.cn/pub/53e9a72eb7602d9703068414",
+      "aminer_id": "53e9a72eb7602d9703068414",
+      "venue": "MATERIALS SCIENCE AND ENGINEERING A-STRUCTURAL MATERIALS PROPERTIES MICROSTRUCTURE AND PROCESSING",
+      "year": 2009
+    },
+    {
+      "work_id": "doi:10.1016/j.actamat.2019.06.053",
+      "title": "Uncoupling the Effects of Strain Rate and Adiabatic Heating on Strain Induced Martensitic Phase Transformations in a Metastable Austenitic Steel",
+      "doi": "10.1016/j.actamat.2019.06.053",
+      "url": "https://www.aminer.cn/pub/5d9ed5b247c8f76646fd92f8",
+      "aminer_id": "5d9ed5b247c8f76646fd92f8",
+      "venue": "Acta Materialia",
+      "year": 2019
+    },
+    {
+      "work_id": "doi:10.1016/s1006-706x(15)60008-5",
+      "title": "Response Characteristics and Adiabatic Heating During High Strain Rate for Trip Steel and Dp Steel",
+      "doi": "10.1016/s1006-706x(15)60008-5",
+      "url": "https://www.aminer.cn/pub/56d91956dabfae2eee6ebc20",
+      "aminer_id": "56d91956dabfae2eee6ebc20",
+      "venue": "Journal of Iron and Steel Research International",
+      "year": 2015
+    },
+    {
+      "work_id": "aminer:5fc9ded3b0d046820d3fe757",
+      "title": "Effect of adiabatic heating in some processes of plastic deformation",
+      "doi": null,
+      "url": "https://www.aminer.cn/pub/5fc9ded3b0d046820d3fe757",
+      "aminer_id": "5fc9ded3b0d046820d3fe757",
+      "venue": "IMPACT ENGINEERING AND APPLICATION, VOLS I AND II",
+      "year": 2001
+    },
+    {
+      "work_id": "doi:10.1016/s1468-6996(03)00063-9",
+      "title": "Cryogenic Fracture and Adiabatic Heating of Austenitic Stainless Steels for Superconducting Fusion Magnets",
+      "doi": "10.1016/s1468-6996(03)00063-9",
+      "url": "https://www.aminer.cn/pub/53e9b47cb7602d9703f7e1e6",
+      "aminer_id": "53e9b47cb7602d9703f7e1e6",
+      "venue": "Science and technology of advanced materials",
+      "year": 2003
+    },
+    {
+      "work_id": "doi:10.1016/j.ijsolstr.2021.111322",
+      "title": "Crystal Plasticity Modeling of Transformation Plasticity and Adiabatic Heating Effects of Metastable Austenitic Stainless Steels",
+      "doi": "10.1016/j.ijsolstr.2021.111322",
+      "url": "https://www.aminer.cn/pub/61c9ee395244ab9dcbdac9b5",
+      "aminer_id": "61c9ee395244ab9dcbdac9b5",
+      "venue": "INTERNATIONAL JOURNAL OF SOLIDS AND STRUCTURES",
+      "year": 2022
+    },
+    {
+      "work_id": "doi:10.1016/j.msea.2023.144659",
+      "title": "Effects of Strain Rate and Adiabatic Heating on Mechanical Behavior of Medium Manganese Q&P Steels",
+      "doi": "10.1016/j.msea.2023.144659",
+      "url": "https://www.aminer.cn/pub/6439080ed6db87a14625b660",
+      "aminer_id": "6439080ed6db87a14625b660",
+      "venue": "MATERIALS SCIENCE AND ENGINEERING A-STRUCTURAL MATERIALS PROPERTIES MICROSTRUCTURE AND PROCESSING",
+      "year": 2023
+    },
+    {
+      "work_id": "doi:10.1016/0022-5096(63)90050-4",
+      "title": "The Dynamic Compression Testing of Solids by the Method of the Split Hopkinson Pressure Bar",
+      "doi": "10.1016/0022-5096(63)90050-4",
+      "url": "https://www.aminer.cn/pub/53e9a122b7602d9702a1157d",
+      "aminer_id": "53e9a122b7602d9702a1157d",
+      "venue": "JOURNAL OF THE MECHANICS AND PHYSICS OF SOLIDS",
+      "year": 1963
+    },
+    {
+      "work_id": "doi:10.1007/bf02411056",
+      "title": "Pulse Shaping Techniques for Testing Brittle Materials with a Split Hopkinson Pressure Bar",
+      "doi": "10.1007/bf02411056",
+      "url": "https://www.aminer.cn/pub/53e99d0cb7602d97025c1c13",
+      "aminer_id": "53e99d0cb7602d97025c1c13",
+      "venue": "Experimental Mechanics",
+      "year": 2002
+    },
+    {
+      "work_id": "doi:10.1007/bf02331109",
+      "title": "A Split Hopkinson Bar Technique for Low-Impedance Materials",
+      "doi": "10.1007/bf02331109",
+      "url": "https://www.aminer.cn/pub/53e9b903b7602d97044e6765",
+      "aminer_id": "53e9b903b7602d97044e6765",
+      "venue": "Experimental Mechanics",
+      "year": 1999
+    },
+    {
+      "work_id": "doi:10.1016/s0020-7683(02)00526-7",
+      "title": "About the Dynamic Strength Enhancement of Concrete-Like Materials in a Split Hopkinson Pressure Bar Test",
+      "doi": "10.1016/s0020-7683(02)00526-7",
+      "url": "https://www.aminer.cn/pub/5faef92fd4150a363cae23cb",
+      "aminer_id": "5faef92fd4150a363cae23cb",
+      "venue": "INTERNATIONAL JOURNAL OF SOLIDS AND STRUCTURES",
+      "year": 2003
+    }
+  ]
+}
