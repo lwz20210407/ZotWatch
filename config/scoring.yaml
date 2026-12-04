@@ -189,7 +189,36 @@ research_priorities:
          "low-power remelting process", "低功率重熔工艺",
          "formability-performance trade-off", "nano-precipitation", "nanodispersions",
          "microstructural insights", "microstructure-controlled nanoscale deformation",
+         "hierarchical α microstructure", "hardness toughness trade-off",
+         "post processing microstructure tensile property relationship",
          "加工图", "工艺窗口优化", "纳米析出"]
+  - name: "异种材料界面组织"
+    multiplier: 0.55
+    match_fields: title
+    unless_title_terms: *mechanics_method_title
+    required_groups:
+      - ["interface formation and evolution", "界面形成与演变"]
+      - ["multimaterial structure", "multi material structure", "多材料结构"]
+  - name: "原子尺度氢致开裂"
+    multiplier: 0.55
+    match_fields: title
+    required_groups:
+      - ["hydrogen", "氢致"]
+      - ["crack propagation", "crack growth", "裂纹扩展"]
+      - ["atomic scale", "atomistic scale", "原子尺度"]
+  - name: "蠕变松弛与断裂"
+    multiplier: 0.55
+    match_fields: title
+    unless_title_terms: ["high strain rate", "dynamic loading", "stress triaxiality", "triaxiality", "Lode", "高应变率", "动态加载", "应力三轴度"]
+    required_groups:
+      - ["creep relaxation", "蠕变松弛"]
+      - ["fracture", "断裂"]
+  - name: "疲劳寿命预测"
+    multiplier: 0.55
+    match_fields: title
+    unless_title_terms: *mechanics_method_title
+    required_groups:
+      - ["fatigue life prediction", "疲劳寿命预测"]
   # #36: a component-level torsional capacity check can mention fracture in the
   # abstract without studying the material's fracture response or failure model.
   - name: "构件承载能力评估"
