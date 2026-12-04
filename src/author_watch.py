@@ -112,7 +112,8 @@ def author_news(works: List[RankedWork], config: AuthorWatchConfig) -> List[Rank
         return []
     candidates = [w for w in works if w.extra.get("watched_authors")
                   and not w.extra.get("semantic_gate_failed")
-                  and not w.extra.get("feedback_suppressed") and not w.extra.get("feedback_read")]
+                  and not w.extra.get("feedback_suppressed") and not w.extra.get("feedback_read")
+                  and not (w.label == "ignore" and w.extra.get("priority_multiplier", 1.0) <= 0.55)]
     candidates.sort(key=lambda w: (w.published.timestamp() if w.published else 0, w.score), reverse=True)
     seen, result = set(), []
     for work in candidates:

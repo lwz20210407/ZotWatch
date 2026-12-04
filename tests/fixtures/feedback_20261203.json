@@ -1,0 +1,117 @@
+[
+  {
+    "issue": 41,
+    "title": "Hierarchical α microstructures enable enhanced fracture toughness through regulation of plastic strain localization in additive manufacturing titanium alloy",
+    "abstract": "",
+    "feedback": {
+      "doi": "10.1016/j.msea.2026.151506",
+      "rating": "irrelevant",
+      "facets": [
+        "ductile_fracture"
+      ]
+    },
+    "previous_score": 0.74,
+    "previous_multiplier": 1
+  },
+  {
+    "issue": 42,
+    "title": "Revealing Global Strain Rate Sensitivity and Interphase Stress–Strain Partitioning in Dual-Phase High-Strength Steels via Crystal Plasticity Finite Element Method",
+    "abstract": "",
+    "feedback": {
+      "doi": "10.1007/s11661-026-08447-x",
+      "rating": "irrelevant",
+      "facets": [
+        "strain_rate",
+        "other_metals"
+      ]
+    },
+    "previous_score": 0.59,
+    "previous_multiplier": 0.85
+  },
+  {
+    "issue": 43,
+    "title": "Interface formation and evolution in a multimaterial structure of commercial Cu-based metallic glass and Ti6Al4V fabricated by laser powder bed fusion",
+    "abstract": "Engineered multimaterials offer an effective strategy for combining complementary material properties within a single component. In particular, integrating bulk metallic glasses (BMGs) with crystalline alloys offers the potential to combine the high strength, hardness, wear resistance and corrosion resistance of BMGs with the toughness and structural reliability of crystalline alloys. Since the interfacial microstructure governs the mechanical integrity and functional performance of such multimaterials, understanding its evolution is essential. Despite recent advances, the formation and evolution of crystalline–amorphous interfaces produced by laser powder bed fusion (L-PBF) remain insufficiently understood. In this work, a commercial Cu-based BMG (AMLOY-CU01) was deposited by L-PBF onto a previously manufactured Ti6Al4V (Ti64) substrate using eight sets of processing parameters. Microstructural characterization revealed a continuous BMG–Ti64 interface with a mean fusion zone thickness ranging from approximately 110 to 188 μm, depending on the processing conditions. Elemental redistribution was predominantly observed within the fusion zone, while the deposited BMG retained its amorphous structure and the Ti64 remained predominantly α-Ti with limited β-Ti formation near the interface. Cracking was the dominant defect and occurred primarily within the BMG adjacent to the interface. The crack area fraction and crack density ranged from 0.2 to 3.1% and from 0.56 to 7.29 mm -1 , respectively, depending on the processing conditions. Nevertheless, crack arrest, crack deflection and local crack-tip blunting were frequently observed within the fusion zone, while extensive crack propagation into the Ti64 was rarely observed. Nanoindentation mapping of a selected sample revealed a gradual transition in local mechanical properties across the interface, with hardness increasing from 4.6 ± 0.1 GPa in Ti64 to 7.4 ± 0.1 GPa in the BMG and intermediate values within the fusion zone. Overall, direct L-PBF fabrication of Cu-based BMG–Ti64 multimaterials is feasible and produces a continuous interface with localized chemical mixing, phase evolution, gradual mechanical property transitions, and crack-arrest behaviour.",
+    "feedback": {
+      "doi": "10.1016/j.jallcom.2026.192834",
+      "rating": "irrelevant",
+      "facets": [
+        "lpbf_tc4"
+      ]
+    },
+    "previous_score": 0.58,
+    "previous_multiplier": 0.9
+  },
+  {
+    "issue": 44,
+    "title": "To crack, or not to crack: How hydrogen can favor crack propagation in iron at the atomic scale",
+    "abstract": "Steel is a key structural material because of its considerable strength and ductility. However, when exposed to hydrogen, it embrittles. Mechanistic understanding of the origin of hydrogen embrittlement is hampered by the lack of reliable interatomic potentials. Here, we perform molecular dynamics simulations of crack propagation after having developed an efficient yet density-functional-theory-accurate machine-learning potential. Simulations based on our potential reveal that in the absence of H, iron is intrinsically ductile at finite temperatures (crack-tip blunting). By contrast, part-per-million hydrogen concentrations can switch the crack-tip behavior to brittle propagation. Detailed analysis of our atomistic results reveals that the combination of fast short-range hydrogen diffusion and diminished surface energy is at the origin of embrittlement, when the crack tip is in thermodynamic equilibrium with the bulk. Our results set the stage for a modified Griffith’s criterion for hydrogen-induced brittle fracture, which captures the simulations and can be used to assess embrittlement in iron-based alloys.",
+    "feedback": {
+      "doi": "10.1016/j.scriptamat.2026.117699",
+      "rating": "irrelevant",
+      "facets": []
+    },
+    "previous_score": 0.57,
+    "previous_multiplier": 0.9
+  },
+  {
+    "issue": 45,
+    "title": "Fracture and creep as a single constitutive problem: strength-based phase-field modelling of nucleation, propagation and creep relaxation",
+    "abstract": "Materials such as ice and high-temperature alloys creep under sustained loading while also developing fractures, and whether this leads to gradual deformation or sudden failure depends on how the two mechanisms interact. While traditional phase-field fracture models can describe such materials, the coupling between creep and fracture depends on constitutive choices and the material strength cannot be prescribed independently of the fracture energy and regularisation length. This paper presents a cohesive phase-field formulation in which power-law creep strains and fracture eigenstrains are internal variables of a single material model, capturing both strength-based crack nucleation, dissipation-based propagation, and bulk creep deformation. Fracture nucleates once the stress reaches an explicit strength surface, with the phase-field governing the subsequent loss of cohesion, while the creep responds to the same stress state without additional degradation functions or creep-dependent fracture driving forces. Both are updated together by a local return-mapping scheme with a consistent tangent, so no global degrees of freedom are added to a standard phase-field implementation while also not placing any priority on either dissipation mechanism. Benchmark cases are used to demonstrate the mesh independence, as well as provide guidelines for the element size. These same cases also demonstrate the effects of the creep-fracture interactions, across a range of external loading rates. Using adaptive mesh refinement, application to two large-scale settings is presented, considering fragmentation of sea-ice and crevasse growth in glacial ice-cliffs, demonstrating the ability of the model to capture large-scale phenomena. The finite element code is openly available.",
+    "feedback": {
+      "doi": "10.48550/arxiv.2611.36140",
+      "rating": "irrelevant",
+      "facets": [
+        "temperature",
+        "umat_implementation"
+      ]
+    },
+    "previous_score": 0.57,
+    "previous_multiplier": 1
+  },
+  {
+    "issue": 46,
+    "title": "High‐Temperature Ti 2 AlNb Alloy Processed by Laser Powder Bed Fusion: Post‐Processing‐Microstructure‐Tensile Property Relationships",
+    "abstract": "Additive manufacturing (AM) of Ti 2 AlNb, a new generation titanium aluminide, offers great potential for complex lightweight aeroengine components, yet the causal chain linking post‐processing, defects, microstructures, and temperature‐dependent tensile performance remains poorly understood. Here, by optimized laser powder bed fusion (LPBF), a Ti 2 AlNb alloy with an ultra‐low porosity of 0.005% is developed, and its 650°C tensile strength is improved to 750 ± 10 MPa via post‐AM heat treatment (HT). Isothermal tensile tests up to 900°C are conducted on different post‐processed LPBF specimens along different building directions, and the roles of hot isostatic pressing (HIP) and HT are systematically investigated. Both treatments homogenize melt pool morphologies and stimulate precipitation of needle‐like O strengthening phase, whereas HIP eliminates AM‐induced defects to suppress porosity (0.002%), and HT triggers pore growth (0.012%) and pancake‐shaped defect formation. The as‐built alloy exhibits superior room‐temperature (RT) strength–ductility synergy but suffers severe intergranular embrittlement at 650°C. HIP favors elevated temperature ductility by mitigating defect‐driven stress concentration, whereas HT achieves prominent precipitation‐strengthening at the cost of damage tolerance. Temperature‐sensitive tensile anisotropy and fracture transitions arise from the competition among grain morphology, texture, interface strain incompatibility, and defects. This mechanistic framework establishes physics‐informed guidelines for tailoring LPBF Ti 2 AlNb for high‐temperature service.",
+    "feedback": {
+      "doi": "10.1002/rar2.70788",
+      "rating": "irrelevant",
+      "facets": [
+        "lpbf_tc4",
+        "temperature"
+      ]
+    },
+    "previous_score": 0.57,
+    "previous_multiplier": 0.85
+  },
+  {
+    "issue": 47,
+    "title": "Heat-treatment-induced hardness–toughness trade-off, anisotropy reduction and fracture-mode transition in direct metal laser sintering Ti6Al4V",
+    "abstract": "Direct Metal Laser Sintering (DMLS), considered here as a process-specific implementation of laser powder bed fusion (LPBF), produces Ti6Al4V with a fine acicular α′-type morphology, high hardness, residual stresses and orientation-dependent mechanical behaviour. This study quantified the effect of annealing temperature on the coupled evolution of microhardness, Charpy impact toughness, mechanical anisotropy and fracture morphology. Ti6Al4V ELI specimens were fabricated in XY and XZ orientations at a volumetric energy density of 127 J/mm³ and annealed at 650, 750, 850 or 950 °C for 2 h under argon. Mechanical response was evaluated by HV5 measurements (at least nine indentations per measurement plane), Charpy testing (n = 3 per heat-treatment condition and orientation), and SEM-based microstructural and fractographic assessment. At 950 °C, perpendicular-plane hardness decreased by 18.8% (401.7 ± 20.8 to 326.0 ± 5.6 HV5), whereas mean impact toughness increased by 266.8% (14.29 ± 2.50 to 52.41 ± 8.50 J/cm²). The hardness anisotropy coefficient decreased by 5.8%, from 1.078 to 1.015, and the impact-toughness anisotropy coefficient decreased by 26.2%, from 1.397 to 1.031. SEM observations showed a progressive transition from defect-sensitive quasi-brittle fracture toward predominantly ductile microvoid coalescence. Annealing at 850–950 °C therefore produced the most favourable balance between retained hardness, enhanced impact resistance, reduced orientation dependence and ductile fracture behaviour.",
+    "feedback": {
+      "doi": "10.12913/22998624/226877",
+      "rating": "irrelevant",
+      "facets": [
+        "lpbf_tc4",
+        "ductile_fracture"
+      ]
+    },
+    "previous_score": 0.56,
+    "previous_multiplier": 0.85
+  },
+  {
+    "issue": 48,
+    "title": "Numerical fatigue life prediction by adapting novel short-time evaluation procedures to microstructure-sensitive fatigue modeling",
+    "abstract": "Structures and components in a wide variety of industries must withstand cyclic loads over an extended period of time. If failure occurs due to material fatigue, far-reaching consequences may entail. Accordingly, knowledge of the material’s fatigue life is essential. Since determining the relevant material properties in terms of Wöhler or strain-life curves requires significant experimental effort, numerous studies in the literature focus on accelerated lifetime prediction using so-called short-time evaluation procedures. In this article, such short-time evaluation procedures are adapted for the first time to the numerical framework of microstructure-sensitive fatigue modeling. Micromechanically motivated fatigue indicator parameters calculated by a crystal plasticity motivated material model serve as the numerical surrogate of the material’s response, which is otherwise derived from experiments. By applying boundary conditions of a strain increase test to multiple statistically representative volume elements of the underlying microstructure, the incremental cyclic damage at each load level can be calculated from the fatigue indicator parameters. Using these damage values, virtual lifetimes can then be calculated based on the damage accumulation in analogy to Palmgren-Miner. The numerically determined fatigue lives, based on the two fatigue indicator parameters – accumulated plastic strain and strain energy density – show good agreement with experimental results. The material under investigation in this study is an austenitic stainless steel of grade AISI 347, often used in nuclear power plant components.",
+    "feedback": {
+      "doi": "10.1016/j.ijfatigue.2026.110076",
+      "rating": "irrelevant",
+      "facets": [
+        "damage_evolution",
+        "other_metals"
+      ]
+    },
+    "previous_score": 0.38,
+    "previous_multiplier": 0.7
+  }
+]
