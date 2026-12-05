@@ -345,13 +345,19 @@ class ContrastiveFeedbackScorer:
                 continue
 
             new_score = max(0.0, min(1.0, float(work.score) + delta))
-            label = (
-                "must_read"
-                if new_score >= thresholds.must_read
-                else "consider"
-                if new_score >= thresholds.consider
-                else "ignore"
-            )
+            # Contrastive adjustment never promotes a paper's label to a higher tier.
+            tier_rank = {"ignore": 0, "consider": 1, "must_read": 2}
+            if delta < 0:
+                cand_label = (
+                    "must_read"
+                    if new_score >= thresholds.must_read
+                    else "consider"
+                    if new_score >= thresholds.consider
+                    else "ignore"
+                )
+                label = cand_label if tier_rank.get(cand_label, 0) <= tier_rank.get(work.label, 0) else work.label
+            else:
+                label = work.label
             if work.extra.get("semantic_gate_failed") or work.extra.get("feedback_suppressed"):
                 label = "ignore"
             extra = {

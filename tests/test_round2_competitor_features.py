@@ -233,14 +233,28 @@ class Round2CompetitorFeatureTests(unittest.TestCase):
         self.assertAlmostEqual(m_rev["tier_weight"], 0.85)
         self.assertAlmostEqual(m_rev["completeness"], 0.82)
 
-    def test_contrastive_rocchio_penalizes_rejected_twins_and_protects_authoritative(self) -> None:
+    def test_contrastive_rocchio_default_off_and_opt_in_guards(self) -> None:
+        self.assertFalse(self.settings.research.contrastive_feedback_enabled)
+        self.assertFalse(self.settings.research.implicit_zotero_feedback)
+
         pos_vec = np.array([[1.0, 0.0, 0.0, 0.0]], dtype=np.float32)
         neg_vec = np.array([[0.0, 1.0, 0.0, 0.0], [0.05, 0.99, 0.0, 0.0]], dtype=np.float32)
         neg_meta = [
             {"doi": "10.1000/neg1", "title": "Pure EBSD grain growth without mechanics"},
             {"doi": "10.1000/neg2", "title": "Biomedical Ti coating corrosion"},
         ]
-        scorer = ContrastiveFeedbackScorer(pos_vec, neg_vec, neg_meta, self.settings)
+        # Default shipped settings leave scores untouched (respecting e39648b single-paper rule).
+        default_scorer = ContrastiveFeedbackScorer(pos_vec, neg_vec, neg_meta, self.settings)
+        sample = _make_ranked(identifier="s1", score=0.68, label="consider")
+        self.assertEqual(default_scorer.apply([sample], Mock(), self.settings.scoring.thresholds)[0].score, 0.68)
+
+        # Opt-in mode: penalizes twins, protects authoritative titles, and never promotes consider -> must_read.
+        opt_settings = self.settings.model_copy(deep=True)
+        opt_settings.research.contrastive_feedback_enabled = True
+        opt_settings.research.contrastive_neg_threshold = 0.58
+        opt_settings.research.contrastive_max_penalty = 0.12
+        opt_settings.research.contrastive_max_boost = 0.05
+        scorer = ContrastiveFeedbackScorer(pos_vec, neg_vec, neg_meta, opt_settings)
 
         off_topic_twin = _make_ranked(
             identifier="off",
@@ -273,12 +287,46 @@ class Round2CompetitorFeatureTests(unittest.TestCase):
             ],
             dtype=np.float32,
         )
-        out = {w.identifier: w for w in scorer.apply([off_topic_twin, auth_core, pos_aligned], fake_vec, self.settings.scoring.thresholds)}
+        out = {w.identifier: w for w in scorer.apply([off_topic_twin, auth_core, pos_aligned], fake_vec, opt_settings.scoring.thresholds)}
         self.assertLess(out["off"].score, 0.62)
         self.assertIn("nearest_negative_work", out["off"].extra)
         self.assertEqual(out["auth"].score, 0.75)  # authoritative core rule untouched
         self.assertGreater(out["pos"].score, 0.70)
-        self.assertEqual(out["pos"].label, "must_read")
+        self.assertEqual(out["pos"].label, "consider")  # never promotes label upward
+
+    def test_centered_implicit_feedback_and_budget_session_s2_caching(self) -> None:
+        from src.network_budget import BudgetSession
+        from src.research_features import FeedbackModel
+
+        imp_entries = [
+            FeedbackEntry(doi=f"10.1016/imp.{i}", rating="direct", facets=["other_metals", "stress_state"], origin="implicit")
+            for i in range(10)
+        ] + [
+            FeedbackEntry(doi="10.1016/imp.tc4", rating="direct", facets=["lpbf_tc4"], origin="implicit")
+        ]
+        fb = FeedbackModel(imp_entries, self.settings.research)
+        # Mean across all facets is zero (relative centering)
+        self.assertAlmostEqual(sum(fb.implicit_preferences.values()), 0.0, places=6)
+        # Implicit preference never promotes consider -> must_read
+        cand = _make_ranked(score=0.695, label="consider", extra={"primary_problem": "other_metals"})
+        adjusted = fb.apply([cand], self.settings.scoring.thresholds)[0]
+        self.assertGreater(adjusted.score, 0.70)
+        self.assertEqual(adjusted.label, "consider")
+
+        # BudgetSession caches and caps Semantic Scholar POST batch requests
+        with tempfile.TemporaryDirectory() as td:
+            net_cfg = self.settings.network.model_copy(update={"semanticscholar_max_requests": 1})
+            bs = BudgetSession(td, net_cfg)
+            mock_resp = Mock(status_code=200, headers={}, url="https://api.semanticscholar.org/graph/v1/paper/batch")
+            mock_resp.json.return_value = [{"externalIds": {"DOI": "10.1/a"}, "abstract": "Cached S2 abstract"}]
+            with patch("requests.Session.request", return_value=mock_resp) as super_req:
+                r1 = bs.post("https://api.semanticscholar.org/graph/v1/paper/batch", json={"ids": ["DOI:10.1/a"]})
+                self.assertEqual(r1.status_code, 200)
+                # Identical batch hits cache even after cap=1 is reached
+                r2 = bs.post("https://api.semanticscholar.org/graph/v1/paper/batch", json={"ids": ["DOI:10.1/a"]})
+                self.assertEqual(r2.json()[0]["abstract"], "Cached S2 abstract")
+                self.assertEqual(super_req.call_count, 1)
+                self.assertEqual(bs.cache_hits, 1)
 
     def test_co_citation_bridge_discovers_shared_unowned_upstream_paper(self) -> None:
         now = datetime.now(timezone.utc)

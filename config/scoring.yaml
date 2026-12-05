@@ -170,12 +170,10 @@ research_priorities:
          "gyroid", "laminated composite", "composite plate",
          "composite forming", "resistance heating",
          "material design", "materials design", "microstructural design", "microstructure design",
-         # 2026-12-05 结构性泛化补充：钛铝金属间化合物、块体非晶、异种连接与熔覆堆焊工艺
-         "Ti2AlNb", "Ti 2 AlNb", "TiAl", "titanium aluminide", "intermetallic",
-         "metallic glass", "bulk metallic glass", "BMG",
-         "dissimilar metal", "dissimilar alloy", "brazing", "laser cladding",
-         "wire arc additive", "WAAM", "friction stir",
-         "金属间化合物", "非晶合金", "异种金属", "钎焊", "激光熔覆", "搅拌摩擦"]
+         # 2026-12-05 补充（经全库 4,324 篇馆藏零误伤核对）：Ti2AlNb（#46）、钎焊与搅拌摩擦连接工艺
+         # 注：WAAM/激光熔覆/非晶合金/TiAl 在馆藏中存在动态本构、延性断裂与弹道冲击验证正样本，故不列入无条件降权。
+         "Ti2AlNb", "Ti 2 AlNb", "brazing", "friction stir",
+         "钎焊", "搅拌摩擦"]
   # #23–#34: title-level research-object signals, not bans on metals, AI or microscopy.
   # Method-focused titles exempt these demotions; an incidental FE mention does not.
   - name: "工艺或组织设计主导"
@@ -220,16 +218,16 @@ research_priorities:
   - name: "蠕变松弛与断裂"
     multiplier: 0.55
     match_fields: title
-    unless_title_terms: ["high strain rate", "dynamic loading", "stress triaxiality", "triaxiality", "Lode", "高应变率", "动态加载", "应力三轴度"]
+    unless_title_terms: ["high strain rate", "dynamic loading", "stress triaxiality", "triaxiality", "Lode", "ductile", "高应变率", "动态加载", "应力三轴度", "延性"]
     required_groups:
-      - ["creep relaxation", "creep crack", "creep-fatigue", "creep rupture", "蠕变松弛", "蠕变裂纹", "蠕变断裂"]
-      - ["fracture", "crack", "damage", "断裂", "裂纹", "损伤"]
+      - ["creep relaxation", "creep crack", "creep rupture", "蠕变松弛", "蠕变裂纹", "蠕变断裂"]
+      - ["fracture", "断裂"]
   - name: "疲劳寿命预测"
     multiplier: 0.55
     match_fields: title
     unless_title_terms: *mechanics_method_title
     required_groups:
-      - ["fatigue life prediction", "fatigue lifetime", "short-time evaluation",
+      - ["fatigue life prediction", "short-time evaluation",
          "fatigue indicator parameter", "疲劳寿命预测", "加速寿命预测"]
   # #36: a component-level load-capacity check can mention fracture in the
   # abstract without studying the material's fracture response or failure model.

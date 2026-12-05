@@ -38,6 +38,7 @@ class FeedbackEntry(BaseModel):
     scope: str = ""
     reason: Literal["", "off_topic", "wrong_material", "wrong_conditions", "already_known", "metadata_error", "useful_method"] = ""
     applicability: Literal["auto", "approve", "hold"] = "auto"
+    origin: Literal["explicit", "implicit"] = "explicit"
 
     @field_validator("doi")
     @classmethod
@@ -167,7 +168,7 @@ def implicit_zotero_feedback(library_items, sent_history, config, existing_entri
             continue
         facets = [f for f in facet_ids(item, config) if f in allowed][:20]
         try:
-            inferred.append(FeedbackEntry(doi=doi, rating="direct", facets=facets, reason="useful_method"))
+            inferred.append(FeedbackEntry(doi=doi, rating="direct", facets=facets, reason="useful_method", origin="implicit"))
             explicit_dois.add(doi)
         except ValueError:
             continue
@@ -196,27 +197,37 @@ class FeedbackModel:
         for entry in entries:
             if not entry.doi and entry.work_id in self.aliases:
                 entry = entry.model_copy(update={"doi": self.aliases[entry.work_id]})
-            self.entries[feedback_key(entry)] = entry
+            fkey = feedback_key(entry)
+            existing = self.entries.get(fkey)
+            if existing and getattr(existing, "origin", "explicit") == "explicit" and getattr(entry, "origin", "explicit") == "implicit":
+                continue
+            self.entries[fkey] = entry
         self.config = config
-        votes = defaultdict(list)
+        explicit_votes = defaultdict(list)
+        implicit_votes = defaultdict(list)
         for entry in self.entries.values():
             if entry.rating not in RATINGS:
                 continue
-            # "Not relevant" judges one paper, not a research direction. Until 2026-10-22 it
-            # voted -1 against every facet the paper touched, so ten clicks on peripheral
-            # papers (a gyroid lattice, a laminated Ti/Mg plate...) penalised the owner's
-            # core directions: lpbf_tc4 -0.048, ductile_fracture -0.027 on every paper --
-            # enough to drop a 0.73 TC4 paper below the 0.70 must-read line. The paper itself
-            # is still pushed down (apply()), and is never re-sent anyway; recurring
-            # off-topic patterns go into the demotion rules in config/scoring.yaml.
             if RATINGS[entry.rating] < 0:
                 continue
             if entry.reason in {"wrong_material", "wrong_conditions", "metadata_error", "already_known"}:
                 continue  # Retrieval/data errors do not mean disinterest in the whole research direction.
+            target_votes = implicit_votes if getattr(entry, "origin", "explicit") == "implicit" else explicit_votes
             for facet in ({entry.scope} if entry.scope else set(entry.facets)):
-                votes[facet].append(RATINGS[entry.rating])
-        # Two neutral pseudo-observations: a single click cannot dominate the profile.
-        self.preferences = {f: sum(v) / (len(v) + 2) for f, v in votes.items()}
+                target_votes[facet].append(RATINGS[entry.rating])
+        # Explicit clicks keep absolute pseudo-count smoothing; implicit Zotero saves (when opted in)
+        # are strictly mean-centered across all configured facets so they never inflate scores globally.
+        exp_prefs = {f: sum(v) / (len(v) + 2) for f, v in explicit_votes.items()}
+        imp_prefs: dict[str, float] = {}
+        if implicit_votes:
+            all_facet_ids = [f.id for f in getattr(config, "facets", [])] or list(implicit_votes.keys())
+            raw_imp = {f: sum(implicit_votes.get(f, ())) / (len(implicit_votes.get(f, ())) + 4) for f in all_facet_ids}
+            mean_imp = sum(raw_imp.values()) / max(len(raw_imp), 1)
+            imp_prefs = {f: raw_imp[f] - mean_imp for f in all_facet_ids if abs(raw_imp[f] - mean_imp) > 1e-9}
+        self.explicit_preferences = exp_prefs
+        self.implicit_preferences = imp_prefs
+        merged_keys = set(exp_prefs) | set(imp_prefs)
+        self.preferences = {k: max(-1.0, min(1.0, exp_prefs.get(k, 0.0) + imp_prefs.get(k, 0.0))) for k in merged_keys}
 
     def entry_for(self, doi, scope=""):
         doi = normalize_doi(doi)
@@ -234,6 +245,8 @@ class FeedbackModel:
     def reason_summary(self):
         counts = defaultdict(lambda: defaultdict(int))
         for entry in self.entries.values():
+            if getattr(entry, "origin", "explicit") != "explicit":
+                continue
             if entry.rating == "reset" or not entry.reason:
                 continue
             for facet in ([entry.scope] if entry.scope else entry.facets or ["unscoped"]):
@@ -241,7 +254,12 @@ class FeedbackModel:
         return {facet: dict(reasons) for facet, reasons in counts.items()}
 
     def is_positive(self, doi):
-        return any(e.doi == normalize_doi(doi) and e.rating in {"direct", "transferable", "mechanism"} for e in self.entries.values())
+        return any(
+            getattr(e, "origin", "explicit") == "explicit"
+            and e.doi == normalize_doi(doi)
+            and e.rating in {"direct", "transferable", "mechanism"}
+            for e in self.entries.values()
+        )
 
     def apply(self, works, thresholds):
         result = []
@@ -250,29 +268,38 @@ class FeedbackModel:
             primary = work.extra.get("primary_problem") or next(iter(facets), "")
             entry = self.entry_for_work(work, primary)
             global_entry = self.entry_for_work(work)
-            pref = self.preferences.get(primary, 0)
-            if entry and entry.rating in RATINGS and (not entry.facets or primary in entry.facets or entry.scope == primary):
+            has_explicit_entry = bool(entry and getattr(entry, "origin", "explicit") == "explicit")
+            has_explicit_global = bool(global_entry and getattr(global_entry, "origin", "explicit") == "explicit")
+            has_explicit_pref = primary in getattr(self, "explicit_preferences", {})
+
+            exp_pref = self.explicit_preferences.get(primary, 0.0)
+            if has_explicit_entry and entry.rating in RATINGS and (not entry.facets or primary in entry.facets or entry.scope == primary):
+                exp_pref = (exp_pref + RATINGS[entry.rating]) / 2
+            exp_delta = max(-1.0, min(1.0, exp_pref)) * self.config.feedback_max_adjustment
+            exp_score = max(0.0, min(1.0, work.score + exp_delta))
+
+            pref = self.preferences.get(primary, 0.0)
+            if has_explicit_entry and entry.rating in RATINGS and (not entry.facets or primary in entry.facets or entry.scope == primary):
                 pref = (pref + RATINGS[entry.rating]) / 2
-            delta = max(-1, min(1, pref)) * self.config.feedback_max_adjustment
-            # Clamped: the labels below are absolute thresholds calibrated against a
-            # [0,1] distribution, so an adjusted score of 1.08 does not mean "more than
-            # must_read", it means the threshold no longer describes anything.
+            delta = max(-1.0, min(1.0, pref)) * self.config.feedback_max_adjustment
             score = max(0.0, min(1.0, work.score + delta))
-            label = "must_read" if score >= thresholds.must_read else "consider" if score >= thresholds.consider else "ignore"
-            # Explicit GLOBAL feedback is a delivery decision for this paper, not
-            # a negative vote against every direction/material it mentions.
-            # Scoped dislikes stay scoped; reset/positive feedback clears the flag.
-            suppressed = bool(global_entry and global_entry.rating != "reset" and
+            # Per 2026-10-05 policy: implicit relative adjustments only reorder within a band;
+            # label transitions depend strictly on explicit-only score.
+            if has_explicit_entry or has_explicit_pref:
+                label = "must_read" if exp_score >= thresholds.must_read else "consider" if exp_score >= thresholds.consider else "ignore"
+            else:
+                label = work.label
+            suppressed = bool(has_explicit_global and global_entry.rating != "reset" and
                               (global_entry.rating == "irrelevant" or global_entry.applicability == "hold"))
             if work.extra.get("semantic_gate_failed") or suppressed:
                 label = "ignore"
             extra = {**work.extra, "research_facets": facets, "feedback_adjustment": delta,
-                     "feedback_reason": entry.reason if entry and entry.rating != "reset" else "",
-                     "feedback_applicability": entry.applicability if entry and entry.rating != "reset"
+                     "feedback_reason": entry.reason if has_explicit_entry and entry.rating != "reset" else "",
+                     "feedback_applicability": entry.applicability if has_explicit_entry and entry.rating != "reset"
                          and (not entry.scope or entry.scope in facets) else "auto",
-                     "feedback_read": bool(global_entry and global_entry.rating == "read"),
+                     "feedback_read": bool(has_explicit_global and global_entry.rating == "read"),
                      "feedback_suppressed": suppressed,
-                     "reading_state": global_entry.rating if global_entry and global_entry.rating in {"later", "reading", "read"} else ""}
+                     "reading_state": global_entry.rating if has_explicit_global and global_entry.rating in {"later", "reading", "read"} else ""}
             result.append(work.model_copy(update={"score": score, "label": label, "extra": extra}))
         return sorted(result, key=lambda w: w.score, reverse=True)
 

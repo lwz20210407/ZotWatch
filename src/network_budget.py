@@ -65,11 +65,15 @@ class BudgetSession(requests.Session):
 
     def request(self, method, url, **kwargs):
         host = urlparse(url).hostname
-        if host not in {"api.openalex.org", "api.crossref.org"} or method.upper() != "GET":
+        method_up = method.upper()
+        managed_get = host in {"api.openalex.org", "api.crossref.org", "api.semanticscholar.org", "www.ebi.ac.uk"} and method_up == "GET"
+        managed_s2_post = host == "api.semanticscholar.org" and method_up == "POST" and urlparse(url).path.rstrip("/").endswith("/paper/batch")
+        if not (managed_get or managed_s2_post):
             return super().request(method, url, **kwargs)
         params = dict(kwargs.get("params") or {})
         safe_params = {k: v for k, v in params.items() if k not in {"api_key", "mailto"}}
-        key = hashlib.sha256(json.dumps([url, safe_params], sort_keys=True).encode()).hexdigest()
+        json_body = kwargs.get("json") if managed_s2_post else None
+        key = hashlib.sha256(json.dumps([method_up, url, safe_params, json_body], sort_keys=True).encode()).hexdigest()
         cache = self.directory / (key + ".json")
         # Check cache before cooldown so already-retrieved pages remain usable.
         if cache.exists() and time.time() - cache.stat().st_mtime <= self.config.cache_hours * 3600:
@@ -82,7 +86,13 @@ class BudgetSession(requests.Session):
             return response
         if self.state.get("cooldowns", {}).get(host, 0) > time.time():
             raise DeferredRequest("Provider cooldown is active")
-        cap = self.config.openalex_max_requests if host == "api.openalex.org" else self.config.crossref_max_requests
+        caps = {
+            "api.openalex.org": self.config.openalex_max_requests,
+            "api.crossref.org": self.config.crossref_max_requests,
+            "api.semanticscholar.org": getattr(self.config, "semanticscholar_max_requests", 15),
+            "www.ebi.ac.uk": getattr(self.config, "europepmc_max_requests", 20),
+        }
+        cap = caps[host]
         if self.calls.get(host, 0) >= cap:
             raise DeferredRequest("Per-run provider request budget exhausted")
         if host == "api.openalex.org":

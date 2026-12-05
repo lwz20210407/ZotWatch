@@ -8,6 +8,8 @@ openalex_key_budget: 0.8
 # Was 160 when the keyless budget ($0.08/day) stopped the topic loop after ~40 searches.
 openalex_max_requests: 650
 crossref_max_requests: 300
+semanticscholar_max_requests: 15
+europepmc_max_requests: 20
 # Crossref is free but ~4-6 s a query; 55 queries/run covers all 194 queries within
 # ~3.5 weeks (~25 days), closing the >30-day rotation gap against window_days=30.
 topic_queries_per_run: 55

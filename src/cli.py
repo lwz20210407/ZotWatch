@@ -332,25 +332,32 @@ def _run_watch(
         recent = recent_delivery(recent, settings.sources.aminer)
     recent_keys = {work_key(w) for w in recent}
     now = datetime.now(timezone.utc)
-    classics = [w for w in ranked if work_key(w) not in recent_keys and (w.extra.get("referenced_by") or w.extra.get("co_cited_by_library"))
-                and not (aminer_live and aminer_only(w))
-                and w.published and w.published <= now and w.label != "ignore"
-                and w.similarity >= settings.citation_watch.min_similarity]
-    classics.sort(
-        key=lambda w: (
-            int(bool(w.extra.get("co_cited_by_library"))),
-            int(w.extra.get("co_citation_count") or 0),
-            float(w.score),
-        ),
-        reverse=True,
-    )
-    classic_cap = settings.citation_watch.max_classic_items + (
-        settings.citation_watch.co_citation_max_bridge_items
-        if getattr(settings.citation_watch, "co_citation_bridge_enabled", False)
-        and any(w.extra.get("co_cited_by_library") for w in classics)
-        else 0
-    )
-    classics = classics[:classic_cap] if settings.citation_watch.enabled else []
+    classics_pool = [w for w in ranked if work_key(w) not in recent_keys and (w.extra.get("referenced_by") or w.extra.get("co_cited_by_library"))
+                     and not (aminer_live and aminer_only(w))
+                     and w.published and w.published <= now and w.label != "ignore"
+                     and w.similarity >= settings.citation_watch.min_similarity]
+    if settings.citation_watch.enabled and settings.citation_watch.max_classic_items > 0:
+        total_classic_cap = settings.citation_watch.max_classic_items
+        bridge_pool = sorted(
+            [w for w in classics_pool if w.extra.get("co_cited_by_library")],
+            key=lambda w: (int(w.extra.get("co_citation_count") or 0), float(w.score)),
+            reverse=True,
+        )
+        seed_pool = sorted(
+            [w for w in classics_pool if not w.extra.get("co_cited_by_library")],
+            key=lambda w: float(w.score),
+            reverse=True,
+        )
+        bridge_quota = (
+            min(total_classic_cap, settings.citation_watch.co_citation_max_bridge_items)
+            if getattr(settings.citation_watch, "co_citation_bridge_enabled", False)
+            else 0
+        )
+        chosen_bridges = bridge_pool[:bridge_quota]
+        chosen_seeds = seed_pool[: max(0, total_classic_cap - len(chosen_bridges))]
+        classics = [*chosen_seeds, *chosen_bridges]
+    else:
+        classics = []
     for work in classics:
         work.extra["report_channel"] = "共被引桥梁与经典补漏" if work.extra.get("co_cited_by_library") else "经典文献补漏"
     classic_keys = {work_key(w) for w in classics}
@@ -468,7 +475,7 @@ def _run_watch(
                 persist_week(works, ledger, f"{iso[0]}-W{iso[1]:02d}")
                 # entries is a dict keyed by DOI/scope; iterating it yields the keys, which
                 # is how the scoreboard read every week as 0 labelled until review caught it.
-                diagnostics["aminer_trial"] = scoreboard(ledger, list(feedback.entries.values()))
+                diagnostics["aminer_trial"] = scoreboard(ledger, list(explicit_model.entries.values()))
                 return works
             aminer_trial = _optional("AMiner trial section", build_trial, [])
 

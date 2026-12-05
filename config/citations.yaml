@@ -6,12 +6,13 @@ dynamic_seed_count: 5
 max_classic_items: 5
 min_similarity: 0.40
 # ResearchRabbit / Inciteful 式「近半年新入库文献二跳共被引桥梁发现」：
-# 统计本地文库近 co_citation_recent_days 天新增论文的共同参考文献（>= co_citation_min_shared 篇共引且未入库）。
+# 统计本地文库近 co_citation_recent_days 天新增论文的共同参考文献（>= co_citation_min_shared 篇共引且未入库），
+# 与种子经典共享 max_classic_items=5 总名额（最多占 co_citation_max_bridge_items=2 席，不拉长周报、不挤占全部种子经典）。
 co_citation_bridge_enabled: true
 co_citation_recent_days: 180
 co_citation_min_shared: 3
 co_citation_max_library_seeds: 80
-co_citation_max_bridge_items: 6
+co_citation_max_bridge_items: 2
 # Diagnostic only since 2026-09-19: recorded in the report, no longer added to
 # the score. It used to be applied after the bounded weighted sum, pushing the
 # total past 1.0 and quietly rescaling the must_read/consider thresholds.
