@@ -223,8 +223,22 @@ class Round2CompetitorFeatureTests(unittest.TestCase):
             abstract="",
             collections=["BCTC82LT"],
         )
-        m_core = _item_neighbor_meta(core_item, self.settings.zotero.local)
-        m_rev = _item_neighbor_meta(review_short, self.settings.zotero.local)
+        # The shipped config is neutral: these weights lowered the score scale the
+        # thresholds were calibrated on (must_read 13 -> 3), see config/zotero.yaml.
+        shipped = self.settings.zotero.local
+        for item in (core_item, review_short):
+            meta = _item_neighbor_meta(item, shipped)
+            self.assertAlmostEqual(meta["tier_weight"], 1.0)
+            self.assertAlmostEqual(meta["completeness"], 1.0)
+
+        # The mechanism still works when explicitly opted in.
+        opted_in = shipped.model_copy(update={
+            "core_collection_weight": 1.25,
+            "broad_collection_weight": 0.85,
+            "missing_abstract_weight": 0.82,
+        })
+        m_core = _item_neighbor_meta(core_item, opted_in)
+        m_rev = _item_neighbor_meta(review_short, opted_in)
         self.assertEqual(m_core["key"], "CORE1234")
         self.assertTrue(m_core["is_core"])
         self.assertAlmostEqual(m_core["tier_weight"], 1.25)
