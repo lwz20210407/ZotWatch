@@ -44,7 +44,12 @@ local:
     - "LCDCEQKW"
     - "V77PANNG"
     - "6UKM99WG"
-  core_collection_weight: 1.25
+  # 1.0 = neutral. The 2026-12-05 values (core 1.25 / broad 0.85 / title-only 0.82)
+  # re-weighted every neighbour similarity and lowered the score scale the 0.70/0.52
+  # thresholds were calibrated on: must_read 13 (12-04, old code) -> 3 (12-05 dry
+  # run 47535934880), the same papers losing up to 0.048. Re-calibrate the thresholds
+  # before turning any of these back on.
+  core_collection_weight: 1.0
   # Broad review / textbook / pure-characterization collections mildly dampened in k-NN:
   #   BCTC82LT = 优秀综述, MJQNW4PW = 综述文章, G62JZLMW = 专著书籍, L26KRM9N = 材料微观表征
   broad_collection_keys:
@@ -52,5 +57,5 @@ local:
     - "MJQNW4PW"
     - "G62JZLMW"
     - "L26KRM9N"
-  broad_collection_weight: 0.85
-  missing_abstract_weight: 0.82
+  broad_collection_weight: 1.0
+  missing_abstract_weight: 1.0

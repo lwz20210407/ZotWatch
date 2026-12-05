@@ -34,22 +34,22 @@ lineage_max_requests: 40
 aminer_abstract_fill: false
 aminer_abstract_limit: 10
 aminer_abstract_budget_yuan: 0.20
-# 近期活跃焦点加权与 Zotero 隐式正反馈闭环（2026-12-05）：
-# 近 recent_profile_days 天新入库文献在构建各研究方向质心时赋予 recent_profile_weight 倍权重；
-# 曾被周报推送、事后被收入本地 Zotero 文库的论文自动记为隐式正反馈，激活查询偏好调度与种子提议。
-recent_profile_days: 180
-recent_profile_weight: 2.0
-implicit_zotero_feedback: true
+# 近期焦点与 Zotero 隐式反馈开关（默认关闭，遵循 2026-10-05 cbe2c19 与 2026-10-22 e39648b 约束）：
+# 批量导入周报到 Zotero 不等于逐篇精读认可，开启无中心化正反馈会整体抬高分数分布并挤占 p99 必读线；
+# 若未来手工开启 implicit_zotero_feedback，代码已强制按方向均值中心化、不放大质心权重、不改 label。
+recent_profile_days: 0
+recent_profile_weight: 1.0
+implicit_zotero_feedback: false
 # 二阶增强（2026-12-05）：
-# 1) 精排前免费多源摘要恢复（Semantic Scholar Batch + EuropePMC + OpenAlex），解决 Elsevier/Springer 空摘要盲评；
-# 2) Semantic Scholar 式正负原型 Rocchio 对比向量调整，利用已标不相关/已入库论文向量做语义级抑制与提振；
-# 3) Elicit/SciSpace 式力学本构与冲击结构化参数胶囊提取（材料工艺态、应变率、温度、应力状态、求解器与开源代码/数据徽章）。
+# 1) 精排前免费多源摘要恢复（Semantic Scholar Batch + OpenAlex + EuropePMC，统一经 BudgetSession 限流缓存）；
+# 2) Rocchio 近邻抑制默认关闭（遵循 e39648b「不相关只压低单篇，不连坐语义近邻」原则）；
+# 3) Elicit/SciSpace 式力学本构与冲击结构化参数胶囊提取。
 pre_rank_abstract_recovery: true
 pre_rank_abstract_limit: 80
-contrastive_feedback_enabled: true
-contrastive_max_penalty: 0.12
-contrastive_max_boost: 0.05
-contrastive_neg_threshold: 0.58
+contrastive_feedback_enabled: false
+contrastive_max_penalty: 0.08
+contrastive_max_boost: 0.0
+contrastive_neg_threshold: 0.85
 mechanics_cards_enabled: true
 
 # 方向划分依据本人 2026-09-19 给出的博士课题定义：

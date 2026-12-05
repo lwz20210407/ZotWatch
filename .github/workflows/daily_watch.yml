@@ -335,6 +335,12 @@ jobs:
             echo "::warning::No delivery history in the repository: first run, or it was removed. Historical repeats are possible this run."
           fi
 
+      # Keep this path list byte-identical to the save step below AND to the caches
+      # already on main: actions/cache versions a cache by its path list, so adding a
+      # path silently orphans every existing cache and the next run re-embeds ~1000
+      # candidates from scratch (SiliconFlow 429 -> crash, run 47533383696).
+      # New cache files get their own restore/save pair instead.
+      # The main fallback lets a branch dry run start warm instead of cold.
       - name: Restore discovery and candidate vectors
         if: env.RECOVER_RUN == ''
         uses: actions/cache/restore@v4
@@ -345,11 +351,22 @@ jobs:
             data/cache/entity-tracking
             data/cache/method-compare
             data/cache/aminer-abstracts
-            data/cache/free-abstracts.json
-            data/cache/feedback-texts.json
           key: candidate-v1-${{ github.ref_name }}-${{ steps.model.outputs.slug }}-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: |
             candidate-v1-${{ github.ref_name }}-${{ steps.model.outputs.slug }}-
+            candidate-v1-main-${{ steps.model.outputs.slug }}-
+
+      - name: Restore recovered abstracts and feedback texts
+        if: env.RECOVER_RUN == ''
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            data/cache/free-abstracts.json
+            data/cache/feedback-texts.json
+          key: abstracts-v1-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            abstracts-v1-${{ github.ref_name }}-
+            abstracts-v1-main-
 
       - name: Test topic matching and ranking
         if: env.RECOVER_RUN == ''
@@ -413,9 +430,16 @@ jobs:
             data/cache/entity-tracking
             data/cache/method-compare
             data/cache/aminer-abstracts
+          key: candidate-v1-${{ github.ref_name }}-${{ steps.model.outputs.slug }}-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - name: Save recovered abstracts and feedback texts even on failure
+        if: always() && env.RECOVER_RUN == ''
+        uses: actions/cache/save@v4
+        with:
+          path: |
             data/cache/free-abstracts.json
             data/cache/feedback-texts.json
-          key: candidate-v1-${{ github.ref_name }}-${{ steps.model.outputs.slug }}-${{ github.run_id }}-${{ github.run_attempt }}
+          key: abstracts-v1-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: Email digest
         id: email

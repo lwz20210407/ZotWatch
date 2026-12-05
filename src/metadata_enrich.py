@@ -74,9 +74,14 @@ def _priority_tuple(work: CandidateWork, settings: Settings, tracked_venues: set
     return (watched, int(mult >= 1.0) + in_venue, facets)
 
 
-def _s2_batch_recover(session: requests.Session, dois: List[str], timeout: float = 15.0) -> dict[str, dict]:
-    """Query Semantic Scholar's free batch endpoint for exact DOI matches."""
+def _s2_batch_recover(session: requests.Session, dois: List[str], timeout: float = 15.0) -> tuple[dict[str, dict], set[str]]:
+    """Query Semantic Scholar's free batch endpoint for exact DOI matches.
+
+    Returns `(recovered_map, checked_dois)` where `checked_dois` records chunks that
+    actually received HTTP 200 so transient 429/cooldowns never poison negative cache.
+    """
     recovered: dict[str, dict] = {}
+    checked: set[str] = set()
     for start in range(0, len(dois), 100):
         chunk = dois[start:start + 100]
         try:
@@ -95,6 +100,7 @@ def _s2_batch_recover(session: requests.Session, dois: List[str], timeout: float
         except (requests.RequestException, ValueError) as exc:
             logger.debug("Semantic Scholar batch recovery unavailable: %s", exc)
             break
+        checked.update(chunk)
         for requested_doi, row in zip(chunk, rows):
             if not isinstance(row, dict):
                 continue
@@ -111,7 +117,7 @@ def _s2_batch_recover(session: requests.Session, dois: List[str], timeout: float
                     "source": "Semantic Scholar",
                     "oa_pdf_url": oa_pdf,
                 }
-    return recovered
+    return recovered, checked
 
 
 def _openalex_batch_recover(session: requests.Session, dois: List[str], settings: Settings) -> dict[str, str]:
@@ -239,8 +245,9 @@ def recover_missing_abstracts(
 
         # 2. Semantic Scholar Graph Batch API (single POST per 100 DOIs).
         remaining = [d for d in target_dois if d not in resolved_map]
+        s2_checked: set[str] = set()
         if remaining:
-            s2_hits = _s2_batch_recover(http, remaining)
+            s2_hits, s2_checked = _s2_batch_recover(http, remaining)
             for d, payload in s2_hits.items():
                 if payload.get("abstract"):
                     resolved_map[d] = (payload["abstract"], payload["source"], payload.get("oa_pdf_url") or "")
@@ -262,7 +269,7 @@ def recover_missing_abstracts(
                 cache[doi] = {"abstract": ab, "source": src, "oa_pdf_url": oa_pdf, "ts": now}
                 if ab or oa_pdf:
                     updates_by_idx[idx] = (ab, src, oa_pdf)
-            else:
+            elif doi in s2_checked:
                 cache[doi] = {"abstract": "", "source": "", "oa_pdf_url": "", "ts": now}
         _save_abstract_cache(cpath, cache)
 
@@ -298,7 +305,7 @@ def enrich_ranked_works(works: Iterable[RankedWork], settings: Settings, session
         for w in works_list
         if not (w.abstract or "").strip() and w.doi and VALID_DOI_RE.match(norm_doi(w.doi))
     ]
-    s2_fallback = _s2_batch_recover(session, list(dict.fromkeys(missing_dois))) if missing_dois else {}
+    s2_fallback, _ = _s2_batch_recover(session, list(dict.fromkeys(missing_dois))) if missing_dois else ({}, set())
     still_missing = [d for d in dict.fromkeys(missing_dois) if not (s2_fallback.get(d) or {}).get("abstract")]
     epmc_fallback = _europepmc_recover(session, still_missing, max_items=10) if still_missing else {}
 

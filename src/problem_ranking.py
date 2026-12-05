@@ -39,6 +39,8 @@ def build_problem_profiles(items, vectors, config, feedback=()):
                        normalize_doi(item.doi) in {normalize_doi(d) for d in facet.seed_dois}) if explicit else facet.id in facet_ids(item, config)
             weight = _recency_item_weight(item, config, now)
             for entry in feedback:
+                if getattr(entry, "origin", "explicit") == "implicit":
+                    continue
                 if not entry.doi or normalize_doi(item.doi) != entry.doi or entry.rating in {"reset", "read", "later", "reading"}:
                     continue
                 if getattr(entry, "scope", "") not in {"", facet.id}:

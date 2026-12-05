@@ -365,7 +365,7 @@ class CitationWatchConfig(BaseModel):
     co_citation_recent_days: int = Field(180, ge=30, le=730)
     co_citation_min_shared: int = Field(3, ge=2, le=10)
     co_citation_max_library_seeds: int = Field(80, ge=10, le=300)
-    co_citation_max_bridge_items: int = Field(6, ge=0, le=20)
+    co_citation_max_bridge_items: int = Field(2, ge=0, le=20)
 
 
 class ResearchFacet(BaseModel):
@@ -442,15 +442,15 @@ class ResearchConfig(BaseModel):
     aminer_abstract_fill: bool = False
     aminer_abstract_limit: int = Field(10, ge=0, le=30)
     aminer_abstract_budget_yuan: float = Field(0.20, gt=0, le=1.0)
-    recent_profile_days: int = Field(180, ge=0, le=3650)
-    recent_profile_weight: float = Field(2.0, ge=1.0, le=5.0)
-    implicit_zotero_feedback: bool = True
+    recent_profile_days: int = Field(0, ge=0, le=3650)
+    recent_profile_weight: float = Field(1.0, ge=1.0, le=5.0)
+    implicit_zotero_feedback: bool = False
     pre_rank_abstract_recovery: bool = True
     pre_rank_abstract_limit: int = Field(80, ge=0, le=300)
-    contrastive_feedback_enabled: bool = True
-    contrastive_max_penalty: float = Field(0.12, ge=0.0, le=0.30)
-    contrastive_max_boost: float = Field(0.05, ge=0.0, le=0.15)
-    contrastive_neg_threshold: float = Field(0.58, ge=0.3, le=0.95)
+    contrastive_feedback_enabled: bool = False
+    contrastive_max_penalty: float = Field(0.08, ge=0.0, le=0.30)
+    contrastive_max_boost: float = Field(0.0, ge=0.0, le=0.15)
+    contrastive_neg_threshold: float = Field(0.85, ge=0.3, le=0.98)
     mechanics_cards_enabled: bool = True
 
 
@@ -459,6 +459,8 @@ class NetworkConfig(BaseModel):
     openalex_key_budget: float = Field(0.8, ge=0, le=1)
     openalex_max_requests: int = Field(160, ge=1, le=1000)
     crossref_max_requests: int = Field(180, ge=1, le=1000)
+    semanticscholar_max_requests: int = Field(15, ge=1, le=200)
+    europepmc_max_requests: int = Field(20, ge=1, le=200)
     topic_queries_per_run: int = Field(40, ge=1, le=200)
     entities_per_run: int = Field(6, ge=1, le=20)
     # 0 = use topic_queries_per_run. Only worth raising with OPENALEX_API_KEY set; without

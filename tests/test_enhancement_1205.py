@@ -135,7 +135,7 @@ class ProfilePurificationAndFeedbackTests(unittest.TestCase):
             self.assertEqual(set(kept), {"K_SHARED"})
             self.assertEqual(kept["K_SHARED"].raw["data"]["dateAdded"], "2026-11-24 12:00:00")
 
-    def test_recent_items_shift_facet_centroid_toward_active_focus(self) -> None:
+    def test_recent_items_shift_facet_centroid_only_when_opted_in(self) -> None:
         now = datetime.now(timezone.utc)
         old_item = ZoteroItem(
             key="OLD", version=0, title="Ductile fracture criterion of steel",
@@ -146,7 +146,13 @@ class ProfilePurificationAndFeedbackTests(unittest.TestCase):
             raw={"data": {"dateAdded": (now - timedelta(days=10)).isoformat()}},
         )
         vectors = np.array([[1.0, 0.0], [0.0, 1.0]], dtype=np.float32)
-        profiles = build_problem_profiles([old_item, new_item], vectors, self.settings.research)
+        # Default shipped config keeps equal centroid weight to avoid batch-import feedback loops.
+        default_profiles = build_problem_profiles([old_item, new_item], vectors, self.settings.research)
+        default_c = default_profiles["ductile_fracture"]["centroid"]
+        self.assertAlmostEqual(default_c[0], default_c[1], places=5)
+        # Explicit opt-in shifts centroid toward recent items.
+        opted_cfg = self.settings.research.model_copy(update={"recent_profile_days": 180, "recent_profile_weight": 2.0})
+        profiles = build_problem_profiles([old_item, new_item], vectors, opted_cfg)
         centroid = profiles["ductile_fracture"]["centroid"]
         self.assertGreater(centroid[1], centroid[0])
 
