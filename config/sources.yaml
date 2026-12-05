@@ -30,6 +30,60 @@ tracked_venue_issns:
   Mechanics Research Communications: "0093-6413"
   Optics and Lasers in Engineering: "0143-8166"
   International Journal for Numerical Methods in Engineering: "0029-5981"
+  International Journal of Plasticity: "0749-6419"
+  International Journal of Impact Engineering: "0734-743X"
+  Engineering Fracture Mechanics: "0013-7944"
+  Engineering Failure Analysis: "1350-6307"
+  Journal of the Mechanics and Physics of Solids: "0022-5096"
+  Mechanics of Materials: "0167-6636"
+  International Journal of Solids and Structures: "0020-7683"
+  Theoretical and Applied Mechanics Letters: "2095-0349"
+  Theoretical and Applied Fracture Mechanics: "0167-8442"
+  Additive Manufacturing: "2214-7810"
+  International Journal of Mechanical Sciences: "0020-7403"
+  Thin-Walled Structures: "0263-8231"
+  Computational Materials Science: "0927-0256"
+  Defence Technology: "2214-9147"
+  Journal of Alloys and Compounds: "0925-8388"
+  Computers & Structures: "0045-7949"
+  International Journal of Damage Mechanics: "1056-7895"
+  Journal of Materials Processing Technology: "0924-0136"
+  International Journal of Fracture: "0020-7268"
+  Materials & Design: "0264-1275"
+  European Journal of Mechanics - A/Solids: "0997-7538"
+  Journal of Constructional Steel Research: "0143-974X"
+  Journal of Materials Science: "0022-2461"
+  Mechanics of Solids: "0025-6544"
+  Journal of Applied Mechanics: "0021-8936"
+  Journal of Engineering Materials and Technology: "0094-4289"
+  Computer Methods in Applied Mechanics and Engineering: "0045-7825"
+  Experimental Mechanics: "0014-4851"
+  International Journal of Material Forming: "1960-6214"
+  Acta Materialia: "1359-6454"
+  Journal of Materials Research and Technology: "2238-7854"
+  Metals: "2075-4701"
+  Materials: "1996-1944"
+  International Journal of Protective Structures: "2041-4196"
+  Archives of Computational Methods in Engineering: "1134-3060"
+  Archive of Applied Mechanics: "0939-1533"
+  Fatigue & Fracture of Engineering Materials & Structures: "1460-2695"
+  Journal of Engineering Mechanics: "0733-9399"
+  Journal of Mechanical Science and Technology: "1738-494X"
+  Materials Today Communications: "2352-4928"
+  Intermetallics: "0966-9795"
+  Extreme Mechanics Letters: "2352-4316"
+  Virtual and Physical Prototyping: "1745-2759"
+  Chinese Journal of Aeronautics: "1000-9361"
+  Mechanics of Time-Dependent Materials: "1385-2000"
+  Advanced Modeling and Simulation in Engineering Sciences: "2213-7467"
+  Explosion and Shock Waves: "1001-1455"
+  Acta Armamentarii: "1000-1093"
+  Journal of Plasticity Engineering: "1007-2012"
+  Chinese Journal of Theoretical and Applied Mechanics: "0459-1879"
+  Chinese Journal of Solid Mechanics: "0254-7805"
+  Chinese Journal of High Pressure Physics: "1000-5773"
+  Rare Metal Materials and Engineering: "1875-5372"
+  Acta Metallurgica Sinica: "0412-1961"
 tracked_venues:
   - Mechanics of Advanced Materials and Structures
   - Journal of Materials Science & Technology
@@ -59,8 +113,9 @@ tracked_venues:
   - Thin-Walled Structures
   - Computational Materials Science
   - Defence Technology
-  - Construction and Building Materials
-  - Engineering Structures
+  # Construction and Building Materials / Engineering Structures dropped as actively
+  # crawled venues (2026-12-05): overwhelmingly concrete/civil-engineering output;
+  # genuine metal fracture papers in them still enter through topic & citation queries.
   - Journal of Alloys and Compounds
   - Computers & Structures
   - International Journal of Damage Mechanics
@@ -104,6 +159,19 @@ tracked_venues:
   - Mechanics Research Communications
   - Optics and Lasers in Engineering
   - International Journal for Numerical Methods in Engineering
+  - Extreme Mechanics Letters
+  - Virtual and Physical Prototyping
+  - Chinese Journal of Aeronautics
+  - Mechanics of Time-Dependent Materials
+  - Advanced Modeling and Simulation in Engineering Sciences
+  - Explosion and Shock Waves
+  - Acta Armamentarii
+  - Journal of Plasticity Engineering
+  - Chinese Journal of Theoretical and Applied Mechanics
+  - Chinese Journal of Solid Mechanics
+  - Chinese Journal of High Pressure Physics
+  - Rare Metal Materials and Engineering
+  - Acta Metallurgica Sinica
 queries:
   # Gaps identified from the local citation/coauthor network, September 2026.
   - "stress state post-necking hardening"
@@ -120,6 +188,22 @@ queries:
   - "钛合金 应变率 断裂"
   - "金属 罗德 屈服"
   - "金属 非比例加载 损伤"
+  - "增材制造 TC4 本构 断裂"
+  - "钛合金 绝热剪切 侵彻"
+  - "金属 延性断裂 数字图像相关 反演"
+  # 2026-12-05 gaps from Zotero specialized subcollections
+  - "tabulated Johnson-Cook fracture"
+  - "CrachFEM fracture failure"
+  - "MAT_224 titanium ballistic"
+  - "Taylor-Quinney coefficient dynamic plasticity"
+  - "Peirs shear specimen titanium"
+  - "in-plane torsion fracture calibration"
+  - "mini-punch ductile fracture calibration"
+  - "nonlocal GTN length scale ductile fracture"
+  - "EUCLID plasticity constitutive discovery"
+  - "input convex neural network yield plasticity"
+  - "thermodynamically consistent neural network plasticity"
+  - "Sandia fracture challenge additively manufactured"
   # TC4 / LPBF core
   - "Ti-6Al-4V plasticity"
   - "Ti-6Al-4V ductile fracture"
@@ -313,6 +397,28 @@ include_keywords:
   - "strain path change"
   - "principal stress direction"
   - "negative triaxiality"
+  - "tabulated Johnson-Cook"
+  - "CrachFEM"
+  - "CrashFEM"
+  - "MAT_187"
+  - "SAMP-1"
+  - "MAT_107"
+  - "Taylor-Quinney"
+  - "Peirs specimen"
+  - "in-plane torsion"
+  - "cruciform specimen"
+  - "open-hole tension"
+  - "mini-punch"
+  - "small punch"
+  - "Arcan"
+  - "Nakajima"
+  - "Marciniak"
+  - "EUCLID"
+  - "input convex neural network"
+  - "ICNN"
+  - "thermodynamically consistent neural network"
+  - "DMLS"
+  - "direct metal laser sintering"
   - "钛合金"
   - "应力状态"
   - "应力三轴度"
@@ -835,8 +941,8 @@ required_any_group_sets:
     - ["aluminum alloy", "aluminium alloy", "magnesium alloy", "steel", "high strength steel", "stainless steel", "copper", "copper alloy", "high-entropy alloy", "entropy alloy", "Inconel", "nickel", "metal alloy"]
     - ["dynamic plasticity", "dynamic constitutive", "ductile fracture", "fracture criterion", "stress triaxiality", "triaxiality", "Lode", "strain rate", "damage evolution", "damage initiation", "Johnson-Cook", "Johnson Cook", "modified Johnson-Cook", "MJC", "GISSMO", "DIEM", "MMC", "Modified Mohr-Coulomb", "Hosford-Coulomb", "GTN", "Chocron-Erice-Anderson", "Xue-Wierzbicki", "DF2021", "constitutive model", "fracture analysis", "damage mechanics", "thermo-viscoplastic", "thermoviscoplastic", "thermal softening", "adiabatic heating", "shear localization", "anisotropic ductile fracture", "load-path-dependent damage", "load path dependent damage"]
   -
-    - ["machine learning", "neural network", "deep learning", "surrogate model", "Bayesian optimization"]
-    - ["constitutive model", "material model", "plasticity", "flow stress", "ductile fracture", "fracture model", "fracture criterion", "damage model", "damage evolution", "stress triaxiality", "strain rate", "Johnson-Cook", "Johnson Cook", "GISSMO"]
+    - ["machine learning", "neural network", "deep learning", "surrogate model", "Bayesian optimization", "EUCLID", "input convex neural network", "ICNN"]
+    - ["constitutive model", "material model", "plasticity", "flow stress", "ductile fracture", "fracture model", "fracture criterion", "damage model", "damage evolution", "stress triaxiality", "strain rate", "Johnson-Cook", "Johnson Cook", "GISSMO", "yield criterion", "yield surface"]
     - ["Ti-6Al-4V", "Ti6Al4V", "TC4", "titanium alloy", "titanium alloys", "aluminum alloy", "aluminium alloy", "magnesium alloy", "steel", "high strength steel", "stainless steel", "copper", "copper alloy", "high-entropy alloy", "entropy alloy", "Inconel", "nickel", "metal", "metal alloy", "alloy"]
   -
     - ["Ti-6Al-4V", "Ti6Al4V", "TC4", "titanium alloy", "titanium alloys", "aluminum alloy", "aluminium alloy", "magnesium alloy", "steel", "high strength steel", "stainless steel", "copper", "copper alloy", "high-entropy alloy", "entropy alloy", "Inconel", "nickel", "metal", "metal alloy", "alloy"]
@@ -846,7 +952,7 @@ required_any_group_sets:
     - ["DF2014", "DF2016", "DF2021", "MMC", "Modified Mohr-Coulomb", "Hosford-Coulomb", "Bai-Wierzbicki", "Bao-Wierzbicki", "Xue-Wierzbicki", "Chocron-Erice-Anderson", "GTN", "Gurson", "Thomason", "Lemaitre", "CDM", "CPB06", "Hershey-Hosford", "Cockcroft-Latham", "Oyane", "Rice-Tracey", "McClintock", "Brozzo", "Clift", "Wilkins", "Rousselier", "Bonora", "Kachanov", "GLD"]
     - ["ductile fracture", "fracture criterion", "damage", "stress triaxiality", "Lode", "triaxiality", "plasticity", "metal", "alloy"]
   -
-    - ["MAT_224", "MAT 224", "GISSMO", "DIEM", "LS-DYNA", "VUMAT", "UMAT", "ABAQUS"]
+    - ["MAT_224", "MAT 224", "tabulated Johnson-Cook", "CrachFEM", "CrashFEM", "MAT_187", "SAMP-1", "MAT_107", "GISSMO", "DIEM", "LS-DYNA", "VUMAT", "UMAT", "ABAQUS"]
     - ["damage", "fracture", "failure", "stress triaxiality", "Lode", "strain rate", "plasticity", "metal", "alloy", "impact", "penetration"]
   -
     - ["Barlat", "Yld89", "Yld91", "Yld2000", "Yld2004", "Hill48", "Hill79", "Hill90", "CPB06", "Cazacu", "Hershey-Hosford", "Hosford", "Vegter", "Banabic", "BBC2005", "BBC2008", "Karafillis-Boyce", "non-associated flow", "non-quadratic yield", "orthotropic yield"]

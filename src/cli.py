@@ -19,7 +19,7 @@ from .fetch_new import CandidateFetcher
 from .ingest_zotero_api import ZoteroIngestor
 from .zotero_local import ingest_local
 from .logging_utils import setup_logging
-from .metadata_enrich import enrich_ranked_works
+from .metadata_enrich import enrich_ranked_works, recover_missing_abstracts
 from .models import RankedWork
 from .notify_email import notify
 from .push_to_zotero import ZoteroPusher
@@ -31,7 +31,7 @@ from .report_html import render_html
 from .digest_email import render_digest, render_text
 from .enrich_zh import enrich_chinese
 from .utils import beijing_now
-from .research_features import FeedbackModel, RetrievalWarnings, coverage_report, feedback_links, load_feedback, propose_tracking, save_feedback, collaboration_groups, feedback_delivery_candidates
+from .research_features import FeedbackModel, RetrievalWarnings, coverage_report, feedback_links, implicit_zotero_feedback, load_feedback, propose_tracking, save_feedback, collaboration_groups, feedback_delivery_candidates
 from .problem_ranking import diverse_select
 from .network_budget import BudgetSession
 from .research_evidence import attach_evidence
@@ -44,6 +44,8 @@ from .entity_tracking import tracking_report
 from .abstract_fill import weekly_fill
 from .lineage import Lookup, build_lineage, resolve_week
 from .method_compare import MethodComparer
+from .contrastive_feedback import ContrastiveFeedbackScorer
+from .mechanics_cards import attach_mechanics_cards
 
 load_dotenv()  # Load default .env if present
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -145,7 +147,12 @@ def run_profile(base_dir: Path, settings: Settings, storage: ProfileStorage, *, 
                 "profile --local needs zotero.local.data_dir in config/zotero.yaml "
                 "(the directory containing zotero.sqlite)."
             )
-        stats = ingest_local(storage, data_dir)
+        stats = ingest_local(
+            storage,
+            data_dir,
+            exclude_collection_keys=settings.zotero.local.exclude_collection_keys,
+            exclude_dois=settings.zotero.local.exclude_dois,
+        )
         logger.info(
             "Local ingest: %s documents (%s synced, %s local-only)",
             stats.documents, stats.synced, stats.local_only,
@@ -216,8 +223,15 @@ def _run_watch(
 ) -> None:
     history = WatchHistory(base_dir / "data" / "watch-state")
     config = settings.research
-    feedback = FeedbackModel(load_feedback(base_dir, config, history.state.get("feedback_entries", [])), config)
-    history.state["feedback_entries"] = [e.model_dump() for e in feedback.entries.values()]
+    explicit_entries = load_feedback(base_dir, config, history.state.get("feedback_entries", []))
+    explicit_model = FeedbackModel(explicit_entries, config)
+    history.state["feedback_entries"] = [e.model_dump() for e in explicit_model.entries.values()]
+    implicit_entries = _optional(
+        "Implicit Zotero feedback",
+        lambda: implicit_zotero_feedback(storage.iter_items(), history.state.get("sent", {}), config, explicit_entries),
+        [],
+    ) if config.implicit_zotero_feedback else []
+    feedback = FeedbackModel([*explicit_entries, *implicit_entries], config)
     builder = ProfileBuilder(base_dir, storage, settings)
     builder.feedback_entries = list(feedback.entries.values())
     if prebuilt_profile:
@@ -227,6 +241,12 @@ def _run_watch(
         logging.getLogger(__name__).info(
             "Using the prebuilt profile; skipping Zotero sync and profile rebuild"
         )
+        if builder.feedback_entries:
+            _optional(
+                "Refresh prebuilt facet centroids with feedback",
+                lambda: rederive_profile(base_dir, settings, feedback=builder.feedback_entries),
+                None,
+            )
         builder.vectorizer.load()
     else:
         ingest = ZoteroIngestor(storage, settings)
@@ -240,6 +260,18 @@ def _run_watch(
 
     dedupe = DedupeEngine(storage)
     filtered = dedupe.filter(candidates)
+    pre_rank_abstract_stats = {}
+    if config.enabled and getattr(config, "pre_rank_abstract_recovery", True):
+        filtered, pre_rank_abstract_stats = _optional(
+            "Pre-rank free abstract recovery",
+            lambda: recover_missing_abstracts(
+                filtered,
+                settings,
+                session=fetcher.session,
+                cache_path=base_dir / "data" / "cache" / "free-abstracts.json",
+            ),
+            (filtered, {}),
+        )
     ranker = WorkRanker(base_dir, settings, vectorizer=builder.vectorizer)
     aminer_ranking_enabled = settings.sources.aminer.enabled and settings.sources.aminer.mode == "live"
     deferred_aminer = set()
@@ -249,13 +281,38 @@ def _run_watch(
     dynamic = [w for w in _filter_recent(preliminary, days=settings.sources.window_days)
                if w.label != "ignore" and w.similarity >= settings.citation_watch.min_similarity]
     discovery = CitationDiscovery(settings, fetcher.session)
-    discovered = discovery.fetch(dynamic[:settings.citation_watch.dynamic_seed_count])
+    library_snapshot = _optional("Load library items for co-citation bridge", lambda: list(storage.iter_items()), [])
+    discovered = discovery.fetch(dynamic[:settings.citation_watch.dynamic_seed_count], library_items=library_snapshot)
     discovered = fetcher._filter_by_topic(discovered)
     merged = discovery.annotate(merge_candidates([*discovered, *filtered]))
     deduped = dedupe.filter(merged)
+    if config.enabled and getattr(config, "pre_rank_abstract_recovery", True):
+        deduped, _ = _optional(
+            "Pre-rank abstract recovery for citation discoveries",
+            lambda: recover_missing_abstracts(
+                deduped,
+                settings,
+                session=fetcher.session,
+                cache_path=base_dir / "data" / "cache" / "free-abstracts.json",
+            ),
+            (deduped, {}),
+        )
     ranked = rank_with_optional_aminer(ranker, deduped, aminer_ranking_enabled, deferred_aminer)
     if config.enabled:
         ranked = feedback.apply(ranked, settings.scoring.thresholds)
+        if getattr(config, "contrastive_feedback_enabled", True) and feedback.entries:
+            ranked = _optional(
+                "Contrastive Rocchio feedback adjustment",
+                lambda: ContrastiveFeedbackScorer.from_environment(
+                    base_dir,
+                    storage,
+                    feedback.entries.values(),
+                    ranker.vectorizer,
+                    settings,
+                    session=fetcher.session,
+                ).apply(ranked, ranker.vectorizer, settings.scoring.thresholds),
+                ranked,
+            )
     _log_score_distribution(ranked, settings.scoring.thresholds)
     proposals = _optional("Author/venue proposals", lambda: propose_tracking(
         ranked, config, settings, history.state, feedback), []) if config.enabled else []
@@ -275,13 +332,27 @@ def _run_watch(
         recent = recent_delivery(recent, settings.sources.aminer)
     recent_keys = {work_key(w) for w in recent}
     now = datetime.now(timezone.utc)
-    classics = [w for w in ranked if work_key(w) not in recent_keys and w.extra.get("referenced_by")
+    classics = [w for w in ranked if work_key(w) not in recent_keys and (w.extra.get("referenced_by") or w.extra.get("co_cited_by_library"))
                 and not (aminer_live and aminer_only(w))
                 and w.published and w.published <= now and w.label != "ignore"
                 and w.similarity >= settings.citation_watch.min_similarity]
-    classics = classics[:settings.citation_watch.max_classic_items] if settings.citation_watch.enabled else []
+    classics.sort(
+        key=lambda w: (
+            int(bool(w.extra.get("co_cited_by_library"))),
+            int(w.extra.get("co_citation_count") or 0),
+            float(w.score),
+        ),
+        reverse=True,
+    )
+    classic_cap = settings.citation_watch.max_classic_items + (
+        settings.citation_watch.co_citation_max_bridge_items
+        if getattr(settings.citation_watch, "co_citation_bridge_enabled", False)
+        and any(w.extra.get("co_cited_by_library") for w in classics)
+        else 0
+    )
+    classics = classics[:classic_cap] if settings.citation_watch.enabled else []
     for work in classics:
-        work.extra["report_channel"] = "经典文献补漏"
+        work.extra["report_channel"] = "共被引桥梁与经典补漏" if work.extra.get("co_cited_by_library") else "经典文献补漏"
     classic_keys = {work_key(w) for w in classics}
     exploration = [w for w in ranked if w.extra.get("semantic_facets") and work_key(w) not in recent_keys | classic_keys
                    and not (aminer_live and aminer_only(w))
@@ -324,6 +395,13 @@ def _run_watch(
             combined, settings, base_dir, f"{iso[0]}-W{iso[1]:02d}"), None)
     # Chinese title + one-sentence TLDR for everything that will be shown.
     enrich_chinese(combined, settings.translation, base_dir / "data" / "zh-cache.json")
+    if config.enabled and getattr(config, "mechanics_cards_enabled", True):
+        combined = _optional("Mechanics applicability cards", lambda: attach_mechanics_cards(combined, enabled=True), combined)
+    enriched_by_key = {work_key(work): work for work in combined}
+    ranked = [enriched_by_key[work_key(work)] for work in ranked]
+    watched = [enriched_by_key[work_key(work)] for work in watched]
+    classics = [enriched_by_key[work_key(work)] for work in classics]
+    exploration = [enriched_by_key[work_key(work)] for work in exploration]
 
     monitor = VersionMonitor(settings, fetcher.session)
     alerts = _optional("Version monitoring", lambda: monitor.check(
@@ -350,6 +428,7 @@ def _run_watch(
                    "network": fetcher.session.summary() if isinstance(fetcher.session, BudgetSession) else {},
                    "retrieval_warnings": retrieval_warnings, "version_warnings": monitor.warnings,
                    "feedback_count": len(feedback.entries), "feedback_reasons": feedback.reason_summary(), "evidence_mode": "title_abstract_only",
+                   "pre_rank_abstract_recovery": pre_rank_abstract_stats,
                    "abstract_fill": abstract_fill}
 
     if not combined:

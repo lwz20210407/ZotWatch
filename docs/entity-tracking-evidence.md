@@ -25,5 +25,32 @@
 通过主题筛选）及停用/重新启用。学者 rec5 返回的 3 篇推荐缺少作者 ID，未标记为该学者署名。
 这验证追踪流程，不代表自动推荐的相关性已经人工确认。
 
-请求仍使用既有预算：每轮最多两个实体、一页 20 条；AMiner 学者推荐仍处于 shadow 模式，
+请求仍使用既有预算：每轮按 `network.yaml` 的 `entities_per_run: 6` 轮换最多六个实体、每实体一页 100 条（机构检索额外附加力学/本构/断裂/冲击定向搜索过滤，避免全校医学/化学等跨学科论文挤占单页窗口）；AMiner 学者推荐仍处于 shadow 模式，
 共享原请求上限。可以分别用 `entity_tracking disable` 停用每条映射。
+
+## 2026-12-05 国内外核心研究机构扩展核验
+
+结合本库专题子库与 `authors.yaml` 代表作单位，经 OpenAlex 机构 ROR 与 AMiner `organization_search` 审核文件交叉确认，新增以下 9 所核心研究机构（均经 `entity_tracking.confirm` 登记 `review_sha256`）：
+
+| 机构 | AMiner `org_id` | OpenAlex ID / ROR | 核心关联团队与研究方向 |
+|---|---|---|---|
+| Norwegian University of Science and Technology (NTNU) | `5f71b2931c455f439fe3cd12` | `I204778367` / `05xg72x27` | SIMLab（Børvik / Hopperstad / Morin / Dæhli）：冲击侵彻、应力状态断裂与结构验证 |
+| RWTH Aachen University | `5f71b2951c455f439fe3cd90` | `I887968799` / `04xfq0f34` | IEHK（Münstermann / Lian / Shen）：塑性—损伤耦合与多尺度验证 |
+| Sandia National Laboratories | `5f71b28c1c455f439fe3c9ff` | `I4210104735` / `01apwpt12` | Boyce / Kramer：Sandia 增材制造 Ti-6Al-4V 延性断裂盲测挑战基准 |
+| Seoul National University | `62331e330a6eb147dca8a707` | `I139264467` / `04h9pn542` | Myoung-Gyu Lee / Barlat 合作线：非关联各向异性、屈服面演化与晶体塑性 |
+| Northwestern Polytechnical University（西北工业大学） | `5f71b36a1c455f439fe42b67` | `I17145004` / `01y0j0j86` | 冲击动力学及工程应用重点实验室（李玉龙 / 索涛 / 郭亚洲 / 郭伟国 / 张超） |
+| Beijing Institute of Technology（北京理工大学） | `5f71b29c1c455f439fe3d0fc` | `I125839683` / `01skt4w74` | 爆炸科学与安全防护全国重点实验室（黄风雷 / 许泽建 / 马天宝 / 陈鹏万 / 陈浩森） |
+| Harbin Institute of Technology（哈尔滨工业大学） | `5f71b29b1c455f439fe3d046` | `I204983213` / `01yqg2h08` | 金属动态变形、增材力学与冲击防护 |
+| University of Science and Technology of China（中国科学技术大学） | `5f71b2c81c455f439fe3e380` | `I126520041` / `04c4dkn09` | 近代力学系材料动态力学行为与 SHPB 实验技术 |
+| Ningbo University（宁波大学） | `5f71b4151c455f439fe4778c` | `I109935558` / `03et85d35` | 冲击与安全工程教育部重点实验室（王永刚等增材 TC4 动态压缩与层裂） |
+
+未强行绑定的边界说明与 OpenAlex 单库确认解锁（2026-12-05 二阶增强）：
+- `entity_tracking` 现已支持经 OpenAlex 审核文件（`review_sha256`）直接登记 `organization:openalex:I...` 身份，不再因 AMiner 返回空 `org_id` 或机构名混淆而阻断权威 OpenAlex/ROR 机构追踪；同时 `network.yaml` 的每周实体轮询数提至 `entities_per_run: 6`（19 个确认实体约 3 周跑完，消除 30 天时间窗内的轮询盲区）。
+- 已通过 OpenAlex 唯一机构标识与 ROR 补充登记 7 所核心机构：
+  - **École Nationale Supérieure des Mines de Paris / Centre des Matériaux**（`I70768539`, `I4210108605` / ROR `04y8cs423`, `01q5ge486`）
+  - **Technion – Israel Institute of Technology**（`I174306211` / ROR `03qryx823`）
+  - **中国科学院力学研究所 Institute of Mechanics, CAS**（`I4210157653` / ROR `057jnjd73`）
+  - **中国工程物理研究院 China Academy of Engineering Physics**（`I2801345734` / ROR `039vqpp67`）
+  - **Universität der Bundeswehr München**（`I40527276` / ROR `05kkv3f82`）
+  - **Brno University of Technology**（`I60587646` / ROR `03613d656`）
+  - **Korea Advanced Institute of Science and Technology (KAIST)**（`I157485424` / ROR `05apxxy63`；拒绝误绑 AMiner 的 UST ID，仅使用经核实的 OpenAlex `I157485424`）

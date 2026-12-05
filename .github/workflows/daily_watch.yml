@@ -345,6 +345,8 @@ jobs:
             data/cache/entity-tracking
             data/cache/method-compare
             data/cache/aminer-abstracts
+            data/cache/free-abstracts.json
+            data/cache/feedback-texts.json
           key: candidate-v1-${{ github.ref_name }}-${{ steps.model.outputs.slug }}-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: |
             candidate-v1-${{ github.ref_name }}-${{ steps.model.outputs.slug }}-
@@ -411,6 +413,8 @@ jobs:
             data/cache/entity-tracking
             data/cache/method-compare
             data/cache/aminer-abstracts
+            data/cache/free-abstracts.json
+            data/cache/feedback-texts.json
           key: candidate-v1-${{ github.ref_name }}-${{ steps.model.outputs.slug }}-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: Email digest

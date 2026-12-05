@@ -7,7 +7,9 @@
       "aminer_id": "611a3ad89e795e8d33c67994",
       "name": "Dirk Mohr",
       "enabled": true,
-      "openalex_ids": ["A5110517133"],
+      "openalex_ids": [
+        "A5110517133"
+      ],
       "issns": [],
       "reason": "Extends the existing authors.yaml identity A5110517133. AMiner candidate matches ETH affiliation and ductile-fracture research; seed DOI 10.1016/j.ijimpeng.2019.05.008 confirms author name and OpenAlex identity. See docs/entity-tracking-evidence.md.",
       "review_sha256": "94739a984b8c09567eaa722cd4e8565188f08f21afc3464f42c6bcf7da2e5fb6",
@@ -19,8 +21,12 @@
       "aminer_id": "5eade71cedb6e7d53c077e0f",
       "name": "International Journal of Impact Engineering",
       "enabled": true,
-      "openalex_ids": ["S9070569"],
-      "issns": ["0734-743X"],
+      "openalex_ids": [
+        "S9070569"
+      ],
+      "issns": [
+        "0734-743X"
+      ],
       "reason": "Existing tracked journal. Exact seed DOI 10.1016/j.ijimpeng.2019.05.008 returns this AMiner venue_id and OpenAlex source S9070569 with matching ISSN 0734-743X.",
       "review_sha256": "9631b9dfffff8939a5d92a9ac4b12a85401b4692a1dcbe26b6295f3f218f3f56",
       "confirmed_at": "2026-10-01T01:33:55+08:00"
@@ -31,11 +37,238 @@
       "aminer_id": "62331e350a6eb147dca8a805",
       "name": "Swiss Federal Institute of Technology in Zurich",
       "enabled": true,
-      "openalex_ids": ["I35440088"],
+      "openalex_ids": [
+        "I35440088"
+      ],
       "issns": [],
       "reason": "Institution associated with the existing Dirk Mohr seed. AMiner canonical ETH Zurich organization search and seed DOI affiliation identify ETH Zurich, OpenAlex I35440088, ROR 05a28rw58. Differing AMiner department/legacy IDs are not automatically aliased. All papers still require the project topic gate.",
       "review_sha256": "b5599c2886baca313f4edb168379a11ed849a07ea48efe2f79643d1e0405a975",
       "confirmed_at": "2026-10-01T01:33:56+08:00"
+    },
+    {
+      "key": "organization:5f71b2931c455f439fe3cd12",
+      "kind": "organization",
+      "aminer_id": "5f71b2931c455f439fe3cd12",
+      "name": "Norwegian University of Science and Technology",
+      "enabled": true,
+      "openalex_ids": [
+        "I204778367"
+      ],
+      "issns": [],
+      "reason": "NTNU SIMLab（Børvik/Hopperstad/Morin冲击侵彻与延性断裂重镇）；OpenAlex I204778367, ROR 05xg72x27。",
+      "review_sha256": "6b996ef3a5011a3c795320320b55d59761281bf677fbfd76db3378e1c252a106",
+      "confirmed_at": "2026-12-05T02:15:38.241766+00:00"
+    },
+    {
+      "key": "organization:5f71b2951c455f439fe3cd90",
+      "kind": "organization",
+      "aminer_id": "5f71b2951c455f439fe3cd90",
+      "name": "RWTH Aachen University",
+      "enabled": true,
+      "openalex_ids": [
+        "I887968799"
+      ],
+      "issns": [],
+      "reason": "RWTH Aachen IEHK（Münstermann/Lian/Shen应力状态塑性损伤与多尺度验证）；OpenAlex I887968799, ROR 04xfq0f34。",
+      "review_sha256": "6b4fe3cdc52642810b25e49e7f75d6b491a7e134241c2ac72de48e0ba9412711",
+      "confirmed_at": "2026-12-05T02:15:38.639320+00:00"
+    },
+    {
+      "key": "organization:5f71b28c1c455f439fe3c9ff",
+      "kind": "organization",
+      "aminer_id": "5f71b28c1c455f439fe3c9ff",
+      "name": "Sandia National Laboratories,United States Department of Energy,Government of the United States of America",
+      "enabled": true,
+      "openalex_ids": [
+        "I4210104735"
+      ],
+      "issns": [],
+      "reason": "Sandia National Laboratories（Boyce/Kramer增材制造Ti-6Al-4V延性断裂盲测挑战赛）；OpenAlex I4210104735, ROR 01apwpt12。",
+      "review_sha256": "a4b3c44d14c6a8d19a293c928721a59195f75587f6ff7e455ebe787de59fbb4f",
+      "confirmed_at": "2026-12-05T02:15:38.644360+00:00"
+    },
+    {
+      "key": "organization:5f71b36a1c455f439fe42b67",
+      "kind": "organization",
+      "aminer_id": "5f71b36a1c455f439fe42b67",
+      "name": "Northwestern Polytechnical University",
+      "enabled": true,
+      "openalex_ids": [
+        "I17145004"
+      ],
+      "issns": [],
+      "reason": "西北工业大学（李玉龙/索涛/郭亚洲/郭伟国/张超冲击动力学重点实验室）；OpenAlex I17145004, ROR 01y0j0j86。",
+      "review_sha256": "8947d476d225b74602ed49e7e1ae157e7ea3f387d8a9035bf2600529eb9b8380",
+      "confirmed_at": "2026-12-05T02:15:38.651961+00:00"
+    },
+    {
+      "key": "organization:5f71b29c1c455f439fe3d0fc",
+      "kind": "organization",
+      "aminer_id": "5f71b29c1c455f439fe3d0fc",
+      "name": "Beijing Institute of Technology",
+      "enabled": true,
+      "openalex_ids": [
+        "I125839683"
+      ],
+      "issns": [],
+      "reason": "北京理工大学（黄风雷/许泽建/马天宝/陈鹏万/陈浩森爆炸科学与安全防护全国重点实验室）；OpenAlex I125839683, ROR 01skt4w74。",
+      "review_sha256": "dcae779444c3782db3017c1fca17925ec787b7c2a4bc2d15679a834ddca2ffcc",
+      "confirmed_at": "2026-12-05T02:15:38.658485+00:00"
+    },
+    {
+      "key": "organization:5f71b29b1c455f439fe3d046",
+      "kind": "organization",
+      "aminer_id": "5f71b29b1c455f439fe3d046",
+      "name": "Harbin Institute of Technology",
+      "enabled": true,
+      "openalex_ids": [
+        "I204983213"
+      ],
+      "issns": [],
+      "reason": "哈尔滨工业大学（金属动态本构、增材力学与高速冲击防护）；OpenAlex I204983213, ROR 01yqg2h08。",
+      "review_sha256": "5cb5c9a2431f07c692c46534f03d423877e2bfc8c7fef359f0b6d4bd606d5086",
+      "confirmed_at": "2026-12-05T02:15:38.664505+00:00"
+    },
+    {
+      "key": "organization:5f71b2c81c455f439fe3e380",
+      "kind": "organization",
+      "aminer_id": "5f71b2c81c455f439fe3e380",
+      "name": "University of Science and Technology of China",
+      "enabled": true,
+      "openalex_ids": [
+        "I126520041"
+      ],
+      "issns": [],
+      "reason": "中国科学技术大学（近代力学系材料动态力学行为与霍普金森杆实验技术）；OpenAlex I126520041, ROR 04c4dkn09。",
+      "review_sha256": "c1af19b1d65f5fe9743a20a31f389305ccc19465db102c3b50a13e73223028b9",
+      "confirmed_at": "2026-12-05T02:15:38.671253+00:00"
+    },
+    {
+      "key": "organization:62331e330a6eb147dca8a707",
+      "kind": "organization",
+      "aminer_id": "62331e330a6eb147dca8a707",
+      "name": "Seoul National University",
+      "enabled": true,
+      "openalex_ids": [
+        "I139264467"
+      ],
+      "issns": [],
+      "reason": "Seoul National University（Myoung-Gyu Lee/Barlat非关联各向异性与晶体塑性）；OpenAlex I139264467, ROR 04h9pn542。",
+      "review_sha256": "9c6e655582054141493dd5cd5ab0ca5b40768fe9d1f28a5ba26b84572e00ebf3",
+      "confirmed_at": "2026-12-05T02:15:38.682201+00:00"
+    },
+    {
+      "key": "organization:5f71b4151c455f439fe4778c",
+      "kind": "organization",
+      "aminer_id": "5f71b4151c455f439fe4778c",
+      "name": "Ningbo University",
+      "enabled": true,
+      "openalex_ids": [
+        "I109935558"
+      ],
+      "issns": [],
+      "reason": "宁波大学（王永刚等冲击与安全工程教育部重点实验室，增材TC4动态压缩与层裂）；OpenAlex I109935558, ROR 03et85d35。",
+      "review_sha256": "2e46700fd2a60c60b721d068e29ad1133d0d655e636499d4897be269bc95aa36",
+      "confirmed_at": "2026-12-05T02:15:38.688859+00:00"
+    },
+    {
+      "key": "organization:openalex:I70768539",
+      "kind": "organization",
+      "aminer_id": "",
+      "name": "École Nationale Supérieure des Mines de Paris",
+      "enabled": true,
+      "openalex_ids": [
+        "I70768539",
+        "I4210108605"
+      ],
+      "issns": [],
+      "reason": "Mines Paris - PSL（Centre des Matériaux：Besson / Morgeneyer / Bouchard / Pineau 非局部GTN与4D-CT孔洞断裂重镇）",
+      "review_sha256": "017eaf2a8548f7a81b98247a0cc9fab36d8207b8d3de4b6059226c175f6d2578",
+      "confirmed_at": "2026-12-05T02:53:33.624151+00:00"
+    },
+    {
+      "key": "organization:openalex:I174306211",
+      "kind": "organization",
+      "aminer_id": "",
+      "name": "Technion – Israel Institute of Technology",
+      "enabled": true,
+      "openalex_ids": [
+        "I174306211"
+      ],
+      "issns": [],
+      "reason": "Technion – Israel Institute of Technology（Rittel / Osovski：TC4绝热剪切带冷功启动能判据与高应变率热力耦合）",
+      "review_sha256": "004811b2d22f75e16a49899abf14e96b2e4c9c3c51676ffa5e9e6f6a9a31ba8d",
+      "confirmed_at": "2026-12-05T02:53:36.575953+00:00"
+    },
+    {
+      "key": "organization:openalex:I4210157653",
+      "kind": "organization",
+      "aminer_id": "",
+      "name": "Institute of Mechanics",
+      "enabled": true,
+      "openalex_ids": [
+        "I4210157653"
+      ],
+      "issns": [],
+      "reason": "中国科学院力学研究所（戴兰宏 / 蒋敏强 / 袁福平 / 白以龙：绝热剪切局域化、高应变率冲击与微结构演化）",
+      "review_sha256": "e4b2d5c716aac9053fe550b7f3f77522ec9ddd16c6796448f3657d6ec6de2113",
+      "confirmed_at": "2026-12-05T02:53:38.748086+00:00"
+    },
+    {
+      "key": "organization:openalex:I2801345734",
+      "kind": "organization",
+      "aminer_id": "",
+      "name": "China Academy of Engineering Physics",
+      "enabled": true,
+      "openalex_ids": [
+        "I2801345734"
+      ],
+      "issns": [],
+      "reason": "中国工程物理研究院 CAEP（冲击波物理、层裂损伤演化与高应变率本构失效验证）",
+      "review_sha256": "b42de9c40a4c18d1e354ec6dec6c4d2c9bb18d5efb6ff1fb166a92a4c5dd5d8f",
+      "confirmed_at": "2026-12-05T02:53:40.709949+00:00"
+    },
+    {
+      "key": "organization:openalex:I40527276",
+      "kind": "organization",
+      "aminer_id": "",
+      "name": "Universität der Bundeswehr München",
+      "enabled": true,
+      "openalex_ids": [
+        "I40527276"
+      ],
+      "issns": [],
+      "reason": "Universität der Bundeswehr München（Brünig / Gerke：双轴十字形试样与应力状态相关各向异性延性断裂）",
+      "review_sha256": "9cd11ff6425c6d1947449dbfe366b9c5a87e5598153d33ecc8eb29bb9db7ea01",
+      "confirmed_at": "2026-12-05T02:53:42.138271+00:00"
+    },
+    {
+      "key": "organization:openalex:I60587646",
+      "kind": "organization",
+      "aminer_id": "",
+      "name": "Brno University of Technology",
+      "enabled": true,
+      "openalex_ids": [
+        "I60587646"
+      ],
+      "issns": [],
+      "reason": "Brno University of Technology（Petruška / Kubík / Šebek：非关联塑性与多轴路径相关延性断裂准则）",
+      "review_sha256": "48d3bf53cd97db5738b2cba547fe0557b4012e1aa1377ddbcbfc7bb03d51e413",
+      "confirmed_at": "2026-12-05T02:53:44.373591+00:00"
+    },
+    {
+      "key": "organization:openalex:I157485424",
+      "kind": "organization",
+      "aminer_id": "",
+      "name": "Korea Advanced Institute of Science and Technology",
+      "enabled": true,
+      "openalex_ids": [
+        "I157485424"
+      ],
+      "issns": [],
+      "reason": "KAIST（Hoon Huh / Jeong Whan Yoon：Lou-Huh-Yoon应力状态断裂准则与高速变形本构重镇）",
+      "review_sha256": "4f85f1ef187d02c73b2e1365d01e210daf9300696d90e3c5099b72eca9f25292",
+      "confirmed_at": "2026-12-05T02:53:48.391159+00:00"
     }
   ]
 }

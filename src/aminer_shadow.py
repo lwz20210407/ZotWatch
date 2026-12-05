@@ -57,19 +57,24 @@ def export_shadow(cohorts, api_summary, output_dir, *, window_days, baseline_cac
 USEFUL_RATINGS = frozenset({'direct', 'transferable', 'mechanism'})
 
 
-def trial_candidates(cohorts, *, keep_unseen, limit=12):
+def trial_candidates(cohorts, *, keep_unseen, limit=12, min_year=None):
     """AMiner-only papers worth putting in front of the owner this week.
 
     `keep_unseen` removes what the owner has already seen -- papers already in the
     library and papers already delivered -- since asking him to label those measures
     nothing. The shadow cohort is captured before both of those filters, so they must
-    be applied here.
+    be applied here. Explicit pre-cutoff archival years (e.g. 1963-2023 classics) are
+    excluded from the weekly new-paper trial while undated records still pass through.
     """
+    cutoff_year = (datetime.now(timezone.utc).year - 1) if min_year is None else int(min_year)
     baseline_ids = {paper_id(work) for work in cohorts.get('baseline', [])}
     seen, novel = set(), []
     for work in cohorts.get('aminer', []):
         ident = paper_id(work)
         if ident in baseline_ids or ident in seen:
+            continue
+        year = work.published.year if work.published else work.extra.get('publication_year')
+        if cutoff_year and isinstance(year, int) and not isinstance(year, bool) and year < cutoff_year:
             continue
         seen.add(ident)
         novel.append(work)

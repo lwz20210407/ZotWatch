@@ -126,7 +126,7 @@ def query_plan(settings, entities=()):
     recommendations = [(f.id, "recommend", {"topics": [f.semantic_query or f.name], "size": cfg.recommendation_size}) for f in facets]
     entity_recommendations = [('entity:' + e['key'], 'recommend', {'aminer_author_id': e['aminer_id'],
         'author_name': e['name'], 'topics': [(f.semantic_query or f.name)[:600] for f in facets[:3]],
-        'size': cfg.recommendation_size}) for e in entities if e['enabled'] and e['kind'] == 'person']
+        'size': cfg.recommendation_size}) for e in entities if e['enabled'] and e['kind'] == 'person' and e.get('aminer_id')]
     plan = []
     for page in range(1, cfg.search_pages + 1):
         for slot in range(cfg.phrases_per_facet):

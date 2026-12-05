@@ -1,10 +1,17 @@
 enabled: true
 max_pages: 2
-max_requests: 40
+max_requests: 55
 max_reference_candidates: 400
 dynamic_seed_count: 5
 max_classic_items: 5
 min_similarity: 0.40
+# ResearchRabbit / Inciteful 式「近半年新入库文献二跳共被引桥梁发现」：
+# 统计本地文库近 co_citation_recent_days 天新增论文的共同参考文献（>= co_citation_min_shared 篇共引且未入库）。
+co_citation_bridge_enabled: true
+co_citation_recent_days: 180
+co_citation_min_shared: 3
+co_citation_max_library_seeds: 80
+co_citation_max_bridge_items: 6
 # Diagnostic only since 2026-09-19: recorded in the report, no longer added to
 # the score. It used to be applied after the bounded weighted sum, pushing the
 # total past 1.0 and quietly rescaling the must_read/consider thresholds.
@@ -29,3 +36,12 @@ seeds:
   - {openalex_id: W3092941542, doi: 10.1007/s00466-020-01932-z, title: "Numerical analysis of stress-state-dependent damage and failure behavior of ductile steel based on biaxial experiments", reason: "跨金属数值验证"}
   - {openalex_id: W2761900377, doi: 10.1016/j.matdes.2017.09.064, title: "Lode dependent plasticity coupled with nonlinear damage accumulation for ductile fracture of aluminium alloy", reason: "铝合金可迁移塑性损伤耦合"}
   - {openalex_id: W7131210881, doi: 10.1016/j.ijimpeng.2026.105707, title: "Taylor-Quinney Coefficient Derived from Dynamic In-Plane Torsion", reason: "动态热力耦合及应力状态"}
+  # 2026-12-05 补充研究链关键桥接种子（经 OpenAlex W-ID 与 DOI 实测核验）
+  - {openalex_id: W2002955557, doi: 10.1016/j.ijplas.2005.06.001, title: "Orthotropic yield criterion for hexagonal closed packed metals", reason: "钛合金拉压不对称正交各向异性CPB06屈服准则"}
+  - {openalex_id: W2087771668, doi: 10.1016/j.ijsolstr.2012.02.016, title: "New ductile fracture criterion for prediction of fracture forming limit diagrams of sheet metals", reason: "Lou-Huh应力状态相关延性断裂准则"}
+  - {openalex_id: W4403168950, doi: 10.1016/j.ijimpeng.2024.105138, title: "High strain-rate fracture behavior of a hollow projectile", reason: "Lou-Yoon应力状态与高应变率断裂验证"}
+  - {openalex_id: W4386567848, doi: 10.1016/j.ijimpeng.2023.104763, title: "Novel method in the modeling of adiabatic shear bands in ballistic impact: An application on Inconel 718 alloy", reason: "MAT_224表格式本构对弹道冲击绝热剪切带的建模验证"}
+  - {openalex_id: W4403563485, doi: 10.1016/j.engfracmech.2024.110574, title: "Extension of the GISSMO fracture model for thin-walled structures under combined tensile and bending loads", reason: "GISSMO损伤失效模型在复杂应力状态下的扩展与正则化"}
+  - {openalex_id: W4309796586, doi: 10.1016/j.jmps.2022.105153, title: "A shear modified enhanced Gurson constitutive relation and implications for localization", reason: "剪切修正增强型Gurson孔洞本构与局部化"}
+  - {openalex_id: W4406554001, doi: 10.1186/s40323-024-00281-3, title: "Discovering non-associated pressure-sensitive plasticity models with EUCLID", reason: "EUCLID物理一致性无监督发现压力敏感非关联塑性本构"}
+  - {openalex_id: W2959584677, doi: 10.1007/s10704-019-00361-1, title: "The third Sandia fracture challenge: predictions of ductile fracture in additively manufactured metal", reason: "Sandia增材金属延性断裂盲测挑战基准"}

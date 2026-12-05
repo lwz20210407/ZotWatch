@@ -71,12 +71,67 @@
 
 - Radek Vobejda：当前精确姓名匹配不足两篇可用于身份交叉核对的库内相关记录，或需核对姓名展开。
 - Emmanouil Sakaridis：当前精确姓名匹配不足两篇可用于身份交叉核对的库内相关记录，或需核对姓名展开。
-- J.M.P. Martins：当前精确姓名匹配不足两篇可用于身份交叉核对的库内相关记录，或需核对姓名展开。
-- A. Andrade-Campos：当前精确姓名匹配不足两篇可用于身份交叉核对的库内相关记录，或需核对姓名展开。
-- S. Thuillier：当前精确姓名匹配不足两篇可用于身份交叉核对的库内相关记录，或需核对姓名展开。
-- Markus Feucht：当前精确姓名匹配不足两篇可用于身份交叉核对的库内相关记录，或需核对姓名展开。
 
 ## 边界
 
 OpenAlex可能混并/拆分作者。机构条件可降低重名误收，也可能漏掉缺机构或换单位的新作，需要根据实际结果维护。
 Dou Wang 与 Jing Yuan 的数据库倒置显示名，在配置中按库内原始署名分别显示为 Wang Dou（窦旺）、Yuan Jing（景媛）；查询仍依赖ID。
+
+## 2026-12-05 研究谱系扩展补充
+
+基于本地 Zotero 全库 4,696 条文献及 70 个专题子库（非局部 GTN/4D-CT、`MAT_224`、`GISSMO`、`CrachFEM`、绝热剪切与动态剪压、非关联各向异性、全场 VFM/FEMU 反演、物理内嵌机器学习本构及国内重点实验室）交叉核验，两轮累计新增 50 位学者（总计 108 位已启用学者）：
+
+| 作者 | 研究路径与团队 | ID | 机构限制 | 代表作 |
+| --- | --- | --- | --- | --- |
+| Jacques Besson | 非局部/梯度增强GTN、Lode形核与延性撕裂（Mines Paris） | [A5032259031](https://openalex.org/A5032259031) | 无 | [DOI1](https://doi.org/10.1016/j.actamat.2022.117842) / [DOI2](https://doi.org/10.1016/j.engfracmech.2021.108226) |
+| Thilo F. Morgeneyer | 同步辐射4D-CT原位孔洞剪切演化与增材钛合金延性断裂（Mines Paris） | [A5031669597](https://openalex.org/A5031669597) | 无 | [DOI1](https://doi.org/10.1016/j.ijplas.2018.06.003) / [DOI2](https://doi.org/10.1016/j.actamat.2020.116556) |
+| Pierre-Olivier Bouchard | 非局部损伤标定、微型冲压试验与路径相关延性断裂（Mines Paris） | [A5043874648](https://openalex.org/A5043874648) | 无 | [DOI1](https://doi.org/10.1016/j.cirp.2020.05.005) / [DOI2](https://doi.org/10.1016/j.ijsolstr.2017.02.018) |
+| Eric Maire | 三维X射线断层扫描原位表征孔洞形核、长大与聚合（INSA Lyon） | [A5038738752](https://openalex.org/A5038738752) | 无 | [DOI1](https://doi.org/10.1016/j.actamat.2008.06.015) / [DOI2](https://doi.org/10.1016/j.commatsci.2013.12.006) |
+| Cing-Dao Kan | LS-DYNA MAT_224表格式本构失效开发与航空钛合金冲击验证（GMU CCSA） | [A5111496261](https://openalex.org/A5111496261) | 无 | [DOI1](https://doi.org/10.3390/appliedmath5030104) / [DOI2](https://doi.org/10.1016/j.ijimpeng.2023.104763) |
+| Leyu Wang | LS-DYNA MAT_224参数反演标定与正则化实现（GMU CCSA） | [A5003080982](https://openalex.org/A5003080982), [A5054153670](https://openalex.org/A5054153670) | 有 | [DOI1](https://doi.org/10.3390/appliedmath5030104) / [DOI2](https://doi.org/10.1115/1.4054895) |
+| Stefano Dolci | Ti-6Al-4V绝热剪切带与MAT_224动态失效建模 | [A5010750528](https://openalex.org/A5010750528) | 无 | [DOI1](https://doi.org/10.1016/j.ijimpeng.2023.104763) / [DOI2](https://doi.org/10.1016/j.ijimpeng.2026.105657) |
+| Amos Gilat | 钛合金/金属宽应变率拉压剪Hopkinson实验与MAT_224基础数据库（OSU） | [A5069370956](https://openalex.org/A5069370956) | 无 | [DOI1](https://doi.org/10.1016/j.ijimpeng.2013.06.001) / [DOI2](https://doi.org/10.1016/j.engfracmech.2026.112415) |
+| Jeremy D. Seidt | 动态多轴全场DIC/红外热像实验与塑性断裂标定（OSU/Purdue） | [A5038147393](https://openalex.org/A5038147393) | 无 | [DOI1](https://doi.org/10.1016/j.ijsolstr.2013.02.006) / [DOI2](https://doi.org/10.1016/j.ijimpeng.2013.06.001) |
+| Tobias Erhart | LS-DYNA GISSMO损伤模型扩展与单元正则化实现（DYNAmore/Ansys） | [A5029297495](https://openalex.org/A5029297495) | 无 | [DOI1](https://doi.org/10.1016/j.engfracmech.2024.110574) / [DOI2](https://doi.org/10.3390/ma14175106) |
+| Markus Feucht | GISSMO损伤演化模型提出与工程冲击标定 | [A5047046159](https://openalex.org/A5047046159) | 无 | [DOI1](https://doi.org/10.1007/978-3-642-17484-1_17) / [DOI2](https://doi.org/10.1007/s10704-016-0081-2) |
+| Helmut Gese | CrachFEM非线性应变路径与剪切断裂失效准则（MATFEM） | [A5003129743](https://openalex.org/A5003129743) | 无 | [DOI1](https://doi.org/10.1063/1.2740806) / [DOI2](https://doi.org/10.1016/j.addma.2022.102888) |
+| Daniel Rittel | 动态剪压试样（SCS）、Taylor-Quinney系数与增材TC4绝热剪切机理（Technion） | [A5048001794](https://openalex.org/A5048001794) | 无 | [DOI1](https://doi.org/10.1038/srep37226) / [DOI2](https://doi.org/10.1016/j.mechmat.2017.06.003) |
+| Alexis Rusinek | Rusinek-Klepaczko热粘塑性本构、宽温宽率动态响应与穿甲实验（Univ. Lorraine） | [A5018409843](https://openalex.org/A5018409843) | 无 | [DOI1](https://doi.org/10.3390/met8070520) / [DOI2](https://doi.org/10.1016/j.ijimpeng.2022.104208) |
+| J.A. Rodríguez-Martínez | 动态颈缩、多孔塑性局部化与增材Ti-6Al-4V冲击行为（UC3M） | [A5075265065](https://openalex.org/A5075265065) | 无 | [DOI1](https://doi.org/10.1016/j.jmps.2026.106551) / [DOI2](https://doi.org/10.1016/j.engfracmech.2007.06.005) |
+| Myoung-Gyu Lee | 非关联各向异性硬化、晶体塑性与增材金属多轴变形建模（首尔大学） | [A5022428895](https://openalex.org/A5022428895) | 有 | [DOI1](https://doi.org/10.1016/j.msea.2012.08.087) / [DOI2](https://doi.org/10.3390/ma16020836) |
+| Hoon Huh | Lou-Huh延性断裂准则、中/高应变率动态本构与断裂实验（KAIST） | [A5021745506](https://openalex.org/A5021745506) | 无 | [DOI1](https://doi.org/10.1016/j.ijsolstr.2012.02.016) / [DOI2](https://doi.org/10.1016/j.ijplas.2013.08.006) |
+| Thomas B. Stoughton | 非关联流动法则（NAFR）与复杂路径屈服面演化理论 | [A5045947098](https://openalex.org/A5045947098) | 无 | [DOI1](https://doi.org/10.1016/j.ijplas.2009.02.003) / [DOI2](https://doi.org/10.1016/s0749-6419(01)00053-5) |
+| Toshihiko Kuwabara | 十字形双轴加载试验、差异硬化与多轴屈服面精确标定 | [A5038599556](https://openalex.org/A5038599556) | 无 | [DOI1](https://doi.org/10.1007/s12289-020-01580-x) / [DOI2](https://doi.org/10.1016/j.ijplas.2010.04.002) |
+| A. Erman Tekkaya | 大变形流动应力标定、成形损伤演化与应力状态控制（TU Dortmund） | [A5006265250](https://openalex.org/A5006265250) | 无 | [DOI1](https://doi.org/10.1016/j.cirp.2020.05.005) / [DOI2](https://doi.org/10.1016/j.ijsolstr.2013.12.006) |
+| Sam Coppieters | 颈缩后大变形硬化、全场DIC/VFM/FEMU塑性与延性损伤参数反演（KU Leuven） | [A5037943808](https://openalex.org/A5037943808) | 无 | [DOI1](https://doi.org/10.1111/str.12426) / [DOI2](https://doi.org/10.1016/j.mechmat.2018.12.014) |
+| Fabrice Pierron | 虚场法（VFM）与超高速DIC动态本构全场反演识别 | [A5045120390](https://openalex.org/A5045120390) | 无 | [DOI1](https://doi.org/10.1007/s00466-017-1411-6) / [DOI2](https://doi.org/10.1007/s12289-018-1428-1) |
+| Marco Rossi | 颈缩后大应变塑性与动态本构VFM/FEMU全场反演标定 | [A5087425486](https://openalex.org/A5087425486) | 有 | [DOI1](https://doi.org/10.1016/j.ijplas.2016.07.003) / [DOI2](https://doi.org/10.1111/str.12426) |
+| Sandrine Thuillier | 复杂加载路径各向异性塑性实验与反演标定 | [A5060796670](https://openalex.org/A5060796670) | 无 | [DOI1](https://doi.org/10.1111/str.12426) / [DOI2](https://doi.org/10.1016/j.ijmecsci.2022.107201) |
+| Laura De Lorenzis | EUCLID物理内嵌无监督发现非关联压力敏感塑性本构与相场断裂（ETH Zurich） | [A5086471469](https://openalex.org/A5086471469) | 无 | [DOI1](https://doi.org/10.1007/s00466-015-1225-3) / [DOI2](https://doi.org/10.1007/s11831-024-10196-2) |
+| Moritz Flaschel | EUCLID数据驱动物理一致性弹塑性/粘塑性本构自动发现 | [A5052661714](https://openalex.org/A5052661714) | 无 | [DOI1](https://doi.org/10.1007/s11831-024-10196-2) / [DOI2](https://doi.org/10.1186/s40323-024-00281-3) |
+| Brad L. Boyce | Sandia断裂盲测挑战赛与增材Ti-6Al-4V缺陷离散性断裂验证（Sandia） | [A5017465549](https://openalex.org/A5017465549) | 无 | [DOI1](https://doi.org/10.1016/j.actamat.2018.09.006) / [DOI2](https://doi.org/10.1016/j.pmatsci.2023.101085) |
+| Chao Zhang | 数据驱动延性断裂准则、MAT_224对比与高速冲击侵彻验证（西北工业大学） | [A5100460285](https://openalex.org/A5100460285) | 有 | [DOI1](https://doi.org/10.1016/j.engfracmech.2024.110525) / [DOI2](https://doi.org/10.1016/j.euromechsol.2023.104996) |
+| Fenglei Huang | 考虑应力状态效应的延性断裂建模与冲击侵彻毁伤力学（北京理工大学） | [A5110826476](https://openalex.org/A5110826476), [A5016447246](https://openalex.org/A5016447246) | 有 | [DOI1](https://doi.org/10.1016/j.ijmecsci.2022.107965) / [DOI2](https://doi.org/10.1016/j.ijimpeng.2020.103689) |
+| Tianbao Ma | 应力状态耦合型物理损伤演化模型与高速冲击数值模拟（北京理工大学） | [A5100663580](https://openalex.org/A5100663580) | 有 | [DOI1](https://doi.org/10.1016/j.ijmecsci.2025.110177) / [DOI2](https://doi.org/10.1016/j.engfailanal.2024.109239) |
+| Pengwan Chen | 钛合金/金属动态剪切变形、绝热剪切与冲击失效机理（北京理工大学） | [A5011690976](https://openalex.org/A5011690976) | 有 | [DOI1](https://doi.org/10.1016/j.ijimpeng.2025.105295) / [DOI2](https://doi.org/10.1016/j.msea.2019.138728) |
+| Haosen Chen | 热软化与微损伤耦合绝热剪切带及动态断裂力学（北京理工大学） | [A5102898462](https://openalex.org/A5102898462) | 有 | [DOI1](https://doi.org/10.1103/physrevlett.122.015503) / [DOI2](https://doi.org/10.1038/s43246-025-00863-7) |
+| Fuping Yuan | 应变率与温度耦合塑性变形、动态剪切局部化与强韧化机理（中科院力学所） | [A5016826379](https://openalex.org/A5016826379) | 有 | [DOI1](https://doi.org/10.1016/j.actamat.2018.02.016) / [DOI2](https://doi.org/10.1016/j.ijplas.2025.104268) |
+| Lanhong Dai | 绝热剪切带失稳判据、动态断裂与高速冲击力学（中科院力学所） | [A5100630046](https://openalex.org/A5100630046) | 有 | [DOI1](https://doi.org/10.1063/5.0191314) / [DOI2](https://doi.org/10.6052/0459-1879-20-150) |
+| Yonggang Wang | 增材制造TC4/金属动态压缩、层裂损伤与冲击本构建模（宁波大学） | [A5100334347](https://openalex.org/A5100334347), [A5100764817](https://openalex.org/A5100764817), [A5100334360](https://openalex.org/A5100334360) | 有 | [DOI1](https://doi.org/10.1016/j.addma.2022.102772) / [DOI2](https://doi.org/10.1080/09506608.2023.2258664) |
+| Zhihua Wang | 应力状态、温度与应变率协同效应及Lemaitre损伤建模（太原理工大学） | [A5100356889](https://openalex.org/A5100356889), [A5017756538](https://openalex.org/A5017756538), [A5112747292](https://openalex.org/A5112747292) | 有 | [DOI1](https://doi.org/10.1063/5.0130634) / [DOI2](https://doi.org/10.1063/5.0069402) |
+| Shoune Xiao | 改进J-C动态本构、率相关延性断裂准则与结构冲击验证（西南交通大学） | [A5014793577](https://openalex.org/A5014793577), [A5101498683](https://openalex.org/A5101498683) | 有 | [DOI1](https://doi.org/10.1016/j.engfracmech.2026.112124) / [DOI2](https://doi.org/10.1016/j.ijimpeng.2025.105442) |
+| Haoxu Ding | 金属动态本构与应力状态/应变率相关延性断裂准则标定（西南交通大学） | [A5085784847](https://openalex.org/A5085784847) | 有 | [DOI1](https://doi.org/10.1016/j.engfracmech.2026.112124) / [DOI2](https://doi.org/10.1016/j.ijimpeng.2025.105442) |
+| Xincun Zhuang | 非比例加载路径塑性流动、孔洞损伤与GTN扩展建模（上海交通大学） | [A5037057994](https://openalex.org/A5037057994) | 有 | [DOI1](https://doi.org/10.1016/j.ijsolstr.2022.111452) / [DOI2](https://doi.org/10.1016/j.ijsolstr.2025.113319) |
+| Xiaoqiang Li | 金属板材多轴屈服面演化与各向异性成形断裂建模（北京航空航天大学） | [A5100339632](https://openalex.org/A5100339632), [A5157893372](https://openalex.org/A5157893372) | 有 | [DOI1](https://doi.org/10.1016/j.ijsolstr.2025.113251) / [DOI2](https://doi.org/10.1016/j.jmst.2024.12.003) |
+| Guozheng Kang | 热力耦合粘塑性本构理论、非比例循环塑性与微结构演化（西南交通大学） | [A5080733637](https://openalex.org/A5080733637) | 有 | [DOI1](https://doi.org/10.1016/j.ijplas.2026.104677) / [DOI2](https://doi.org/10.1016/j.ijplas.2026.104607) |
+| Junying Min | 全场DIC/热力耦合测试、非关联各向异性塑性与延性断裂建模（同济大学） | [A5003007491](https://openalex.org/A5003007491) | 有 | [DOI1](https://doi.org/10.1016/j.ijplas.2024.104158) / [DOI2](https://doi.org/10.1016/j.matdes.2022.111187) |
+| Hongchun Shang | 神经网络驱动rYld2004非关联各向异性硬化与温度相关本构（西安交通大学） | [A5049961566](https://openalex.org/A5049961566) | 有 | [DOI1](https://doi.org/10.1016/j.ijsolstr.2024.113052) / [DOI2](https://doi.org/10.1016/j.jmatprotec.2024.118298) |
+| Mingxu Shang | 金属宽应变率与复杂应力状态耦合延性断裂实验与建模（哈尔滨工业大学） | [A5043729853](https://openalex.org/A5043729853) | 有 | [DOI1](https://doi.org/10.1016/j.ijmecsci.2025.110183) / [DOI2](https://doi.org/10.1016/j.tws.2024.112508) |
+| Mohammad Javad Mirnia | 剪切至双轴拉伸宽应力状态MMC/GTN延性断裂准则标定与多尺度损伤建模 | [A5002422346](https://openalex.org/A5002422346) | 有 | [DOI1](https://doi.org/10.1016/j.tws.2023.111457) / [DOI2](https://doi.org/10.1016/j.jmatprotec.2020.116589) |
+| António Andrade-Campos | 虚场法（VFM）/FEMU非均质试验反演标定改进Johnson-Cook与机器学习本构（Univ. Aveiro） | [A5025743875](https://openalex.org/A5025743875) | 有 | [DOI1](https://doi.org/10.1016/j.ijmecsci.2021.106511) / [DOI2](https://doi.org/10.1111/str.12426) |
+| João M. P. Martins | 先进各向异性塑性与热力本构全场VFM/FEMU标定基准研究（Univ. Aveiro / UBS） | [A5047277120](https://openalex.org/A5047277120) | 无 | [DOI1](https://doi.org/10.1016/j.ijmecsci.2021.106511) / [DOI2](https://doi.org/10.1111/str.12426) |
+| Yingping Guan | 动态与高温变形下半耦合/耦合延性断裂准则建模及应用（燕山大学） | [A5101661888](https://openalex.org/A5101661888), [A5149997295](https://openalex.org/A5149997295) | 有 | [DOI1](https://doi.org/10.1016/j.engfracmech.2022.108689) / [DOI2](https://doi.org/10.1016/j.matdes.2026.116960) |
+| Jianguang Fang | 增材制造金属准静态/动态塑性断裂与弹塑性相场延性断裂建模（UTS） | [A5009826094](https://openalex.org/A5009826094), [A5144393470](https://openalex.org/A5144393470) | 有 | [DOI1](https://doi.org/10.1016/j.ijimpeng.2024.104972) / [DOI2](https://doi.org/10.1016/j.mechmat.2026.105597) |
+| Cunyi Li | 增材制造金属弹塑性相场断裂与高速拉伸塑性损伤演化（UTS / 同济） | [A5048466740](https://openalex.org/A5048466740) | 有 | [DOI1](https://doi.org/10.1016/j.ijimpeng.2024.104972) / [DOI2](https://doi.org/10.1016/j.ijmecsci.2023.108324) |
+
+轮询分层说明：`authors.yaml` 对 16 位奠基型/低频发文前辈学者标记了 `tier: extended`，按奇偶 ISO 周双周交替轮询并自动补偿 +14 天时间回溯窗，在零漏检前提下降低每周作者批处理请求开销。

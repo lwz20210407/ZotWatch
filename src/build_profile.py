@@ -14,12 +14,40 @@ from .storage import ProfileStorage
 from .utils import json_dumps, utc_now
 from .vectorizer import TextVectorizer
 from .problem_ranking import build_problem_profiles
+from .zotero_local import EXCLUDED_TYPES
 
 logger = logging.getLogger(__name__)
 
 # Bump when the profile.json layout changes in a way a consumer must notice.
 # 1 -> 2 added the manifest block (schema_version, vector_dim, derived_fingerprint).
 PROFILE_SCHEMA_VERSION = 2
+
+
+def _item_neighbor_meta(item: ZoteroItem, local_cfg) -> dict:
+    """Build index_items entry with Zotero item key and k-NN tier/completeness weights."""
+    core_keys = set(getattr(local_cfg, "core_collection_keys", None) or ())
+    broad_keys = set(getattr(local_cfg, "broad_collection_keys", None) or ())
+    col_set = set(item.collections or ())
+    if core_keys and (col_set & core_keys):
+        tier_weight = float(getattr(local_cfg, "core_collection_weight", 1.25))
+        is_core = True
+    elif broad_keys and col_set and col_set <= broad_keys:
+        tier_weight = float(getattr(local_cfg, "broad_collection_weight", 0.85))
+        is_core = False
+    else:
+        tier_weight = 1.0
+        is_core = False
+    has_abstract = len((item.abstract or "").strip()) >= 40
+    completeness = 1.0 if has_abstract else float(getattr(local_cfg, "missing_abstract_weight", 0.82))
+    return {
+        "key": item.key,
+        "title": item.title,
+        "doi": item.doi,
+        "year": item.year,
+        "tier_weight": round(tier_weight, 4),
+        "completeness": round(completeness, 4),
+        "is_core": is_core,
+    }
 
 
 class ProfileBuilder:
@@ -51,7 +79,7 @@ class ProfileBuilder:
 
     def run(self) -> ProfileArtifacts:
         items = [item for item in self.storage.iter_items() if item.title.strip()
-                 and item.raw.get("data", {}).get("itemType") not in {"note", "attachment", "annotation"}]
+                 and item.raw.get("data", {}).get("itemType") not in EXCLUDED_TYPES]
         if not items:
             raise RuntimeError("No items found in storage; run ingest before building profile.")
 
@@ -134,7 +162,7 @@ class ProfileBuilder:
             "centroid": centroid.tolist(),
             "top_authors": top_authors,
             "top_venues": top_venues,
-            "index_items": [{"title": item.title, "doi": item.doi} for item in items],
+            "index_items": [_item_neighbor_meta(item, self.settings.zotero.local) for item in items],
             # --- derived layer: recomputable from the stored vectors + current config ---
             "problem_profiles": build_problem_profiles(items, vectors, self.settings.research,
                                                        getattr(self, "feedback_entries", ())),
@@ -206,7 +234,7 @@ def verify_profile(base_dir: Path | str, settings: Settings) -> List[str]:
     return problems
 
 
-def rederive_profile(base_dir: Path | str, settings: Settings) -> dict:
+def rederive_profile(base_dir: Path | str, settings: Settings, feedback=()) -> dict:
     """Recompute the derived layer from the stored vectors and the CURRENT config.
 
     The derived layer is just the facet centroids: which library papers belong to each
@@ -229,7 +257,8 @@ def rederive_profile(base_dir: Path | str, settings: Settings) -> dict:
 
     storage = ProfileStorage(base / "data" / "profile.sqlite")
     try:
-        items = [item for item in storage.iter_items() if item.title.strip()]
+        items = [item for item in storage.iter_items() if item.title.strip()
+                 and item.raw.get("data", {}).get("itemType") not in EXCLUDED_TYPES]
         keyed = {key: vector for key, vector in storage.fetch_all_embeddings()}
     finally:
         storage.close()
@@ -239,7 +268,9 @@ def rederive_profile(base_dir: Path | str, settings: Settings) -> dict:
         raise RuntimeError("No embedded items in profile.sqlite; cannot rederive.")
     vectors = np.vstack([np.frombuffer(keyed[item.key], dtype=np.float32) for item in items])
 
-    profile["problem_profiles"] = build_problem_profiles(items, vectors, settings.research)
+    if len(items) == len(profile.get("index_items") or []):
+        profile["index_items"] = [_item_neighbor_meta(item, settings.zotero.local) for item in items]
+    profile["problem_profiles"] = build_problem_profiles(items, vectors, settings.research, feedback)
     profile["derived_fingerprint"] = now
     profile["derived_at"] = utc_now().isoformat()
     json_path.write_text(json_dumps(profile, indent=2), encoding="utf-8")

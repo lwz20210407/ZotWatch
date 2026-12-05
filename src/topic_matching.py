@@ -17,11 +17,19 @@ def normalize_text(text: str) -> str:
     text = re.sub(r"(?<!\w)ti[\s-]*6[\s-]*al[\s-]*4[\s-]*v(?!\w)", "ti6al4v", text)
     text = re.sub(r"(?<!\w)ti[\s-]*64(?!\w)", "ti6al4v", text)
     text = re.sub(
-        r"(?<!\w)(?:l[\s-]*pbf|lpbf|slm|pbf[\s-]*lb\s*/\s*m|"
-        r"selective laser melting|laser beam powder bed fusion|laser powder bed fusion)(?!\w)",
+        r"(?<!\w)(?:l[\s-]*pbf|lpbf|slm|dmls|pbf[\s-]*lb\s*/\s*m|"
+        r"selective laser melting|direct metal laser sintering|"
+        r"laser beam powder bed fusion|laser powder bed fusion)(?!\w)",
         "lpbf", text,
     )
     return " ".join(re.sub(r"[^\w\s]", " ", text).replace("_", " ").split())
+
+
+def canonical_venue_name(venue: str) -> str:
+    """Canonicalize journal titles across '&'/'and' and leading 'The'."""
+    cleaned = re.sub(r"\s*&\s*", " and ", str(venue or ""))
+    norm = normalize_text(cleaned)
+    return re.sub(r"^the\s+", "", norm)
 
 
 @lru_cache(maxsize=2048)

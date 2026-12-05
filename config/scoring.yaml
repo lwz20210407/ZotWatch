@@ -33,9 +33,9 @@ scales:
   # SJR is mapped from sjr_floor -> 0 to sjr_ceiling -> 1 in log space.
   sjr_floor: 0.3
   sjr_ceiling: 4.0
-  # Venues absent from data/journal_metrics.csv score slightly below average
-  # rather than receiving the same value as a top journal.
-  journal_unknown: 0.25
+  # Venues absent from data/journal_metrics.csv score below indexed Q1/Q2 mechanics
+  # journals (e.g. MMTA 0.71 -> 0.205) rather than outranking them at 0.25 (~SJR 0.82).
+  journal_unknown: 0.15
 
 # Retained so older configs keep loading; no longer used by the recency term.
 decay_days:
@@ -169,7 +169,13 @@ research_priorities:
          # alloy design（库内有 3D 打印钛合金合金设计）、metal matrix composite（库内 9 篇）。
          "gyroid", "laminated composite", "composite plate",
          "composite forming", "resistance heating",
-         "material design", "materials design", "microstructural design", "microstructure design"]
+         "material design", "materials design", "microstructural design", "microstructure design",
+         # 2026-12-05 结构性泛化补充：钛铝金属间化合物、块体非晶、异种连接与熔覆堆焊工艺
+         "Ti2AlNb", "Ti 2 AlNb", "TiAl", "titanium aluminide", "intermetallic",
+         "metallic glass", "bulk metallic glass", "BMG",
+         "dissimilar metal", "dissimilar alloy", "brazing", "laser cladding",
+         "wire arc additive", "WAAM", "friction stir",
+         "金属间化合物", "非晶合金", "异种金属", "钎焊", "激光熔覆", "搅拌摩擦"]
   # #23–#34: title-level research-object signals, not bans on metals, AI or microscopy.
   # Method-focused titles exempt these demotions; an incidental FE mention does not.
   - name: "工艺或组织设计主导"
@@ -186,19 +192,24 @@ research_priorities:
     required_groups:
       - ["processing map", "process window optimization", "process window optimisation",
          "energy-saving optimized parameters", "energy-efficient process parameters",
-         "low-power remelting process", "低功率重熔工艺",
+         "low-power remelting process", "laser remelting", "melt pool dynamics",
+         "scanning strategy", "scan strategy", "volumetric energy density",
+         "warpage", "低功率重熔工艺", "激光重熔", "熔池动力学", "扫描策略",
          "formability-performance trade-off", "nano-precipitation", "nanodispersions",
          "microstructural insights", "microstructure-controlled nanoscale deformation",
-         "hierarchical α microstructure", "hardness toughness trade-off",
+         "hierarchical α microstructure", "microstructures enable", "microstructure enables",
+         "hardness toughness trade-off", "strength toughness trade-off",
          "post processing microstructure tensile property relationship",
-         "加工图", "工艺窗口优化", "纳米析出"]
+         "加工图", "工艺窗口优化", "纳米析出", "强韧性匹配"]
   - name: "异种材料界面组织"
     multiplier: 0.55
     match_fields: title
     unless_title_terms: *mechanics_method_title
     required_groups:
-      - ["interface formation and evolution", "界面形成与演变"]
-      - ["multimaterial structure", "multi material structure", "多材料结构"]
+      - ["interface formation", "interfacial microstructure", "interface evolution",
+         "interface formation and evolution", "界面形成", "界面组织", "界面演变", "界面形成与演变"]
+      - ["multimaterial", "multi-material", "multi material", "dissimilar",
+         "multimaterial structure", "multi material structure", "多材料", "异种", "多材料结构"]
   - name: "原子尺度氢致开裂"
     multiplier: 0.55
     match_fields: title
@@ -211,23 +222,26 @@ research_priorities:
     match_fields: title
     unless_title_terms: ["high strain rate", "dynamic loading", "stress triaxiality", "triaxiality", "Lode", "高应变率", "动态加载", "应力三轴度"]
     required_groups:
-      - ["creep relaxation", "蠕变松弛"]
-      - ["fracture", "断裂"]
+      - ["creep relaxation", "creep crack", "creep-fatigue", "creep rupture", "蠕变松弛", "蠕变裂纹", "蠕变断裂"]
+      - ["fracture", "crack", "damage", "断裂", "裂纹", "损伤"]
   - name: "疲劳寿命预测"
     multiplier: 0.55
     match_fields: title
     unless_title_terms: *mechanics_method_title
     required_groups:
-      - ["fatigue life prediction", "疲劳寿命预测"]
-  # #36: a component-level torsional capacity check can mention fracture in the
+      - ["fatigue life prediction", "fatigue lifetime", "short-time evaluation",
+         "fatigue indicator parameter", "疲劳寿命预测", "加速寿命预测"]
+  # #36: a component-level load-capacity check can mention fracture in the
   # abstract without studying the material's fracture response or failure model.
   - name: "构件承载能力评估"
     multiplier: 0.55
     match_fields: title
     unless_title_terms: *mechanics_method_title
     required_groups:
-      - ["torsional load capacity", "扭转载荷承载能力", "抗扭承载力"]
-      - ["complex component", "complex part", "复杂构件", "复杂零件"]
+      - ["torsional load capacity", "bearing capacity", "ultimate load capacity",
+         "扭转载荷承载能力", "抗扭承载力", "极限承载力"]
+      - ["complex component", "complex part", "structural member", "bolted connection",
+         "复杂构件", "复杂零件", "栓接节点"]
   # Surface finishing papers can use constitutive and fracture laws as inputs.
   # Keep papers whose title identifies a mechanics contribution after finishing.
   - name: "表面精加工工艺"
@@ -349,3 +363,27 @@ whitelist_venues:
   - Journal of Engineering Mechanics
   - Journal of Mechanical Science and Technology
   - Intermetallics
+  - Journal of Materials Science & Technology
+  - Acta Mechanica Sinica
+  - Acta Mechanica Solida Sinica
+  - Mechanics of Advanced Materials and Structures
+  - International Journal of Applied Mechanics
+  - Finite Elements in Analysis and Design
+  - Modelling and Simulation in Materials Science and Engineering
+  - Strain
+  - Journal of Materials Research and Technology
+  - International Journal of Protective Structures
+  - Archives of Computational Methods in Engineering
+  - Extreme Mechanics Letters
+  - Virtual and Physical Prototyping
+  - Chinese Journal of Aeronautics
+  - Mechanics of Time-Dependent Materials
+  - Advanced Modeling and Simulation in Engineering Sciences
+  - Explosion and Shock Waves
+  - Acta Armamentarii
+  - Journal of Plasticity Engineering
+  - Chinese Journal of Theoretical and Applied Mechanics
+  - Chinese Journal of Solid Mechanics
+  - Chinese Journal of High Pressure Physics
+  - Rare Metal Materials and Engineering
+  - Acta Metallurgica Sinica

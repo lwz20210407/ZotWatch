@@ -3,14 +3,18 @@ openalex_anonymous_budget: 0.08
 # (help.openalex.org/access/pricing, checked 2026-10-05). Costs per call there:
 # list/filter $0.0001, search and semantic search $0.001, single-entity lookup free.
 openalex_key_budget: 0.8
-# 2026-10-05: OPENALEX_API_KEY added. All 179 topic queries x up to 2 pages = ~360
-# search calls (~$0.36), plus semantic, citation, lineage and metadata calls.
+# 2026-10-05 / 2026-12-05: OPENALEX_API_KEY added. All 194 topic queries x up to 2 pages
+# = ~388 search calls (~$0.39), plus semantic, citation, lineage and metadata calls.
 # Was 160 when the keyless budget ($0.08/day) stopped the topic loop after ~40 searches.
-openalex_max_requests: 600
-crossref_max_requests: 180
-# Crossref is free but slow (~6 s a query), so it keeps rotating 40 queries a run.
-topic_queries_per_run: 40
+openalex_max_requests: 650
+crossref_max_requests: 300
+# Crossref is free but ~4-6 s a query; 55 queries/run covers all 194 queries within
+# ~3.5 weeks (~25 days), closing the >30-day rotation gap against window_days=30.
+topic_queries_per_run: 55
+# Confirmed entity OpenAlex rotation per run: 6 entities/week covers ~18-19 tracked
+# institutions/venues within ~3 weeks (~21 days < window_days=30).
+entities_per_run: 6
 # OpenAlex runs every topic query every week now that the key lifts its budget; before,
 # each query came round only every ~4.5 weeks against a 30-day window.
-openalex_topic_queries_per_run: 200
+openalex_topic_queries_per_run: 220
 cache_hours: 48

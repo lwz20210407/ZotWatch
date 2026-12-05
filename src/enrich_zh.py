@@ -277,9 +277,14 @@ class ChineseEnricher:
     def save(self) -> None:
         if not self._dirty:
             return
+        max_entries = 1600
+        if len(self.cache) > max_entries:
+            # Python dicts preserve insertion order; keep the newest entries bounded for git.
+            keys = list(self.cache.keys())[-max_entries:]
+            self.cache = {k: self.cache[k] for k in keys}
         self.cache_path.parent.mkdir(parents=True, exist_ok=True)
         self.cache_path.write_text(
-            json.dumps(self.cache, ensure_ascii=False, indent=0, sort_keys=True),
+            json.dumps(self.cache, ensure_ascii=False, indent=0),
             encoding="utf-8")
         logger.info("Chinese enrichment cache: %d papers at %s", len(self.cache), self.cache_path)
 

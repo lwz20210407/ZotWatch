@@ -35,6 +35,7 @@ from markupsafe import Markup
 
 from .models import RankedWork
 from .citation_watch import recommendation_reasons
+from .push_to_zotero import coins_query, work_to_ris, zotero_select_url
 from .utils import beijing_now
 from .research_features import normalize_doi
 
@@ -237,6 +238,16 @@ def direction_hue(name: str, order: dict | None = None) -> dict:
 
 
 def anchor(work: RankedWork) -> str:
+    co_lib = work.extra.get("co_cited_by_library") or []
+    if co_lib:
+        sample = "》《".join(" ".join(str(x.get("title") or "").split()) for x in co_lib[:2] if x.get("title"))
+        suffix = f"（《{sample}》等）" if sample else ""
+        return f"共被引桥梁：被你近半年新入库的 {len(co_lib)} 篇文献共同引用{suffix}"
+    cites_lib = work.extra.get("cites_recent_library") or []
+    if cites_lib:
+        sample = "》《".join(" ".join(str(x.get("title") or "").split()) for x in cites_lib[:2] if x.get("title"))
+        suffix = f"（《{sample}》等）" if sample else ""
+        return f"前沿共施引桥梁：同时引用你近半年新入库的 {len(cites_lib)} 篇文献{suffix}"
     nearest = (work.extra.get("nearest_library_work") or {}).get("title")
     if nearest:
         # Shown in full: a truncated title is not enough to recognise which of
@@ -247,6 +258,11 @@ def anchor(work: RankedWork) -> str:
     if work.extra.get("referenced_by"):
         return f"被 {len(work.extra['referenced_by'])} 篇相关论文引用"
     return ""
+
+
+def anchor_zotero_url(work: RankedWork) -> str:
+    nearest = work.extra.get("nearest_library_work") or {}
+    return zotero_select_url(nearest.get("key")) if isinstance(nearest, dict) else ""
 
 
 def past_issues(current: Path, limit: int = 8) -> list:
@@ -554,6 +570,29 @@ _TEMPLATE = """
   .rb:hover{border-color:var(--accent);color:var(--accent-d);background:var(--accent-soft)}
   .rb-1:hover{border-color:#2f8f4e;color:#246b3b;background:#eaf6ee}
   .rb-2:hover{border-color:#b3341f;color:var(--must);background:var(--must-bg)}
+  .rb-ris{cursor:pointer;font:inherit;font-size:12.5px}
+  .rb-ris:hover{border-color:#1f6fb5;color:#17548a;background:#e9f2fb}
+  .Z3988{display:inline-block;width:0;height:0;overflow:hidden;vertical-align:top}
+  .zchk{margin-left:auto;display:inline-flex;align-items:center;gap:5px;font-size:12px;
+    color:var(--muted);cursor:pointer;user-select:none}
+  .zchk input{accent-color:var(--accent);cursor:pointer}
+  .zopen{display:inline-block;margin-left:8px;font-size:12px;font-weight:600;
+    color:var(--accent-d);text-decoration:none;white-space:nowrap}
+  .zopen:hover{text-decoration:underline}
+  .zexp{width:100%;padding:7px 10px;margin-top:6px;border:1px solid var(--line);
+    border-radius:9px;background:var(--soft);font:inherit;font-size:12.5px;font-weight:600;
+    color:var(--ink);cursor:pointer;text-align:center;transition:.12s}
+  .zexp:hover:not(:disabled){border-color:var(--accent);background:var(--accent-soft);color:var(--accent-d)}
+  .zexp:disabled{opacity:.48;cursor:not-allowed}
+  .mech-strip{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}
+  .mpill{display:inline-flex;align-items:center;padding:2.5px 9px;border-radius:6px;
+    font-size:12px;font-weight:500;line-height:1.5;background:var(--soft);color:var(--body);
+    border:1px solid var(--line)}
+  .mpill.mp-material{background:#f5f0ea;color:#41352b;font-weight:600}
+  .mpill.mp-model{background:#eef1fb;color:#2f3e8f;border-color:#d8dff5}
+  .mpill.mp-solver{background:#f3ecfa;color:#5d3185;border-color:#e4d5f4}
+  .mpill.mp-open{background:#e7f6ec;color:#1f6b39;border-color:#bfe5cb;font-weight:600}
+  .mpill.mp-oa{background:#e6f6f6;color:#0f6c6c;border-color:#c2e8e8}
 
   /* ---------------- right rail ---------------- */
   aside.right{top:22px}
@@ -727,6 +766,17 @@ _TEMPLATE = """
   </div>
   {% endif %}
 
+  {% if counts.total %}
+  <div class="panel">
+    <h3>{{ icon('book') }} 导入本地 Zotero</h3>
+    <div class="hint" style="margin:0 0 8px">已内嵌 COinS 元数据，可直接点浏览器 Zotero Connector 插件批量抓取；或导出含中文导读笔记的 RIS 文件双击入库。</div>
+    <button type="button" class="zexp" id="exportPickedRis" disabled>导出已勾选 .ris (0)</button>
+    {% if counts.must_read %}
+    <button type="button" class="zexp" id="exportMustRis">导出全部必读 .ris ({{ counts.must_read }})</button>
+    {% endif %}
+  </div>
+  {% endif %}
+
   <div class="panel">
     <h3>{{ icon('clock') }} 关于本期</h3>
     <div style="font-size:13px;line-height:1.75;color:var(--muted)">
@@ -770,12 +820,15 @@ _TEMPLATE = """
 {% set zh = work.extra.get('abstract_zh') %}
 {% set abs_lead, abs_rest = split_abstract(work.abstract) %}
 {% set hue = direction_hue(dir, hue_order) %}
-<article id="p{{ rank }}" data-dir="{{ dir }}" data-must="{{ 1 if work.label == 'must_read' else 0 }}"
-         style="--hue:{{ hue.fg }};--hue-soft:{{ hue.bg }}">
+<article {% if rank %}id="p{{ rank }}" {% endif %}data-dir="{{ dir }}" data-must="{{ 1 if work.label == 'must_read' else 0 }}"
+         data-slug="{{ (normalize_doi(work.doi) or work.identifier or 'paper')|replace('/', '_')|replace(':', '_') }}"
+         data-ris="{{ work_to_ris(work) }}" style="--hue:{{ hue.fg }};--hue-soft:{{ hue.bg }}">
+  <span class="Z3988" title="{{ coins_query(work) }}"></span>
   <div class="badges">
     {% if rank %}<span class="rank">{{ '%02d'|format(rank) }}</span>{% endif %}
     {% if work.label == 'must_read' %}<span class="pill p-must">必读</span>{% endif %}
     {% if dir %}<span class="pill p-dir" style="color:{{ hue.fg }};background:{{ hue.bg }}">{{ dir }}</span>{% endif %}
+    <label class="zchk" title="勾选以批量导出至本地 Zotero"><input type="checkbox" class="ris-pick" /><span>选入 Zotero</span></label>
   </div>
 
   <a class="title" href="{{ work.url or '#' }}" target="_blank" rel="noopener">{{ work.title }}{%
@@ -790,6 +843,14 @@ _TEMPLATE = """
   {% for topic in work.extra.get('research_topics', []) %}<div class="line"><a href="{{ topic.url }}">专题概览：{{ topic.title }}</a></div>{% endfor %}
   {% for entity in work.extra.get('watched_entities', []) %}<div class="line">已确认实体匹配：{{ entity.name }}（{{ {'person':'学者','organization':'机构','venue':'期刊/会议'}.get(entity.kind, entity.kind) }}）</div>{% endfor %}
   {% if work.extra.get('entity_discovery_note') %}<div class="line">{{ work.extra.entity_discovery_note }}</div>{% endif %}
+
+  {% if work.extra.get('mechanics_pills') %}
+  <div class="mech-strip" aria-label="力学参数与可复现标签">
+    {% for pill in work.extra.mechanics_pills %}
+    <span class="mpill mp-{{ pill.kind }}">{{ pill.label }}</span>
+    {% endfor %}
+  </div>
+  {% endif %}
 
   {% if work.extra.get('tldr_zh') %}<div class="tldr">{{ work.extra.tldr_zh }}</div>{% endif %}
 
@@ -809,7 +870,8 @@ _TEMPLATE = """
   {% endfor %}
 
   {% set a = anchor(work) %}
-  {% if a %}<div class="why">{{ icon('target', 14) }}<span>{{ a }}</span></div>{% endif %}
+  {% set zurl = anchor_zotero_url(work) %}
+  {% if a %}<div class="why">{{ icon('target', 14) }}<span>{{ a }}{% if zurl %}<a class="zopen" href="{{ zurl }}" title="在桌面端 Zotero 中直接打开该库内参考文献">在 Zotero 定位 ↗</a>{% endif %}</span></div>{% endif %}
 
   <div class="foot">
     <span class="m rel" title="综合相关度，0–1">{{ icon('target', 14) }}相关度
@@ -818,6 +880,7 @@ _TEMPLATE = """
     <span class="m">被引用 <b>{{ citation_label(work) }}</b></span>
     {% if work.doi %}<span class="m">{{ icon('link', 14) }}<a href="https://doi.org/{{ normalize_doi(work.doi) }}"
        target="_blank" rel="noopener">{{ normalize_doi(work.doi) }}</a></span>{% endif %}
+    <button type="button" class="rb rb-ris" title="下载含中文导读笔记的 .ris 文件，双击直接导入本地 Zotero">导入 Zotero (.ris)</button>
     {% set rates = rating_buttons(work) %}
     {% if rates %}
     <span class="rate" title="将打开公开 GitHub Issue，需你确认提交，请勿填写私人笔记">
@@ -881,6 +944,7 @@ _TEMPLATE = """
 {% for a in lineage.ancestors %}
   <li><span class="yr">{{ a.year or '—' }}</span><a href="{{ a.url }}" target="_blank" rel="noopener">{{ a.title }}</a>
     <span class="tag {{ 'in' if a.in_library else 'out' }}">{{ '文库已有' if a.in_library else '文库没有 · 可补读' }}</span>
+    {% if a.library_key and zotero_select_url(a.library_key) %}<a class="zopen" href="{{ zotero_select_url(a.library_key) }}">Zotero 定位 ↗</a>{% endif %}
     <span class="by">被 {% for r in a.cited_by %}<a href="#p{{ r }}">#{{ r }}</a>{{ ' ' if not loop.last }}{% endfor %} 引用</span></li>
 {% endfor %}
 </ol>
@@ -890,7 +954,7 @@ _TEMPLATE = """
 <ul class="lin-pap">
 {% for p in lineage.papers %}
   <li><a href="#p{{ p.rank }}">#{{ p.rank }}</a> {{ p.title }}
-    <div class="lin-lib">{% for l in p.library %}<span>{{ l.title }}{% if l.year %}（{{ l.year }}）{% endif %}</span>{% endfor %}{%
+    <div class="lin-lib">{% for l in p.library %}<span>{{ l.title }}{% if l.year %}（{{ l.year }}）{% endif %}{% if l.key and zotero_select_url(l.key) %}<a class="zopen" href="{{ zotero_select_url(l.key) }}">Zotero 定位 ↗</a>{% endif %}</span>{% endfor %}{%
       if p.library_total > p.library|length %}<span>…共 {{ p.library_total }} 篇</span>{% endif %}</div></li>
 {% endfor %}
 </ul>
@@ -1126,7 +1190,64 @@ _TEMPLATE = """
 
 </div>
 <script>
+function downloadRis(content, filename) {
+  if (!content) return;
+  var blob = new Blob([content], {type: 'application/x-research-info-systems;charset=utf-8'});
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+}
+
+function updatePickedCount() {
+  var btn = document.getElementById('exportPickedRis');
+  if (!btn) return;
+  var n = document.querySelectorAll('.ris-pick:checked').length;
+  btn.disabled = n === 0;
+  btn.textContent = '导出已勾选 .ris (' + n + ')';
+}
+
+document.addEventListener('change', function (e) {
+  if (e.target.classList.contains('ris-pick')) updatePickedCount();
+});
+
 document.addEventListener('click', function (e) {
+  var singleRis = e.target.closest('.rb-ris');
+  if (singleRis) {
+    var art = singleRis.closest('article');
+    if (art && art.dataset.ris) {
+      downloadRis(art.dataset.ris, 'zotwatch-' + (art.id || art.dataset.slug || 'paper') + '.ris');
+    }
+    return;
+  }
+  if (e.target.id === 'exportPickedRis') {
+    var chunks = [], seenPicked = new Set();
+    document.querySelectorAll('.ris-pick:checked').forEach(function (chk) {
+      var art = chk.closest('article');
+      if (art && art.dataset.ris && !seenPicked.has(art.dataset.ris)) {
+        seenPicked.add(art.dataset.ris);
+        chunks.push(art.dataset.ris);
+      }
+    });
+    downloadRis(chunks.join('\\r\\n'), 'zotwatch-selected-{{ date_label }}.ris');
+    return;
+  }
+  if (e.target.id === 'exportMustRis') {
+    var mustChunks = [], seenMust = new Set();
+    document.querySelectorAll('article[data-must="1"]').forEach(function (art) {
+      if (art.closest('details.trial')) return;
+      if (art.dataset.ris && !seenMust.has(art.dataset.ris)) {
+        seenMust.add(art.dataset.ris);
+        mustChunks.push(art.dataset.ris);
+      }
+    });
+    downloadRis(mustChunks.join('\\r\\n'), 'zotwatch-must-read-{{ date_label }}.ris');
+    return;
+  }
   var more = e.target.closest('.more');
   if (more) {
     var box = more.closest('article').querySelector('.abs:not(.zh)');
@@ -1231,7 +1352,9 @@ def render_html(works: List[RankedWork], output_path: Path | str, *, watched_wor
         clamp_at=ABSTRACT_CLAMP,
         recommendation_reasons=recommendation_reasons,
         authors_line=authors_line, source_line=source_line, direction=direction,
-        anchor=anchor, clamp=clamp, split_abstract=split_abstract, icon=icon,
+        anchor=anchor, anchor_zotero_url=anchor_zotero_url,
+        coins_query=coins_query, work_to_ris=work_to_ris, zotero_select_url=zotero_select_url,
+        clamp=clamp, split_abstract=split_abstract, icon=icon,
         published_label=published_label,
         normalize_doi=normalize_doi,
         direction_hue=direction_hue,

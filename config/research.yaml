@@ -34,6 +34,23 @@ lineage_max_requests: 40
 aminer_abstract_fill: false
 aminer_abstract_limit: 10
 aminer_abstract_budget_yuan: 0.20
+# 近期活跃焦点加权与 Zotero 隐式正反馈闭环（2026-12-05）：
+# 近 recent_profile_days 天新入库文献在构建各研究方向质心时赋予 recent_profile_weight 倍权重；
+# 曾被周报推送、事后被收入本地 Zotero 文库的论文自动记为隐式正反馈，激活查询偏好调度与种子提议。
+recent_profile_days: 180
+recent_profile_weight: 2.0
+implicit_zotero_feedback: true
+# 二阶增强（2026-12-05）：
+# 1) 精排前免费多源摘要恢复（Semantic Scholar Batch + EuropePMC + OpenAlex），解决 Elsevier/Springer 空摘要盲评；
+# 2) Semantic Scholar 式正负原型 Rocchio 对比向量调整，利用已标不相关/已入库论文向量做语义级抑制与提振；
+# 3) Elicit/SciSpace 式力学本构与冲击结构化参数胶囊提取（材料工艺态、应变率、温度、应力状态、求解器与开源代码/数据徽章）。
+pre_rank_abstract_recovery: true
+pre_rank_abstract_limit: 80
+contrastive_feedback_enabled: true
+contrastive_max_penalty: 0.12
+contrastive_max_boost: 0.05
+contrastive_neg_threshold: 0.58
+mechanics_cards_enabled: true
 
 # 方向划分依据本人 2026-09-19 给出的博士课题定义：
 #
@@ -69,11 +86,14 @@ facets:
     # 2026-09-19 那期里 "LPBF 316L steel" 和 "FFF-sintered 316L/17-4PH steels" 就是靠
     # terms 里的 LPBF 挂进来的，再被质心 argmax 一取，钢的论文被标成了「增材 TC4」。
     # 其他方向（温度/应变率/断裂/反演…）是条件、现象或方法，OR 是对的，不设 requires。
-    requires: [Ti-6Al-4V, Ti6Al4V, TC4, Ti64, titanium, 钛]
-    terms: [LPBF, SLM, selective laser melting, laser powder bed fusion, PBF-LB/M, additively manufactured,
+    # 这条方向断言的是「增材 TC4 材料事实」，必须明确指明 TC4 / Ti-6Al-4V / Grade 5/23。
+    # 此前包含裸词 titanium / 钛，导致 LPBF Ti2AlNb 金属间化合物（#46）等被误贴为「增材 TC4」。
+    requires: [Ti-6Al-4V, Ti6Al4V, TC4, Ti64, Grade 5, Grade 23, Gr5]
+    terms: [LPBF, SLM, DMLS, direct metal laser sintering, selective laser melting,
+            laser powder bed fusion, PBF-LB/M, additively manufactured,
             build orientation, build direction, lack of fusion, porosity, defect morphology,
             as-built anisotropy, texture-induced anisotropy, hot isostatic pressing,
-            增材, 激光粉末床熔融, 孔隙, 成形方向, 各向异性]
+            增材, 激光粉末床熔融, 激光选区熔化, 孔隙, 成形方向, 各向异性]
     use: 可作为缺陷形貌与成形方向如何改变塑性流动和断裂行为的机制线索
     verify: 核对是否给出应力应变或断裂数据（而非只有组织照片）、制备参数与热处理状态、是否与你的试样同一工艺窗口
 
@@ -105,7 +125,8 @@ facets:
     terms: [stress triaxiality, Lode, Lode angle, yield criterion, yield surface, flow potential,
             non-associated flow, anisotropic plasticity, negative triaxiality, plane strain, pure shear,
             biaxial loading, nonproportional loading, combined loading, strain path change,
-            notched specimen, shear compression specimen, hat-shaped specimen,
+            notched specimen, shear compression specimen, hat-shaped specimen, Peirs specimen,
+            Arcan, in-plane torsion, cruciform specimen, open-hole tension, mini-punch,
             应力三轴度, 罗德, 屈服面, 屈服准则, 非关联, 各向异性, 非比例加载, 缺口试样]
     use: 可作为屈服面形式、压力/Lode 依赖与试样构型设计的比较线索
     verify: 核对应力状态覆盖范围、是否含负三轴度、加载路径是否比例
@@ -151,6 +172,7 @@ facets:
             infrared thermography, parameter optimization, multi-objective optimization,
             sensitivity analysis, parameter identifiability, uncertainty quantification,
             surrogate model, data-driven constitutive, physics-informed neural network,
+            EUCLID, input convex neural network, ICNN, thermodynamically consistent neural network,
             参数标定, 反演, 数字图像相关, 灵敏度, 不确定度]
     use: 可作为全场反演流程、目标函数与可辨识性分析的参考
     verify: 核对测量误差、边界条件、训练与验证数据是否分离
@@ -160,7 +182,8 @@ facets:
     aminer_phrases: [return mapping, VUMAT]
     semantic_query: "User material subroutine implementation of metal plasticity and damage in explicit finite element codes: UMAT, VUMAT, LS-DYNA, Abaqus, stress integration, mesh objectivity."
     name: 用户子程序与数值实现
-    terms: [UMAT, VUMAT, UMAT41, user-defined material, LS-DYNA, Abaqus, MAT_224, MAT_ADD_DAMAGE_DIEM,
+    terms: [UMAT, VUMAT, UMAT41, user-defined material, LS-DYNA, Abaqus, MAT_224,
+            tabulated Johnson-Cook, MAT_ADD_DAMAGE_DIEM, CrachFEM, CrashFEM, MAT_187, SAMP-1, MAT_107,
             return mapping, stress integration, consistent tangent, objective stress rate,
             element deletion, element erosion, mesh objectivity, mesh dependence, mesh sensitivity,
             nonlocal damage, regularization, regularisation, characteristic length, fracture energy,

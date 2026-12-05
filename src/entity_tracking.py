@@ -28,9 +28,17 @@ def validate_registry(data):
     for row in data['entries']:
         if not isinstance(row, dict) or row.get('kind') not in KINDS:
             raise ValueError('Unknown entity kind')
-        if not isinstance(row.get('aminer_id'), str) or not re.fullmatch(r'[a-zA-Z0-9_-]{1,128}', row['aminer_id']):
-            raise ValueError('Invalid AMiner identity')
-        key = row['kind'] + ':' + row['aminer_id']
+        aminer_id = row.get('aminer_id', '')
+        ids = row.get('openalex_ids', [])
+        if aminer_id == '':
+            if not isinstance(ids, list) or not ids:
+                raise ValueError('OpenAlex-only entity requires at least one OpenAlex identity')
+            first_oa = ids[0] if isinstance(ids[0], str) else ''
+            key = f"{row['kind']}:openalex:{first_oa}"
+        else:
+            if not isinstance(aminer_id, str) or not re.fullmatch(r'[a-zA-Z0-9_-]{1,128}', aminer_id):
+                raise ValueError('Invalid AMiner identity')
+            key = row['kind'] + ':' + aminer_id
         if row.get('key') != key or key in keys:
             raise ValueError('Duplicate or inconsistent entity key')
         keys.add(key)
@@ -38,7 +46,6 @@ def validate_registry(data):
             raise ValueError('Invalid entity name/status')
         if not isinstance(row.get('reason'), str) or not row['reason'].strip() or len(row['reason']) > 1000:
             raise ValueError('A confirmation reason is required')
-        ids = row.get('openalex_ids', [])
         row.setdefault('openalex_ids', [])
         row.setdefault('issns', [])
         if not isinstance(row['issns'], list) or (row['issns'] and row['kind'] != 'venue') or any(not valid_issn(v) for v in row['issns']):
@@ -77,14 +84,28 @@ def confirm(base, review_path, ident, *, reason, openalex_ids=(), issns=()):
     candidates = review.get('candidates')
     if not isinstance(candidates, list):
         raise ValueError('Invalid review candidates')
-    matches = [r for r in candidates if isinstance(r, dict) and str(r.get('id') or r.get('org_id') or '') == ident]
+    is_oa_provider = review.get('provider') == 'openalex'
+    def _cand_matches(r):
+        raw_id = str(r.get('id') or r.get('org_id') or '')
+        if raw_id == ident:
+            return True
+        return is_oa_provider and raw_id.rsplit('/', 1)[-1] == ident
+    matches = [r for r in candidates if isinstance(r, dict) and _cand_matches(r)]
     if len(matches) != 1:
         raise ValueError('Select exactly one unambiguous returned ID')
     candidate = matches[0]
-    name = next((candidate.get(k) for k in ('name', 'org_name', 'name_en', 'name_zh') if isinstance(candidate.get(k), str) and candidate[k].strip()), '')
-    key = review['kind'] + ':' + ident
-    row = {'key': key, 'kind': review['kind'], 'aminer_id': ident, 'name': name, 'enabled': True,
-        'openalex_ids': list(openalex_ids), 'issns': list(issns), 'reason': reason, 'review_sha256': hashlib.sha256(raw).hexdigest(),
+    name = next((candidate.get(k) for k in ('name', 'org_name', 'name_en', 'name_zh', 'display_name') if isinstance(candidate.get(k), str) and candidate[k].strip()), '')
+    is_openalex_review = review.get('provider') == 'openalex' and bool(re.fullmatch(KINDS[review['kind']] + r'\d+', ident))
+    if is_openalex_review:
+        oa_list = list(dict.fromkeys([ident, *openalex_ids]))
+        key = f"{review['kind']}:openalex:{oa_list[0]}"
+        aminer_val = ''
+    else:
+        oa_list = list(openalex_ids)
+        key = review['kind'] + ':' + ident
+        aminer_val = ident
+    row = {'key': key, 'kind': review['kind'], 'aminer_id': aminer_val, 'name': name, 'enabled': True,
+        'openalex_ids': oa_list, 'issns': list(issns), 'reason': reason, 'review_sha256': hashlib.sha256(raw).hexdigest(),
         'confirmed_at': datetime.now(timezone.utc).isoformat()}
     from .research_archive import publication_lock
     with publication_lock(Path(base) / 'config'):
@@ -126,7 +147,7 @@ def mark_entities(work, entries):
     for row in entries:
         if not row['enabled']:
             continue
-        evidence = 'aminer_id' if row['aminer_id'] in identities[row['kind']] else 'openalex_id' if set(row['openalex_ids']) & oa[row['kind']] else ''
+        evidence = 'aminer_id' if (row.get('aminer_id') and row['aminer_id'] in identities[row['kind']]) else 'openalex_id' if set(row['openalex_ids']) & oa[row['kind']] else ''
         if not evidence and row['kind'] == 'venue' and set(row.get('issns', [])) & strings(extra.get('issns', [])):
             evidence = 'issn'
         if evidence:
@@ -135,8 +156,14 @@ def mark_entities(work, entries):
     return work.model_copy(update={'extra': extra})
 
 
-def fetch_entities(session, settings, entries, since, cache_dir):
-    """At most two confirmed OpenAlex mappings, one page each, in the existing budget."""
+ORG_MECHANICS_SEARCH = (
+    'plasticity OR fracture OR constitutive OR "damage evolution" OR "damage model" '
+    'OR Hopkinson OR ballistic OR "Ti-6Al-4V" OR TC4 OR "adiabatic shear" OR VUMAT OR GISSMO'
+)
+
+
+def fetch_entities(session, settings, entries, since, cache_dir, *, per_run=2):
+    """Bounded confirmed OpenAlex mappings per run, one page each, in the existing budget."""
     from .author_watch import candidate_from_openalex
     from .source_paging import iter_works
     eligible = [r for r in entries if r['enabled'] and r['openalex_ids']]
@@ -154,7 +181,8 @@ def fetch_entities(session, settings, entries, since, cache_dir):
     results = []
     fields = {'person': 'authorships.author.id', 'organization': 'authorships.institutions.id', 'venue': 'primary_location.source.id'}
     attempted = 0
-    for offset in range(min(2, len(eligible))):
+    batch_limit = max(1, int(per_run or 2))
+    for offset in range(min(batch_limit, len(eligible))):
         row = eligible[(start + offset) % len(eligible)]; attempted += 1
         try:
             # 100, not 20. On 2026-10-01 Dirk Mohr alone reported 28 works in the window
@@ -163,6 +191,8 @@ def fetch_entities(session, settings, entries, since, cache_dir):
             # request per entity -- the rotation below remains the budget control.
             params = {'filter': f"{fields[row['kind']]}:{'|'.join(row['openalex_ids'])},from_publication_date:{since.date().isoformat()}",
                       'sort': 'publication_date:desc', 'per-page': 100, 'mailto': settings.sources.openalex.mailto}
+            if row['kind'] == 'organization':
+                params['search'] = ORG_MECHANICS_SEARCH
             for item in iter_works(session, 'https://api.openalex.org/works', params, provider='openalex', max_pages=1,
                     interval_seconds=settings.sources.request_interval_seconds, logger=logger, context='Confirmed entity watch'):
                 work = candidate_from_openalex(item)

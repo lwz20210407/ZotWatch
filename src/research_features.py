@@ -6,7 +6,7 @@ import logging
 import re
 from collections import defaultdict
 from itertools import combinations
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import urlencode
 
@@ -129,6 +129,49 @@ def load_feedback(base_dir, config, saved=()):
             entries.pop(feedback_key(entry), None)
             entries[feedback_key(entry)] = entry  # Explicit local configuration takes precedence.
     return list(entries.values())
+
+
+def implicit_zotero_feedback(library_items, sent_history, config, existing_entries=()):
+    """Infer positive ('direct') feedback when a previously delivered DOI is later saved to Zotero.
+
+    Explicit feedback always takes precedence, and only items carrying a Zotero dateAdded on or
+    after the delivery date qualify so pre-existing library items cannot fabricate votes.
+    """
+    if not isinstance(sent_history, dict) or not sent_history:
+        return []
+    explicit_dois = {normalize_doi(e.doi) for e in (existing_entries or ()) if getattr(e, "doi", "")}
+    allowed = {f.id for f in config.facets}
+    inferred = []
+    for item in library_items:
+        doi = normalize_doi(getattr(item, "doi", None))
+        if not doi or doi in explicit_dois:
+            continue
+        sent_raw = sent_history.get("work:" + doi)
+        if not sent_raw:
+            continue
+        added_raw = (getattr(item, "raw", None) or {}).get("data", {}).get("dateAdded")
+        if not added_raw:
+            continue
+        try:
+            sent_dt = iso_to_datetime(str(sent_raw))
+            added_dt = iso_to_datetime(str(added_raw))
+        except (ValueError, TypeError):
+            continue
+        if not sent_dt or not added_dt:
+            continue
+        if sent_dt.tzinfo is None:
+            sent_dt = sent_dt.replace(tzinfo=timezone.utc)
+        if added_dt.tzinfo is None:
+            added_dt = added_dt.replace(tzinfo=timezone.utc)
+        if added_dt < sent_dt - timedelta(days=1):
+            continue
+        facets = [f for f in facet_ids(item, config) if f in allowed][:20]
+        try:
+            inferred.append(FeedbackEntry(doi=doi, rating="direct", facets=facets, reason="useful_method"))
+            explicit_dois.add(doi)
+        except ValueError:
+            continue
+    return inferred
 
 
 def save_feedback(base_dir, entry, config):

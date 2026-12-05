@@ -59,7 +59,10 @@ def merge_candidates(works):
             continue
         old = merged[key]
         extra = {**work.extra, **old.extra}
-        for field in ("cites_seeds", "referenced_by", "watched_authors", "provenance", "aminer_author_ids", "aminer_org_ids", "issns"):
+        for field in (
+            "cites_seeds", "referenced_by", "co_cited_by_library", "cites_recent_library",
+            "watched_authors", "provenance", "aminer_author_ids", "aminer_org_ids", "issns",
+        ):
             rows = old.extra.get(field, []) + work.extra.get(field, [])
             if field == "provenance" and not work.extra.get(field):
                 rows.append({"provider": work.source})
@@ -94,6 +97,8 @@ def merge_candidates(works):
             updates["published"] = work.published
             extra["date_precision"] = new_precision
             fields["published"] = work.source
+        if extra.get("co_cited_by_library"):
+            extra["co_citation_count"] = len(extra["co_cited_by_library"])
         extra["field_sources"] = fields
         merged[key] = old.model_copy(update={**updates, "extra": extra})
     return list(merged.values())
@@ -152,7 +157,7 @@ class CitationDiscovery:
             result.extend(self.query(f"{field}:" + "|".join(ids[offset:offset + 20])))
         return result
 
-    def fetch(self, dynamic_works=()):
+    def fetch(self, dynamic_works=(), *, library_items=()):
         if not self.config.enabled:
             return []
         configured = {s.openalex_id for s in self.config.seeds}
@@ -206,9 +211,126 @@ class CitationDiscovery:
             work.extra.update(discovery_route="citation_watch", referenced_by=cited_by[ident],
                               referenced_works=sorted(reference_ids(raw)))
             found.append(work)
+
+        if library_items and getattr(self.config, "co_citation_bridge_enabled", True):
+            found.extend(self._discover_library_bridges(library_items, now, since))
+
         logger.info("Citation discovery: %d seeds, %d parents, %d candidates, %d queries",
                     len(self.seed_records), len(parents), len(found), self.requests)
         return self.annotate(merge_candidates(found))
+
+    def _discover_library_bridges(self, library_items, now: datetime, since: datetime) -> list:
+        """ResearchRabbit/Inciteful-style 2-hop co-citation bridges over recent Zotero additions."""
+        from .lineage import _norm_title_key, norm_doi
+        from .utils import iso_to_datetime
+
+        lib_list = list(library_items)
+        if not lib_list:
+            return []
+        known_dois = {norm_doi(it.doi) for it in lib_list if getattr(it, "doi", None) and norm_doi(it.doi)}
+        known_titles = {_norm_title_key(it.title) for it in lib_list if _norm_title_key(getattr(it, "title", ""))}
+        cutoff = now - timedelta(days=int(getattr(self.config, "co_citation_recent_days", 180)))
+        core_cols = set(getattr(self.settings.zotero.local, "core_collection_keys", None) or ())
+
+        recent_seeds = []
+        for it in lib_list:
+            d = norm_doi(getattr(it, "doi", None))
+            if not d or "|" in d or "," in d or not re.fullmatch(r"10\.\d{4,9}/\S+", d):
+                continue
+            added_raw = (getattr(it, "raw", None) or {}).get("data", {}).get("dateAdded")
+            try:
+                added_dt = iso_to_datetime(str(added_raw)) if added_raw else None
+            except (ValueError, TypeError):
+                added_dt = None
+            if not added_dt:
+                continue
+            if added_dt.tzinfo is None:
+                added_dt = added_dt.replace(tzinfo=timezone.utc)
+            if added_dt < cutoff:
+                continue
+            is_core = int(bool(core_cols and (set(getattr(it, "collections", None) or ()) & core_cols)))
+            recent_seeds.append(((is_core, added_dt.timestamp()), d, it))
+
+        if len(recent_seeds) < int(getattr(self.config, "co_citation_min_shared", 3)):
+            return []
+        recent_seeds.sort(key=lambda row: row[0], reverse=True)
+        max_seeds = int(getattr(self.config, "co_citation_max_library_seeds", 80))
+        seed_dois = ["https://doi.org/" + d for _, d, _ in recent_seeds[:max_seeds]]
+
+        seed_raws = []
+        for offset in range(0, len(seed_dois), 40):
+            if self.requests >= self.config.max_requests:
+                break
+            chunk = seed_dois[offset:offset + 40]
+            seed_raws.extend(self.query("doi:" + "|".join(chunk)))
+
+        lib_records = {}
+        for raw in seed_raws:
+            ident = wid(raw.get("id"))
+            if ident:
+                lib_records[ident] = raw
+        if not lib_records:
+            return []
+
+        min_shared = int(getattr(self.config, "co_citation_min_shared", 3))
+        co_cited: dict[str, list] = defaultdict(list)
+        for lib_wid, raw in lib_records.items():
+            ev = evidence(raw)
+            for ref in reference_ids(raw):
+                if ref not in lib_records and ref not in self.seed_records:
+                    co_cited[ref].append(ev)
+
+        bridge_ids = [
+            ref for ref, citers in sorted(co_cited.items(), key=lambda kv: (-len(kv[1]), kv[0]))
+            if len(citers) >= min_shared
+        ][:25]
+
+        bridges = []
+        if bridge_ids and self.requests < self.config.max_requests:
+            for raw in self.resolve(bridge_ids):
+                work = candidate_from_openalex(raw)
+                ident = wid(raw.get("id"))
+                if work is None or ident not in co_cited or not work.published or work.published > now:
+                    continue
+                if norm_doi(work.doi) in known_dois or _norm_title_key(work.title) in known_titles:
+                    continue
+                citers = co_cited[ident]
+                work.extra.update(
+                    discovery_route="co_citation_bridge",
+                    co_cited_by_library=citers,
+                    co_citation_count=len(citers),
+                    referenced_by=citers,
+                    referenced_works=sorted(reference_ids(raw)),
+                )
+                bridges.append(work)
+
+        # Forward co-citing bridge: recent papers citing >= 2 of the top recent library works.
+        top_lib_ids = list(lib_records.keys())[:18]
+        for offset in range(0, len(top_lib_ids), 6):
+            if self.requests >= self.config.max_requests:
+                break
+            group = top_lib_ids[offset:offset + 6]
+            filt = (f"cites:{'|'.join(group)},from_publication_date:{since.date().isoformat()},"
+                    f"to_publication_date:{now.date().isoformat()}")
+            for raw in self.query(filt, sort="publication_date:desc", max_pages=1):
+                work = candidate_from_openalex(raw)
+                matches = reference_ids(raw) & lib_records.keys()
+                if work is None or len(matches) < 2 or not work.published or not since <= work.published <= now:
+                    continue
+                if norm_doi(work.doi) in known_dois:
+                    continue
+                cited_ev = [evidence(lib_records[k]) for k in sorted(matches)]
+                work.extra.update(
+                    discovery_route="co_citation_bridge",
+                    cites_recent_library=cited_ev,
+                    cites_seeds=[*(work.extra.get("cites_seeds") or []), *cited_ev],
+                    referenced_works=sorted(reference_ids(raw)),
+                )
+                bridges.append(work)
+
+        logger.info("Co-citation bridge discovery: %d recent library seeds -> %d bridge candidates",
+                    len(lib_records), len(bridges))
+        return bridges
 
     def annotate(self, works):
         result = []
@@ -235,7 +357,12 @@ class CitationDiscovery:
 
 
 def citation_strength(extra):
-    direct = bool(extra.get("cites_seeds") or extra.get("referenced_by"))
+    direct = bool(
+        extra.get("cites_seeds")
+        or extra.get("referenced_by")
+        or extra.get("co_cited_by_library")
+        or extra.get("cites_recent_library")
+    )
     coupling = min(1.0, max(0.0, extra.get("bibliographic_coupling", {}).get("score", 0)))
     return min(1.0, (2 / 3 if direct else 0) + coupling / 3)
 
@@ -246,9 +373,19 @@ def recommendation_reasons(work):
     nearest = work.extra.get("nearest_library_work")
     if nearest:
         rows.append(f"库内相似论文：{nearest['title']}（相似度 {work.similarity:.3f}）")
-    for source in work.extra.get("cites_seeds", [])[:3]:
+    co_lib = work.extra.get("co_cited_by_library") or []
+    co_lib_ids = {src.get("id") or src.get("title") for src in co_lib if isinstance(src, dict)}
+    if co_lib:
+        titles = "；".join(src["title"] for src in co_lib[:3])
+        rows.append(f"共被引桥梁（被近半年新入库 {len(co_lib)} 篇文献共同引用）：{titles}")
+    cites_lib = work.extra.get("cites_recent_library") or []
+    cites_lib_ids = {src.get("id") or src.get("title") for src in cites_lib if isinstance(src, dict)}
+    if cites_lib:
+        titles = "；".join(src["title"] for src in cites_lib[:3])
+        rows.append(f"前沿共施引桥梁（同时引用近半年新入库 {len(cites_lib)} 篇文献）：{titles}")
+    for source in [s for s in work.extra.get("cites_seeds", []) if (s.get("id") or s.get("title")) not in cites_lib_ids][:3]:
         rows.append(f"引用重点论文：{source['title']} [{source['url']}]")
-    for source in work.extra.get("referenced_by", [])[:3]:
+    for source in [s for s in work.extra.get("referenced_by", []) if (s.get("id") or s.get("title")) not in co_lib_ids][:3]:
         rows.append(f"被相关论文引用：{source['title']} [{source['url']}]")
     coupling = work.extra.get("bibliographic_coupling")
     if coupling:

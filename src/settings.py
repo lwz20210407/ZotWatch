@@ -32,6 +32,13 @@ class ZoteroLocalConfig(BaseModel):
     """
 
     data_dir: str = ""
+    exclude_collection_keys: List[str] = Field(default_factory=list)
+    exclude_dois: List[str] = Field(default_factory=list)
+    core_collection_keys: List[str] = Field(default_factory=list)
+    core_collection_weight: float = Field(1.25, ge=1.0, le=3.0)
+    broad_collection_keys: List[str] = Field(default_factory=list)
+    broad_collection_weight: float = Field(0.85, gt=0.1, le=1.0)
+    missing_abstract_weight: float = Field(0.82, gt=0.1, le=1.0)
 
     def resolved_dir(self) -> Optional[str]:
         return os.path.expandvars(os.path.expanduser(self.data_dir)) if self.data_dir else None
@@ -291,6 +298,7 @@ class TrackedAuthor(BaseModel):
     institution_ids: List[str] = Field(default_factory=list)
     evidence_dois: List[str] = Field(default_factory=list)
     verified_on: str = ""
+    tier: Literal["core", "extended"] = "core"
 
     @validator("openalex_ids")
     def validate_author_ids(cls, value: List[str]) -> List[str]:
@@ -353,6 +361,11 @@ class CitationWatchConfig(BaseModel):
     max_classic_items: int = Field(5, ge=0, le=30)
     min_similarity: float = Field(0.40, ge=0, le=1)
     score_bonus: float = Field(0.06, ge=0, le=0.1)
+    co_citation_bridge_enabled: bool = True
+    co_citation_recent_days: int = Field(180, ge=30, le=730)
+    co_citation_min_shared: int = Field(3, ge=2, le=10)
+    co_citation_max_library_seeds: int = Field(80, ge=10, le=300)
+    co_citation_max_bridge_items: int = Field(6, ge=0, le=20)
 
 
 class ResearchFacet(BaseModel):
@@ -388,7 +401,7 @@ class ResearchConfig(BaseModel):
         """
         import hashlib
 
-        parts = []
+        parts = [f"recent:{self.recent_profile_days}:{self.recent_profile_weight:.3f}"]
         for facet in self.facets:
             parts.append("\x1f".join([
                 facet.id, facet.name,
@@ -429,6 +442,16 @@ class ResearchConfig(BaseModel):
     aminer_abstract_fill: bool = False
     aminer_abstract_limit: int = Field(10, ge=0, le=30)
     aminer_abstract_budget_yuan: float = Field(0.20, gt=0, le=1.0)
+    recent_profile_days: int = Field(180, ge=0, le=3650)
+    recent_profile_weight: float = Field(2.0, ge=1.0, le=5.0)
+    implicit_zotero_feedback: bool = True
+    pre_rank_abstract_recovery: bool = True
+    pre_rank_abstract_limit: int = Field(80, ge=0, le=300)
+    contrastive_feedback_enabled: bool = True
+    contrastive_max_penalty: float = Field(0.12, ge=0.0, le=0.30)
+    contrastive_max_boost: float = Field(0.05, ge=0.0, le=0.15)
+    contrastive_neg_threshold: float = Field(0.58, ge=0.3, le=0.95)
+    mechanics_cards_enabled: bool = True
 
 
 class NetworkConfig(BaseModel):
@@ -437,6 +460,7 @@ class NetworkConfig(BaseModel):
     openalex_max_requests: int = Field(160, ge=1, le=1000)
     crossref_max_requests: int = Field(180, ge=1, le=1000)
     topic_queries_per_run: int = Field(40, ge=1, le=200)
+    entities_per_run: int = Field(6, ge=1, le=20)
     # 0 = use topic_queries_per_run. Only worth raising with OPENALEX_API_KEY set; without
     # it the daily budget stops the loop long before the cap is reached.
     openalex_topic_queries_per_run: int = Field(0, ge=0, le=400)

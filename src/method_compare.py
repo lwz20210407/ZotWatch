@@ -98,6 +98,9 @@ def pdf_urls(work, record):
         url = (location or {}).get("pdf_url")
         if isinstance(url, str) and safe_url(url):
             urls.append(url)
+    extra_pdf = (getattr(work, "extra", None) or {}).get("oa_pdf_url")
+    if isinstance(extra_pdf, str) and safe_url(extra_pdf):
+        urls.append(extra_pdf)
     match = re.search(r"arxiv\.org/abs/([\w.\-/]+)", work.url or "")
     if match:
         urls.append(f"https://arxiv.org/pdf/{match.group(1)}")

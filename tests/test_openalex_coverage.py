@@ -36,14 +36,23 @@ class CoverageCapTests(unittest.TestCase):
         self.assertEqual(len(self.scheduled("openalex", openalex_topic_queries_per_run=200)), 179)
 
     def test_crossref_keeps_its_own_rotation(self):
-        self.assertEqual(len(self.scheduled("crossref", openalex_topic_queries_per_run=200)), 40)
+        self.assertEqual(
+            len(self.scheduled("crossref", openalex_topic_queries_per_run=200)),
+            self.settings.network.topic_queries_per_run,
+        )
 
     def test_zero_falls_back_to_the_shared_cap(self):
-        self.assertEqual(len(self.scheduled("openalex", openalex_topic_queries_per_run=0)), 40)
+        self.assertEqual(
+            len(self.scheduled("openalex", openalex_topic_queries_per_run=0)),
+            self.settings.network.topic_queries_per_run,
+        )
 
     def test_the_shipped_config_covers_all_queries_with_room_for_the_requests(self):
         network = self.settings.network
         self.assertGreaterEqual(network.openalex_topic_queries_per_run, len(self.settings.sources.queries))
+        # Crossref rotation cycle in days must stay inside window_days so no query has a blind gap.
+        cycle_days = (len(self.settings.sources.queries) / network.topic_queries_per_run) * 7.0
+        self.assertLessEqual(cycle_days, self.settings.sources.window_days)
         # two pages per query plus semantic, citation, lineage and metadata calls
         self.assertGreaterEqual(network.openalex_max_requests, 2 * len(self.settings.sources.queries) + 100)
 

@@ -15,7 +15,7 @@ from .citation_watch import citation_strength
 from .models import CandidateWork, RankedWork
 from .settings import ScoreScales, Settings
 from .research_features import facet_ids
-from .topic_matching import normalize_text, research_priority
+from .topic_matching import canonical_venue_name, normalize_text, research_priority
 from .vectorizer import TextVectorizer
 from .vectorizer import EmbeddingError
 from .candidate_vectors import CandidateVectors
@@ -82,18 +82,37 @@ class WorkRanker:
         if not path.exists():
             logger.warning("Journal metrics file not found: %s", path)
             return metrics
+        prefix_candidates: Dict[str, List[float]] = {}
         try:
             with path.open("r", encoding="utf-8") as fh:
                 reader = csv.DictReader(fh)
                 for row in reader:
-                    title = normalize_text(row.get("title") or "")
+                    raw_title = (row.get("title") or "").strip()
+                    title = normalize_text(raw_title)
+                    canon = canonical_venue_name(raw_title)
                     sjr = row.get("sjr")
                     if not title or not sjr:
                         continue
                     try:
-                        metrics[title] = float(sjr)
+                        val = float(sjr)
                     except ValueError:
                         continue
+                    metrics[title] = val
+                    if canon:
+                        metrics[canon] = val
+                    if "/" in raw_title:
+                        for part in raw_title.split("/"):
+                            part_key = canonical_venue_name(part)
+                            if len(part_key.split()) >= 2:
+                                prefix_candidates.setdefault(part_key, []).append(val)
+                    for sep in (":", " - "):
+                        if sep in raw_title:
+                            head = canonical_venue_name(raw_title.split(sep, 1)[0])
+                            if len(head.split()) >= 2:
+                                prefix_candidates.setdefault(head, []).append(val)
+            for head, values in prefix_candidates.items():
+                if head not in metrics and len(values) == 1:
+                    metrics[head] = values[0]
         except Exception as exc:
             logger.warning("Failed to load journal metrics: %s", exc)
             return {}
@@ -119,10 +138,30 @@ class WorkRanker:
         thresholds = self.settings.scoring.thresholds
         scales = self.settings.scoring.scales
 
+        index_items = getattr(self, "profile", {}).get("index_items", [])
         ranked: List[RankedWork] = []
         for row, (candidate, vector, distance) in enumerate(zip(candidates, vectors, distances)):
-            similarity = float(np.mean(distance)) if distance.size else 0.0
+            raw_similarity = float(np.mean(distance)) if distance.size else 0.0
             nearest_similarity = float(distance[0]) if distance.size else 0.0
+            row_indices = indices[row] if indices is not None else []
+            if distance.size and len(row_indices) == len(distance) and index_items:
+                adj_sims = []
+                tier_weights = []
+                core_hits = 0
+                for d_val, n_idx in zip(distance, row_indices):
+                    meta = index_items[int(n_idx)] if 0 <= int(n_idx) < len(index_items) else {}
+                    comp = float(meta.get("completeness", 1.0)) if isinstance(meta, dict) else 1.0
+                    tw = float(meta.get("tier_weight", 1.0)) if isinstance(meta, dict) else 1.0
+                    if isinstance(meta, dict) and meta.get("is_core"):
+                        core_hits += 1
+                    # Dampen short title-only library vectors so they cannot inflate cosine similarity.
+                    adj_sims.append(float(d_val) * comp)
+                    tier_weights.append(max(tw, 0.1))
+                weighted_mean = float(np.average(adj_sims, weights=tier_weights))
+                core_bonus = 0.02 * (core_hits / max(len(adj_sims), 1))
+                similarity = _clamp01(weighted_mean + core_bonus)
+            else:
+                similarity = raw_similarity
             profiles = getattr(self, "profile", {}).get("problem_profiles", {})
             problem_scores = {key: float(vector @ np.asarray(profile["centroid"])) for key, profile in profiles.items()}
             # NOT a classification. This is "closest facet centroid in embedding space",
@@ -142,8 +181,8 @@ class WorkRanker:
                 candidate.venue, self.journal_metrics, scales
             )
             author_bonus = _bonus(candidate.authors, self.settings.scoring.whitelist_authors)
-            venue_bonus = _bonus(
-                [candidate.venue] if candidate.venue else [],
+            venue_bonus = _venue_bonus(
+                candidate.venue,
                 self.settings.scoring.whitelist_venues,
             )
 
@@ -254,6 +293,25 @@ def _bonus(values: List[str], whitelist: List[str]) -> float:
     return 0.0
 
 
+def _venue_lookup_keys(venue: str) -> List[str]:
+    keys = [canonical_venue_name(venue), normalize_text(venue)]
+    if "/" in venue:
+        for part in venue.split("/"):
+            ck = canonical_venue_name(part)
+            if len(ck.split()) >= 2:
+                keys.append(ck)
+    return [k for k in dict.fromkeys(keys) if k]
+
+
+def _venue_bonus(venue: Optional[str], whitelist: List[str]) -> float:
+    if not venue:
+        return 0.0
+    whitelist_keys = {k for v in whitelist for k in _venue_lookup_keys(v)}
+    if any(k in whitelist_keys for k in _venue_lookup_keys(venue)):
+        return 1.0
+    return 0.0
+
+
 def _journal_quality_score(
     venue: Optional[str], metrics: Dict[str, float], scales: ScoreScales
 ) -> Tuple[float, Optional[float]]:
@@ -265,8 +323,11 @@ def _journal_quality_score(
     """
     if not venue:
         return scales.journal_unknown, None
-    key = normalize_text(venue)
-    value = metrics.get(key)
+    value = None
+    for key in _venue_lookup_keys(venue):
+        if key in metrics:
+            value = metrics[key]
+            break
     if value is None:
         return scales.journal_unknown, None
     low = float(np.log1p(scales.sjr_floor))

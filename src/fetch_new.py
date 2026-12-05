@@ -80,8 +80,14 @@ class CandidateFetcher:
         since = now - timedelta(days=self.settings.sources.window_days)
         semantic = self._fetch_semantic(since) if self.settings.research.enabled and self.settings.research.semantic_enabled else []
         watched = fetch_author_works(self.session, self.settings, since)
-        entity_works = fetch_entities(self.session, self.settings, getattr(self, 'tracked_entities', []), since,
-                                     getattr(self, 'base_dir', Path('.')) / 'data/cache/entity-tracking')
+        entity_works = fetch_entities(
+            self.session,
+            self.settings,
+            getattr(self, 'tracked_entities', []),
+            since,
+            getattr(self, 'base_dir', Path('.')) / 'data/cache/entity-tracking',
+            per_run=getattr(self.settings.network, 'entities_per_run', 2),
+        )
         watched = merge_candidates([*watched, *entity_works])
         stale_candidates: List[CandidateWork] | None = None
         cached = self._load_cache()

@@ -1,22 +1,43 @@
 """Independent research profiles and bounded diversity-aware selection."""
 from collections import Counter
+from datetime import datetime, timedelta, timezone
 import math
 
 import numpy as np
 
 from .author_watch import work_key
 from .research_features import facet_ids, normalize_doi
+from .utils import iso_to_datetime
+
+
+def _recency_item_weight(item, config, now: datetime) -> float:
+    days = int(getattr(config, "recent_profile_days", 0) or 0)
+    boost = float(getattr(config, "recent_profile_weight", 1.0) or 1.0)
+    if days <= 0 or boost <= 1.0:
+        return 1.0
+    raw_added = (getattr(item, "raw", None) or {}).get("data", {}).get("dateAdded")
+    try:
+        added = iso_to_datetime(str(raw_added)) if raw_added else None
+    except (ValueError, TypeError):
+        added = None
+    if added is not None:
+        if added.tzinfo is None:
+            added = added.replace(tzinfo=timezone.utc)
+        if added >= now - timedelta(days=days):
+            return boost
+    return 1.0
 
 
 def build_problem_profiles(items, vectors, config, feedback=()):
     profiles = {}
+    now = datetime.now(timezone.utc)
     for facet in config.facets:
         selected, weights = [], []
         for i, item in enumerate(items):
             explicit = bool(facet.collection_keys or facet.seed_dois)
             matched = (bool(set(item.collections) & set(facet.collection_keys)) or
                        normalize_doi(item.doi) in {normalize_doi(d) for d in facet.seed_dois}) if explicit else facet.id in facet_ids(item, config)
-            weight = 1.0
+            weight = _recency_item_weight(item, config, now)
             for entry in feedback:
                 if not entry.doi or normalize_doi(item.doi) != entry.doi or entry.rating in {"reset", "read", "later", "reading"}:
                     continue
@@ -26,7 +47,7 @@ def build_problem_profiles(items, vectors, config, feedback=()):
                     if entry.rating == "irrelevant":
                         matched = False
                     else:
-                        matched, weight = True, 2.0
+                        matched, weight = True, max(weight, 2.0)
             if matched:
                 selected.append(i); weights.append(weight)
         if selected:

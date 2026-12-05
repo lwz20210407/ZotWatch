@@ -14,3 +14,43 @@ api:
 # bundle is uploaded for CI to consume. Leave empty to disable.
 local:
   data_dir: "E:/ZoteroData"
+  # Exclude side-project collections from the TC4/mechanics profile index (items that
+  # ALSO sit inside a core PhD collection are automatically retained):
+  #   PIYF8LZP = 陶瓷球小论文参考文献 (and its 16 subcollections)
+  #   ZI675EPK = 伸出式长杆弹引用
+  #   BHGNX3D4 = AI4Paper 验证
+  exclude_collection_keys:
+    - "PIYF8LZP"
+    - "ZI675EPK"
+    - "BHGNX3D4"
+  # Known retracted papers audited in docs/library-network-audit.md:
+  exclude_dois:
+    - "10.1016/j.jallcom.2024.177005"
+    - "10.1016/j.engfracmech.2022.108273"
+    - "10.1007/s40436-024-00487-z"
+  # Core PhD thesis & paper collections boosted in k-NN neighbor weighting:
+  #   REEQQ45T = 博士论文开题参考文献
+  #   XCNUZAKE = TC4力学性能和微观分析小论文
+  #   RIZPLDQ4 = 延性断裂小论文参考文献
+  #   SQ86U2UK = MAT_224相关文章
+  #   LCDCEQKW = Gissmo损伤模型
+  #   V77PANNG = CrashFEM失效准则
+  #   6UKM99WG = 美国桑迪亚实验室技术报告
+  core_collection_keys:
+    - "REEQQ45T"
+    - "XCNUZAKE"
+    - "RIZPLDQ4"
+    - "SQ86U2UK"
+    - "LCDCEQKW"
+    - "V77PANNG"
+    - "6UKM99WG"
+  core_collection_weight: 1.25
+  # Broad review / textbook / pure-characterization collections mildly dampened in k-NN:
+  #   BCTC82LT = 优秀综述, MJQNW4PW = 综述文章, G62JZLMW = 专著书籍, L26KRM9N = 材料微观表征
+  broad_collection_keys:
+    - "BCTC82LT"
+    - "MJQNW4PW"
+    - "G62JZLMW"
+    - "L26KRM9N"
+  broad_collection_weight: 0.85
+  missing_abstract_weight: 0.82

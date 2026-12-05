@@ -126,6 +126,17 @@ def _short(title, limit=90):
     return title if len(title) <= limit else title[:limit - 1].rstrip() + "…"
 
 
+def _norm_title_key(value) -> str:
+    tokens = re.findall(r"[a-z0-9\u4e00-\u9fff]+", str(value or "").casefold())
+    joined = " ".join(tokens)
+    # Require a sufficiently specific scholarly title before matching DOI-less reports/theses.
+    if len(tokens) >= 6 and len(joined) >= 36:
+        return joined
+    if re.search(r"[\u4e00-\u9fff]", joined) and len(joined) >= 14:
+        return joined
+    return ""
+
+
 def build_lineage(works, library_items, records, lookup, *, max_references=1500,
                   library_limit=4, ancestor_limit=15, min_shared=2):
     """Per-paper links into the library, and references shared across the week.
@@ -133,10 +144,17 @@ def build_lineage(works, library_items, records, lookup, *, max_references=1500,
     `works` are in report order, so position i is card #p(i+1) on the page.
     """
     library = {}
+    title_candidates = defaultdict(list)
     for item in library_items:
         doi = norm_doi(getattr(item, "doi", None))
+        ikey = str(getattr(item, "key", "") or "")
+        entry = {"title": item.title, "year": getattr(item, "year", None), "doi": doi, "key": ikey}
         if doi:
-            library[doi] = {"title": item.title, "year": getattr(item, "year", None)}
+            library[doi] = entry
+        tkey = _norm_title_key(getattr(item, "title", ""))
+        if tkey:
+            title_candidates[tkey].append(entry)
+    library_by_title = {k: rows[0] for k, rows in title_candidates.items() if len(rows) == 1}
 
     refs_of, cited_by = [], defaultdict(list)
     for rank, work in enumerate(works, start=1):
@@ -154,13 +172,40 @@ def build_lineage(works, library_items, records, lookup, *, max_references=1500,
     resolved = lookup.by_id(ordered[:max_references], REF_FIELDS)
     truncated = len(ordered) > max_references
 
+    def _match_library(row):
+        if not row:
+            return None
+        doi = norm_doi(row.get("doi"))
+        if doi and doi in library:
+            return {
+                "title": library[doi]["title"],
+                "year": library[doi]["year"],
+                "doi": doi,
+                "key": library[doi].get("key", ""),
+            }
+        tkey = _norm_title_key(row.get("display_name"))
+        hit = library_by_title.get(tkey) if tkey else None
+        if hit:
+            if doi and hit.get("doi") and doi != hit["doi"]:
+                return None
+            ry = row.get("publication_year")
+            ly = hit.get("year")
+            if ry and ly and abs(int(ry) - int(ly)) > 1:
+                return None
+            return {"title": hit["title"], "year": ly, "doi": hit.get("doi") or "", "key": hit.get("key", "")}
+        return None
+
     papers = []
     for rank, (work, refs) in enumerate(zip(works, refs_of), start=1):
         links = []
+        seen_links = set()
         for ref in refs:
-            doi = norm_doi((resolved.get(ref) or {}).get("doi"))
-            if doi in library:
-                links.append({"title": library[doi]["title"], "year": library[doi]["year"], "doi": doi})
+            matched = _match_library(resolved.get(ref))
+            if matched:
+                dedup_key = matched["doi"] or matched["title"]
+                if dedup_key not in seen_links:
+                    seen_links.add(dedup_key)
+                    links.append(matched)
         links.sort(key=lambda row: -(row["year"] or 0))
         papers.append({"rank": rank, "title": _short(work.title), "references": len(refs),
                        "library": links[:library_limit], "library_total": len(links)})
@@ -173,9 +218,11 @@ def build_lineage(works, library_items, records, lookup, *, max_references=1500,
         if not row:
             continue
         doi = norm_doi(row.get("doi"))
+        matched_anc = _match_library(row)
         ancestors.append({"title": _short(row.get("display_name")), "year": row.get("publication_year"),
                           "doi": doi, "url": f"https://doi.org/{doi}" if doi else row.get("id"),
-                          "cited_by": cited_by[ref], "in_library": doi in library,
+                          "cited_by": cited_by[ref], "in_library": matched_anc is not None,
+                          "library_key": matched_anc.get("key", "") if matched_anc else "",
                           "citations": row.get("cited_by_count")})
     ancestors.sort(key=lambda row: (row["year"] or 9999, -len(row["cited_by"])))
 
