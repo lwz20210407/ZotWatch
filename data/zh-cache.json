@@ -1553,5 +1553,150 @@
 "abstract_zh": "高强度钢结构的碰撞安全性设计需要协调考虑材料行为、结构几何、连接、断裂和制造历史。尽管高强度钢通过减薄可以实现显著的轻量化机会，但增加名义强度并不自动提升碰撞性能，因为刚度变化、局部屈曲、失效模式和断裂敏感性可能改变结构响应。本章从组件和结构层面探讨高强度钢能量吸收结构的碰撞安全性。介绍了基本性能指标，包括能量吸收、比能量吸收、平均压溃力、峰值压溃力和压溃力效率，同时讨论了渐进和不稳定失效模式。随后评估了材料强度、壁厚、截面几何和失效起始因素的耦合效应。特别关注局部延性、制造引起的预应变、切边损伤和断裂，因为这些因素可能在完全利用压溃行程前中断渐进变形。还讨论了电阻点焊、激光焊、机械连接等连接方法在载荷传递和失效连续性中的作用。通过本构建模、应变率依赖性、应力状态依赖断裂、连接表示、接触、网格敏感性、成形到碰撞的转换以及实验验证，探讨了数值碰撞安全性评估方法。使用基于功能的材料选择方法，考虑了汽车、铁路和重型运输应用。最后讨论了基于定制性能、集成材料-几何优化和制造感知碰撞模拟的新兴策略。整体评估表明，有效的碰撞安全性依赖于受控变形和可靠的载荷路径连续性，而不仅仅依赖于最大材料强度。",
 "title_zh": "高强度钢能量吸收结构的碰撞安全性设计：变形、连接与数值评估",
 "tldr": "从组件和结构层面分析高强度钢能量吸收结构的碰撞安全性，探讨材料强度、壁厚、截面几何和失效起始因素的耦合效应。"
+},
+"45991527e45b5111": {
+"title_zh": "Ti-5Zr合金的改进Johnson–Cook本构模型及其验证",
+"tldr": "对Ti-5Zr合金进行准静态和动态压缩试验，采用H-S饱和硬化模型和二次多项式函数改进Johnson–Cook模型，验证其准确性。",
+"abstract_zh": "对Ti-5Zr合金进行了准静态压缩和分裂霍普金森压力杆(SHPB)动态压缩试验，以表征其准静态和动态力学行为，并校准了Johnson–Cook强度模型。为克服传统Johnson–Cook模型在高应变率下低估流动应力的缺陷，通过用H-S饱和硬化模型替代应变硬化项，并用二次多项式函数修改应变率项，开发了改进的Johnson–Cook(MJC)本构模型。最后，利用一级轻气体枪设施对Ti-5Zr合金进行了Taylor冲击试验。结合LS-DYNA有限元模拟，验证了所提出的MJC本构模型及其参数的有效性和准确性。"
+},
+"102aaa2ffdd6c7b2": {
+"title_zh": "薄板金属材料的广义增量应力状态模型(GISSMO)参数确定",
+"tldr": "针对薄板金属材料，通过结合材料试样试验结果和有限元建模优化程序，确定GISSMO模型的参数。",
+"abstract_zh": "本文考虑了广义增量材料失效模型GISSMO的应用特点和优势，阐述了其理论基础。解决了为模拟车辆车身结构薄板金属元件损伤而确定GISSMO模型参数的问题。提出并测试了一种基于材料试样试验结果和有限元建模优化程序的GISSMO模型应用方法。对于薄板钢08Ю(08Yu)，确定了在不同应力三轴度指数η值下的材料断裂应变e和临界应变ecrit，以及GISSMO失效模型的损伤累积系数n和应力降低系数m。使用ANSYS LS-DYNA有限元分析软件包和LS-OPT优化程序进行了数值研究。所有研究样品的应力三轴度指数从0到498，所获得的计算依赖关系与实验结果的标准偏差均不超过5%。给出了使用所获得的GISSMO失效模型参数的建议。"
+},
+"1c11157d323fa5f9": {
+"title_zh": "通过平面应力邻近性连接表面与内部断裂预测在成形过程中的应用",
+"tldr": "通过提出正反挤出和实心管挤出两种新型试样，结合平面应力邻近性指数扩展剪切-拉伸断裂准则，实现表面与内部断裂预测。",
+"abstract_zh": "在体积金属成形过程中，断裂预测仍是一个重要的工艺设计挑战，因为传统评估方法仅限于自由表面裂纹，未能考虑复杂三维应力状态下内部裂纹的萌生。为克服这一限制，提出了两种新型试样——正反挤出和实心管挤出，通过不同的裂纹开启机制诱导内部断裂。还提出了一种新的平面应力邻近性指数，以扩展现有的剪切-拉伸断裂准则，用于预测表面和内部断裂。该指数的临界值基于通常产生表面裂纹的传统成形试样确定。整体方法通过AA7075-O铝合金的实验结果进行了验证，并通过使用内部软件进行的逆有限元建模确定了加载路径。通过扫描电子显微镜的断口分析进一步支持了对底层断裂机制的解释。"
+},
+"32c552a891f60880": {
+"title_zh": "TA2纯钛的温度依赖性单轴蠕变-塑性交互作用：实验与本构模型",
+"tldr": "研究TA2纯钛在温度下的单轴蠕变-塑性交互作用，建立相应的本构模型。",
+"abstract_zh": ""
+},
+"4952c4573235fe9c": {
+"title_zh": "通过FEMU使用非常规拉伸试验逆向识别重厚钢板的三维各向异性屈服函数",
+"tldr": "通过设计复杂非常规拉伸试验并结合FEMU方法，实现对重厚钢板三维Hill48屈服函数的完整参数识别。",
+"abstract_zh": "数值模拟通过提供强大的工具，彻底改变了金属成形行业，为工艺设计、优化和高效制造过程提供了支持。然而，准确的预测依赖于使用合适的各向异性塑性模型和良好校准的材料参数。传统的校准程序尤其耗时，特别是对于复杂的模型，而在校准三维塑性模型时更加困难。因此，本文重点研究了通过有限元模型更新(FEMU)方法，利用单一复杂的非常规拉伸试验对重厚钢板的三维Hill48屈服函数进行完整识别。主要挑战在于设计一个足够复杂的非常规拉伸试验，以实现完整的参数识别，同时提供一种验证FEMU校准结果的手段。为解决这一挑战，提出了一种专用的非常规拉伸试验，并结合FEMU框架进行三维Hill48屈服函数的完整校准。实验研究表明，通过所提出的非常规拉伸试验逆向识别得到的三维Hill48屈服函数的平面内各向异性参数(F, H, 和N)与从S700钢常规标准拉伸试验中获得的基准参数高度一致。通过预测与实验异质应变场的良好一致性，验证了逆向识别参数F, H, 和N的可靠性。然而，预测与实验测量的异质厚度方向应变场之间存在差异。这种差异可能与逆向识别的各向异性参数L和M有关。两个因素可能导致这一差异：首先，复杂试样的制造误差可能影响了实验响应；其次，材料的塑性行为可能过于复杂，无法被三维Hill48屈服函数准确表示，从而影响了L和M的识别。"
+},
+"49c1bc641bbd7a02": {
+"title_zh": "亚稳纳米晶Cu–Ag合金薄膜的十亿次疲劳寿命与循环相分离",
+"tldr": "研究亚稳纳米晶Cu–Ag合金薄膜在极端应变振幅下的十亿次疲劳寿命及循环相分离机制。",
+"abstract_zh": "纳米晶金属因其高晶界密度而表现出优异的强度，但在循环载荷下这些晶界变得不稳定，导致异常晶粒生长并引发疲劳裂纹。本文展示了溶质介导的晶界稳定化可将纳米晶疲劳寿命延长几个数量级。一种亚稳纳米晶Cu-42 at.% Ag合金薄膜在应变振幅超过1.1%的情况下，可承受12亿次循环。据我们所知，没有其他金属薄膜在如此极端的应变振幅下表现出十亿次疲劳寿命。由于测试条件的差异，与文献数据的比较需要谨慎。结合微共振器基的超高周疲劳测试、电子显微镜和原子模拟，揭示了组成依赖的主导机制转变。在稀释的Cu-3Ag中，溶质簇通过动力学钉扎界面位错并减缓晶界迁移，延长疲劳寿命但无法阻止最终因异常晶粒生长导致的失效。相比之下，浓度较高的Cu-42Ag在超过十亿次循环后表现出稳定的晶界。疲劳损伤最终与一种之前未报告的疲劳诱导相分离有关：应变增强的传输将亚稳固溶体分解为半相干的Cu和Ag富集区域。因此，溶质稳定化的纳米晶合金薄膜为微器件的十亿次疲劳寿命提供了一种途径，而循环相分离则作为一种独特的损伤模式显现。"
+},
+"44edb61e1a75a3a3": {
+"title_zh": "将延性断裂准则应用于薄板金属成形极限预测",
+"tldr": "研究延性断裂准则在薄板金属成形极限预测中的应用。",
+"abstract_zh": ""
+},
+"0ac3776e9bde8aff": {
+"title_zh": "使用改进的Gurson模型方法模拟低、中、高应力三轴度下的延性断裂",
+"tldr": "通过改进Gurson模型方法，模拟低、中、高应力三轴度下的微孔生长与合并导致的延性断裂。",
+"abstract_zh": ""
+},
+"aa9c1264a71ac126": {
+"title_zh": "多晶体金属弹塑性和断裂的微平面模型MPM2",
+"tldr": "针对多晶体金属的弹塑性和断裂行为，提出改进的微平面模型MPM2，通过微平面三轴度和Lode角描述局部应力状态，实现对实验数据的准确预测。",
+"abstract_zh": "Developing a model for elastoplasticity and fracture of polycrystalline metals capable of describing accurately their mechanical behavior under a broad range of loading conditions remains a significant challenge. Existing approaches often perform well for specific dominant stress states or failure mechanisms, but no single model combines broad applicability and practical calibration procedure. This work proposes an enhanced microplane model for polycrystalline metal elasticity, multisurface plasticity and fracture, denoted as the model MPM2. This new model simplifies the elastoplastic calibration and improves the predictive capability relative to its predecessor. To this end, the model includes a new formulation in which the local stress state that result from plasticity and damage is described through microplane-level triaxiality and Lode angle descriptors, along with stress-state-dependent strain thresholds governing damage initiation and strain softening. It is implemented in Abaqus/Explicit using a VUMAT subroutine. The model is calibrated with respect to experimental data from specimens made of aluminium alloy AA2024-T351, covering a wide range of stress states. The predictive capability of the model MPM2 is validated comparing predictions against experimental data from specimens made of the same material and covering tension and compression tests, biaxial sheet forming and single-and double-bolted structural joints tested under tension. The model is shown to successfully reproduce the global mechanical response, displacement at initiation of strain softening, strain softening response, and the fracture patterns observed experimentally. The results demonstrate the predictive capability of the model MPM2 across a wide range of experimental conditions, achieving a mean NRMSE of 4.9 % and a mean relative fracture displacement error of 6.8 % across the validation tests. It is also demonstrated that the calibration of the model is intuitive and straightforward."
+},
+"9e24830b278fd164": {
+"title_zh": "基于球形孔洞形状和体积变化的增量损伤累积框架",
+"tldr": "建立一个基于球形孔洞形状和体积变化的增量损伤累积框架，用于描述多轴非比例加载下的材料损伤行为。",
+"abstract_zh": ""
+},
+"ad880b968c3c28c4": {
+"title_zh": "6A01铝合金在不同应力状态下的动态力学行为及广义本构模型",
+"tldr": "研究6A01铝合金在不同应力状态下的动态力学行为，建立其广义本构模型以描述材料的响应特性。",
+"abstract_zh": ""
+},
+"b8304408487e9e11": {
+"title_zh": "用于预测LPBF Ti-O-Fe合金宽温范围内动态响应的修正Johnson-Cook本构模型",
+"tldr": "提出修正的Johnson-Cook本构模型，用于预测LPBF Ti-O-Fe合金在宽温范围内的动态响应特性。",
+"abstract_zh": ""
+},
+"1be87991688e922e": {
+"title_zh": "考虑拉压不对称性的AM60B铸造镁合金弹塑性校准与延性断裂准则评估",
+"tldr": "对AM60B铸造镁合金进行弹塑性校准与延性断裂准则评估，考虑其拉压不对称性以提高预测精度。",
+"abstract_zh": ""
+},
+"d1f2bd31a8c063a9": {
+"title_zh": "二次硬化超高强度钢的异常温度和应变率依赖塑性流动行为",
+"tldr": "研究二次硬化超高强度钢的异常温度和应变率依赖塑性流动行为，揭示其在多轴非比例加载下的响应特性。",
+"abstract_zh": ""
+},
+"e6e3c11519618ef4": {
+"title_zh": "TA1/Q490钛钢复合材料的动态压缩行为及本构模型",
+"tldr": "研究TA1/Q490钛钢复合材料的动态压缩行为，建立包含热软化项的Johnson-Cook本构模型以描述其动态响应。",
+"abstract_zh": "This study investigates the dynamic compression behavior of rolled pure titanium (TA1)/high-strength steel (Q490) composite plates. The TA1/Q490 titanium-steel composite plates (TSCPs) and constituent materials were dynamically compressed using the split Hopkinson pressure bar system over a strain rate range of 1000−6000 s −1 at room temperature. The stress-strain curves and corresponding microstructural evolution of these materials were characterized. The results indicate that the TA1/Q490 TSCPs exhibit significant strain rate sensitivity, strain hardening, and thermal softening under dynamic compressive loading. The dynamic behavior and deformation mechanisms of the TA1/Q490 TSCPs show anisotropy, which is due to the mechanical property contrast between the two constituent materials. When the Q490 steel layer facing the incident loading, the TA1/Q490 steel TSCPs exhibit higher strengths and maintain better integrity during high strain rate compression compared to the configuration of the TA1 layer facing the loading, and the impact energy is dissipated mainly via plastic strains of both layers and twinning in TA1. When the TA1 layer facing the loading, the energy of the loading is dissipated by plastic deformation of both layers, twinning and adiabatic shear band formation in TA1, crack formation and propagation at the interface, and material fragmentation around the interface. Modified Johnson-Cook constitutive models describing the stress-strain behavior of TA1/Q490 TSCPs are established incorporating a thermal softening term accounting for temperature increases during dynamic deformation. The results of this study can assist the understanding of dynamic mechanical properties and promote the application of TA1/Q490 TSCPs in impact scenarios."
+},
+"8c8af352bf014759": {
+"title_zh": "用于精确成形模拟的应变硬化304L不锈钢板各向异性屈服和流动建模",
+"tldr": "建立应变硬化304L不锈钢板的各向异性屈服和流动模型，以支持大型薄壁构件的高精度成形模拟。",
+"abstract_zh": "Strain-hardened 304L stainless steel has become a critical material for launch vehicle structures. However, severe anisotropy may occur when rolling the 304L to a strain-hardened state at room temperature. Here, this investigation focuses on the anisotropic yield stress and plastic flow behaviors of a strain-hardened 304L with a nominal thickness of 1 mm. Uniaxial tension, hydro-bulging, and pure shear tests were conducted to investigate the anisotropic yield stress and plastic flow behaviors of the material under complex stress conditions. Results from uniaxial tensile tests indicate that the in-plane yield stress ranges from 920 to 1010 MPa, while r -values vary between 0.55 and 1.18, highlighting significant anisotropy. In comparison, biaxial deformation by hydro-bulging achieves a strain level more than twice that of uniaxial tension. Among various yield criteria, the Yld2000-2d yield criterion most accurately captures the anisotropic yield stress, plastic flow, and hardening behaviors of the 304L sheets, with average prediction errors of less than 0.2% for yield stress and 1.3% for the r -value. Additionally, the Yld2000-LHS model, which combines the Yld2000 yield criterion with the Line-Hocket-Sherby hardening law, shows a height deviation of the bulged surface from experimental results of less than 3%. This investigation identifies the anisotropic yield stress and plastic flow characteristics of the strain-hardened 304L stainless steel at room temperature, and establishes an accurate material model, specifically designed to support high-precision forming simulation of large thin-walled components."
+},
+"466682634ad7d146": {
+"title_zh": "动态热拉伸测试中Ti-6Al-4V薄板的应变率驱动变形机制演化",
+"tldr": "研究Ti-6Al-4V薄板在1073.15 K下不同应变率下的变形机制演化及微结构变化",
+"abstract_zh": "本研究探讨了Ti-6Al-4V薄板在1073.15 K下不同应变率下的变形机制演化。随着应变率增加，表现出四种不同的变形机制，并伴随相应的微结构演化。在应变率为696 s −1时，变形主要由弹性主导。能量主要以弹性应变能形式储存，并通过后续回弹迅速释放。在弹性变形过程中，位错主要在晶界（GBs）积累。在1624 s −1时，热软化成为主导机制。同时，位错在晶内和晶界积累，导致晶粒拉长并形成亚结构。在更高应变率（2629–3767 s −1）下，绝热剪切主导变形，其中应变率硬化与热软化相互竞争。绝热剪切带（ASBs）形成，其宽度与应变率相关。ASB区域完全再结晶，晶粒尺寸范围为0.71–1.1 μm。提出了一种正态分布模型描述能量演化，实现了准确的晶粒尺寸预测。在远离ASB的变形区域，2629 s −1时出现大量再结晶核，动态再结晶沿晶界促进，形成“项链”结构。在3767 s −1时，再结晶后的进一步塑性变形驱动位错在晶界积累，形成位错细胞/壁。有趣的是，再结晶后进一步变形引发的二次加工硬化显著大于RDRX过程中一次释放储存能量引起的软化效应，导致异常加工硬化行为。有意义的是，当前结果为动态载荷下关键航空航天结构部件的失效提供了指导。"
+},
+"35d289ddb359c3f4": {
+"title_zh": "现代API X70M钢在气态氢环境下的脆化与损伤发展：同步辐射断层扫描揭示应变率和应力三轴度的影响",
+"tldr": "研究API X70M钢在气态氢环境下不同应变率和应力三轴度下的脆化与损伤发展",
+"abstract_zh": ""
+},
+"8105f8906b8f3f69": {
+"title_zh": "探析预加载路径诱导的记忆效应起源：AZ31镁合金在完整σRD-σTD应力空间下的双向变形行为机制",
+"tldr": "分析AZ31镁合金在完整σRD-σTD应力空间下双向变形行为中的预加载路径记忆效应机制",
+"abstract_zh": "预测镁（Mg）合金在多步双向加载路径下的多轴塑性变形和各向异性屈服行为仍具挑战性，因为经典塑性理论忽略了与历史相关的微结构继承。本研究探讨了AZ31镁合金轧制薄板在完整σ RD -σ TD应力空间中的微结构演化与力学响应。识别出晶体记忆效应，其中先前的加载历史被编码为继承的位错亚结构和相互锁扣的孪晶边界网络。初始等效塑性功等高线（EPWC）的不对称性主要受基面滑移与{10 1 ¯ 1}压缩孪晶的几何有利性差异（Taylor因子差异ΔM = 2.37）影响。在后续再加载过程中，非共面滑移阻碍和局部界面适应的耦合位错-孪晶边界相互作用促进了缺陷积累，导致断裂区附近高局部位错密度（5.43×10 −4 nm −2，通过TEM表征）。基于上述观察，建立了一个基于微结构的本构模型，以捕捉路径继承的畸变硬化，其中不对称参数c p被表述为平均晶粒平均取向偏差（KAM ave）和孪晶边界长度密度（f）的二次多项式函数。通过单轴拉伸和压缩数据校准模型参数后，通过多轴加载下的计算EPWC演化与实验测量对比验证了所提模型的预测能力。"
+},
+"c5c54588f6fca10c": {
+"title_zh": "各向异性塑性模型中隐式与显式积分方案的比较研究",
+"tldr": "比较Hill二次屈服面各向异性塑性模型中四种应力更新算法的准确性、数值稳定性和计算效率",
+"abstract_zh": "摘要 本文比较了基于Hill二次屈服面的各向异性塑性模型的四种应力更新算法：完全显式的向前欧拉方案、半隐式方案以及两种完全隐式方案，即改进的最近点投影（CPP）算法和广义径向返回（GRR）算法。所有数值方案均作为用户自定义材料（UMAT）子程序在商业有限元（FE）代码Abaqus/Standard中实现，并推导并提供了相应的自洽切线算子以供全局求解器使用。尽管各向异性塑性模型的积分过程在商业FE代码中广泛实现，但很少有研究系统地比较其在统一框架下的准确性、数值稳定性和整体计算效率。为解决这一问题，四种数值实现通过互补的数值基准进行一致评估。首先通过单元素测试和两个结构基准测试，检查其与Abaqus/Standard内置过程的接近程度。后者包括一个双向拉伸板和一个扭转管，其中预测的扭矩-扭转响应也直接与实验测量对比。随后，通过一系列指定增量大小的测试研究数值稳定性，同时从结构模拟的总CPU时间评估整体计算效率。为了补充这些基于实现的比较，通过一个具有已知解析解的非比例基准测试，单独评估内在时间积分误差。最后，通过将每个算子与相应应力更新对指定应变增量的导数的有限差分近似进行比较，独立验证所实现的自洽切线算子。就公式的一般性而言，向前欧拉、半隐式和CPP策略原则上可以轻松适应其他屈服准则或硬化定律，而当前的GRR公式则更为受限。后者通过Hill二次准则相关固定各向异性张量的特征空间表示进行标量缩减，因此需要重新推导以适用于非二次屈服准则或演化塑性各向异性。"
+},
+"344bf1a8a0140831": {
+"title_zh": "高应变率加载下AZ31镁合金的动态压缩行为与各向异性特征",
+"tldr": "研究高应变率加载下AZ31镁合金的动态压缩行为及各向异性特征",
+"abstract_zh": ""
+},
+"7359756d54644260": {
+"title_zh": "通过马氏体相变和析出相有序-无序转变增强电子束增材制造高熵合金的动态压缩响应",
+"tldr": "通过马氏体相变和析出相有序-无序转变提升电子束增材制造高熵合金的动态压缩性能",
+"abstract_zh": "极端动态冲击应用所需的结构材料需要高强和大变形能力，但传统合金在高应变率加载下常因热软化和绝热剪切局部化而失效。本文报道了一种电子束增材制造的（FeCoNi）86 Al 7 Ti 7高熵合金，其具有分层的L1 2/L2 1双析出微结构和在成形状态直接形成的强<001>纤维织构。在应变率为2500–4500 s −1的Split Hopkinson压力杆测试中，表现出显著的正应变率敏感性，峰值压缩应力从约2950 MPa升至约3450 MPa，同时保持约46%的断裂应变，超过大多数报道的析出强化高熵合金的性能。多尺度表征显示，应力诱导的面心立方到体心立方（FCC-BCC）马氏体相变，在3500 s −1时达到45%–56%，产生密集的相界面以维持应变硬化并延缓断裂。此外，强<001>织构进一步通过有利的取向依赖剪切激活促进马氏体相变，导致轴向与横向加载试样的动态响应不同。另外，能谱分析（EDS）和选区电子衍射（SAED）分析显示，动态压缩诱导了应变率依赖的L1 2析出相无序化，伴随Al和Ti的应变率依赖性再分布，与扩散性差异和位错辅助传输相关。这些结果表明，相变诱导塑性、织构控制变形和析出相无序化的耦合为开发具有增强动态冲击阻力的增材制造高熵合金提供了有效策略。"
+},
+"72ef626e47e359c2": {
+"title_zh": "CFRP-TC4铆接结构在宽温度范围内的力学响应与等效本构模型",
+"tldr": "研究CFRP-TC4铆接结构在宽温度范围内的力学响应及等效本构模型",
+"abstract_zh": ""
+},
+"59008d0cd0fd8898": {
+"title_zh": "淬火回火低碳钢中位错结构的应变率敏感性",
+"tldr": "研究淬火回火低碳钢在不同应变率下的位错结构演化及动态回复行为",
+"abstract_zh": "本研究对一种热轧、淬火、回火的低碳商用钢进行了中断压缩加载测试，应变率范围从10 -2 /s到10 3 /s。该材料表现出约1.2 GPa的准静态屈服强度，且在0.4真实塑性应变下工作硬化效应较小。采用电子背散射衍射（EBSD）研究局部块状结构演化，同时利用X射线线轮廓分析量化总位错密度。随着塑性变形增加，马氏体块状结构逐渐呈现纹理化，并沿加载方向垂直延伸，同时在现有块状结构内形成位错边界细胞网络。总位错密度在准静态变形过程中基本保持不变，但在高应变率变形下略有增加。通过几何必要位错密度和低角度边界密度测量的位错结构演化显示，其与施加的应变率无关，这与之前在许多退火材料系统（面心立方和体心立方）中观察到的行为相反。这些结果表明，Q&T钢中的动态回复可能受到马氏体相变所赋予的密集初始位错结构的影响。"
+},
+"c9b1db8796920aaa": {
+"title_zh": "AL-6XN不锈钢在宽应变率和温度范围内的热机械响应",
+"tldr": "研究AL-6XN不锈钢在宽应变率和温度范围内的热机械响应特性。",
+"abstract_zh": ""
+},
+"e31b3d75e1c2ac27": {
+"title_zh": "Ti–6Al–4V合金在高应变率和不同温度下的塑性变形与断裂行为",
+"tldr": "分析Ti–6Al–4V合金在高应变率和不同温度下的塑性变形与断裂行为。",
+"abstract_zh": ""
+},
+"ae613aa945a74434": {
+"title_zh": "用于高应变率测试的直接拉伸式Split Hopkinson杆",
+"tldr": "设计并介绍一种直接拉伸式Split Hopkinson杆用于高应变率测试。",
+"abstract_zh": ""
+},
+"2cfc21c2a8f5abce": {
+"title_zh": "弹道失效中弹丸变形性对厚装甲板的关键作用",
+"tldr": "研究弹丸变形性对厚装甲板弹道失效的影响，验证MJ–C本构模型的预测能力。",
+"abstract_zh": "选择适当的本构模型对于可靠模拟厚装甲钢的高速冲击至关重要。本文通过实验与数值结合的方法，研究了40 mm厚的轧制均质装甲板在可变形弹丸冲击下的弹道失效行为。验证了Johnson–Cook、Rusinek–Klepaczko和改进型Johnson–Cook（MJ–C）三种热粘塑性本构模型的预测能力。结果表明，MJ–C模型具有极高的预测精度，与实测残余速度的相关系数达到0.999，优于现有模型。研究结论指出，MJ–C模型对于设计和分析承受高能威胁的厚装甲系统具有高度有效性。材料失效模式根据弹丸特性不同而变化。具有弹性尖端的弹丸会导致花瓣状形变，而完全可变形的弹丸则产生较小的后唇和可能的插头形变。这表明失效模式不仅取决于板厚和弹丸形状，还与弹丸是否为刚性、弹性或可变形有关，从而影响冲击响应和材料去除机制。"
+},
+"be03f431fd137170": {
+"title_zh": "纳米结构贝氏体钢在高应变率下的动态加工硬化与绝热剪切局部化机制",
+"tldr": "研究纳米结构贝氏体钢在高应变率下的动态加工硬化与绝热剪切局部化机制。",
+"abstract_zh": "纳米结构贝氏体钢因其优异的强度-韧性协同效应和有利的相变塑性，受到广泛关注用于抗冲击应用；然而，其在高应变率加载下的动态加工硬化行为和不稳定性机制仍不清楚。本研究使用Split Hopkinson压力杆对纳米结构贝氏体钢进行了动态压缩试验，应变率范围为0.001 s -1 ∼8000 s -1 。结果表明，应变率的增加显著提高了流动应力和峰值应变。具体而言，加工硬化率降为零的临界应变从0.065（在0.001 s -1 时）增加到0.195（在8000 s -1 时），表明动态加载有效延迟了加工硬化率下降的起始点。在8000 s -1 条件下，改进的C-J分析揭示了纳米结构贝氏体钢的三阶段动态加工硬化行为。在第一阶段，高Taylor因子（TF）的晶粒对位错滑移施加了强烈的几何约束，导致位错堆积迅速，初始加工硬化率较高。在第二阶段，极高的应力促进了保留奥氏体的显著TRIP相变，同时位错交滑移和攀移被强烈抑制，导致几何必要位错（GNDs）和低角度晶界（LAGBs）的大量累积，从而维持了较宽的加工硬化平台。在第三阶段，持续变形导致显著的绝热温升，热软化逐渐成为主导因素。因此，局部KAM和TF分别增加到1.31°和3.21，最终引发绝热剪切带的形成。本研究建立了多阶段加工硬化行为与微观缺陷演化的本构联系，为纳米结构贝氏体钢在抗冲击工程中的应用提供了重要的理论基础。"
 }
 }

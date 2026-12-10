@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "week": "2026-W50",
+  "items": [
+    {
+      "work_id": "aminer:65b7526d939a5f408288c451",
+      "title": "MAcroscale Fracture VUMAT",
+      "doi": null,
+      "url": "https://www.aminer.cn/pub/65b7526d939a5f408288c451",
+      "aminer_id": "65b7526d939a5f408288c451",
+      "venue": null,
+      "year": null
+    },
+    {
+      "work_id": "doi:10.1145/3776759.3776785",
+      "title": "Three-Dimensional Finite Element Modeling of Titanium Alloy Cutting Based on VUMAT",
+      "doi": "10.1145/3776759.3776785",
+      "url": "https://www.aminer.cn/pub/6a4385540a96f8c83c67f0c1",
+      "aminer_id": "6a4385540a96f8c83c67f0c1",
+      "venue": "Proceedings of the 2025 International Symposium on Artificial Intelligence and Computational Social Sciences",
+      "year": 2025
+    }
+  ]
+}
