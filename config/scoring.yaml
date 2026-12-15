@@ -229,6 +229,35 @@ research_priorities:
     required_groups:
       - ["fatigue life prediction", "short-time evaluation",
          "fatigue indicator parameter", "疲劳寿命预测", "加速寿命预测"]
+  # #51–#53: weigh the actual research topic, not a whole metal family or facet.
+  - name: "高熵合金相变强化主导"
+    multiplier: 0.55
+    match_fields: title
+    unless_title_terms: *mechanics_method_title
+    required_groups:
+      - ["high entropy alloy", "高熵合金"]
+      - ["dynamic compressive response", "dynamic compression", "动态压缩"]
+      - ["via martensitic transformation", "precipitate order disorder transition",
+         "马氏体相变强化", "析出相有序无序转变"]
+  - name: "工业纯钛单轴蠕变棘轮"
+    multiplier: 0.55
+    match_fields: title
+    # A constitutive description of this regime is still peripheral; a paper
+    # explicitly developing a transferable identification method is different.
+    unless_title_terms: ["inverse identification", "inverse calibration", "parameter identification",
+                         "parameter calibration", "LS-OPT", "参数反演", "参数标定"]
+    required_groups:
+      - ["TA2", "pure titanium", "commercially pure titanium", "工业纯钛", "纯钛"]
+      - ["uniaxial creep", "单轴蠕变"]
+      - ["ratcheting", "ratchetting", "棘轮"]
+  - name: "金属薄膜超高周疲劳"
+    multiplier: 0.55
+    match_fields: title
+    unless_title_terms: *mechanics_method_title
+    required_groups:
+      - ["gigacycle fatigue", "giga cycle fatigue", "ultrahigh cycle fatigue",
+         "ultra high cycle fatigue", "very high cycle fatigue", "十亿周疲劳", "超高周疲劳"]
+      - ["thin film", "thin films", "nanocrystalline film", "薄膜"]
   # #36: a component-level load-capacity check can mention fracture in the
   # abstract without studying the material's fracture response or failure model.
   - name: "构件承载能力评估"
