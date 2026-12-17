@@ -1698,5 +1698,145 @@
 "title_zh": "纳米结构贝氏体钢在高应变率下的动态加工硬化与绝热剪切局部化机制",
 "tldr": "研究纳米结构贝氏体钢在高应变率下的动态加工硬化与绝热剪切局部化机制。",
 "abstract_zh": "纳米结构贝氏体钢因其优异的强度-韧性协同效应和有利的相变塑性，受到广泛关注用于抗冲击应用；然而，其在高应变率加载下的动态加工硬化行为和不稳定性机制仍不清楚。本研究使用Split Hopkinson压力杆对纳米结构贝氏体钢进行了动态压缩试验，应变率范围为0.001 s -1 ∼8000 s -1 。结果表明，应变率的增加显著提高了流动应力和峰值应变。具体而言，加工硬化率降为零的临界应变从0.065（在0.001 s -1 时）增加到0.195（在8000 s -1 时），表明动态加载有效延迟了加工硬化率下降的起始点。在8000 s -1 条件下，改进的C-J分析揭示了纳米结构贝氏体钢的三阶段动态加工硬化行为。在第一阶段，高Taylor因子（TF）的晶粒对位错滑移施加了强烈的几何约束，导致位错堆积迅速，初始加工硬化率较高。在第二阶段，极高的应力促进了保留奥氏体的显著TRIP相变，同时位错交滑移和攀移被强烈抑制，导致几何必要位错（GNDs）和低角度晶界（LAGBs）的大量累积，从而维持了较宽的加工硬化平台。在第三阶段，持续变形导致显著的绝热温升，热软化逐渐成为主导因素。因此，局部KAM和TF分别增加到1.31°和3.21，最终引发绝热剪切带的形成。本研究建立了多阶段加工硬化行为与微观缺陷演化的本构联系，为纳米结构贝氏体钢在抗冲击工程中的应用提供了重要的理论基础。"
+},
+"92e44a6e2c4bf385": {
+"title_zh": "高应变率压缩下多孔 W/Zr 基非晶合金复合材料的动态变形行为和应变率相关本构响应",
+"tldr": "研究多孔 W/Zr 基非晶合金复合材料在高应变率压缩下的动态变形行为和应变率相关本构响应，发现其具有连续屈服和稳定硬化特性。",
+"abstract_zh": ""
+},
+"0e3979d4435898c8": {
+"title_zh": "刚球对薄平板和薄壁韧性金属管冲击的影响",
+"tldr": "分析刚球对薄平板和薄壁韧性金属管的冲击行为，揭示不同几何结构下的变形模式和损伤机制。",
+"abstract_zh": ""
+},
+"af5577878d59cdcf": {
+"title_zh": "不同加载条件下回收铝合金的延性损伤研究",
+"tldr": "通过原位同步辐射 X 射线断层扫描等技术研究回收铝合金在不同加载条件下的延性损伤，发现 Fe 富集合金的损伤主要由颗粒裂纹引发。",
+"abstract_zh": "Ductile damage in recycled aluminium alloys is strongly influenced by impurity-driven intermetallic particles, yet the competing roles of microstructure, local strain, and stress triaxiality remain unclear. In this study, an engineering AA6111 alloy and a recycled Fe-enriched variant, IBA6111, were investigated under smooth and shallow-notched tensile conditions using in situ synchrotron X-ray computed tomography, analytical SEM, and digital image correlation techniques. IBA6111 exhibited a particle-related damage mechanism in which voids nucleated through particle cracking and showed strong spatial correspondence with high strain regions in both smooth and notched conditions. Quantitative analysis indicates that void density and void volume fraction followed local strain dependent trends across different specimen geometries with limited sensitivity to stress triaxiality. Therefore, the damage evolution in IBA6111 is highly constrained by particle-induced void nucleation with limited void growth. By contrast, AA6111 exhibited a mixed damage mode involving both particle-cracking voids and grain boundary cracks. Its weaker strain-damage coupling and more dispersed damage sources made void growth more sensitive to stress triaxiality, especially under notched conditions. These results highlight the role of Fe-rich particle population and spatial distribution in controlling ductile damage under different loading conditions for recycled aluminium sheet alloys."
+},
+"ac964eb75af02e53": {
+"title_zh": "D406C 超高强度钢的应变率依赖动态力学性能、本构建模与变形机制研究",
+"tldr": "通过准静态和动态压缩试验研究 D406C 超高强度钢的应变率依赖动态力学性能，建立结合多项式和热软化效应的修正 Johnson-Cook 本构模型。",
+"abstract_zh": "Abstract Quasi-static compression and split Hopkinson pressure bar tests were performed on D406C ultra-high-strength steel at strain rates of 0.001-0.1 and 500-7000 s⁻¹, respectively. The steel exhibited continuous yielding and stable hardening under quasi-static loading but substantial strengthening under dynamic compression, with the mean 0.2% proof stress increasing from approximately 1600 MPa at 500 s⁻¹ to 2160-2200 MPa at 7000 s⁻¹. Energy absorption also increased at common true strains. To describe the nonlinear rate dependence, a modified Johnson-Cook formulation combining a fourth-order polynomial representation of the effective strain-rate sensitivity coefficient with estimated adiabatic thermal softening was developed. The formulation improved the internal fitting agreement, while internal leave-one-dynamic-strain-rate-out cross-validation within the present experimental dataset yielded a mean average absolute relative error of 0.94%. SEM examination of specimens compressed to approximately 40% nominal final engineering strain revealed increasingly pronounced lath-like deformation, apparent fragmentation, shear-like surface traces, and pit-like features with increasing strain rate. These observations indicate increasingly heterogeneous surface morphology; however, they do not directly establish dislocation accumulation, the strengthening contribution of lath-like interfaces, or damage evolution. The proposed model provides an empirical description of the compressive flow response within the investigated dynamic strain-rate range, rather than a validated framework for predicting fracture or severe deformation localization."
+},
+"e7af081041e3f15b": {
+"title_zh": "带缺口 304 不锈钢在压缩-剪切加载下应力三轴度与应变局部化起始的关系",
+"tldr": "研究带缺口 304 不锈钢在压缩-剪切加载下应力三轴度对塑性应变局部化起始的影响，发现其与应变路径密切相关。",
+"abstract_zh": "This study investigates how stress triaxiality controls the onset of plastic strain localization in AISI 304 stainless steel. Prenotched compression–shear specimens with notch angles of 0°, 30°, 45°, 60° and 90° were tested; deformation fields were measured by two‐dimensional digital image correlation (DIC), the microstructure was characterized by electron backscatter diffraction (EBSD) and x‐ray diffraction (XRD), and local stress states were computed by finite element (FE) analysis. At the ligament center—where DIC first detects surface strain localization—the triaxiality η at onset varies nonmonotonically with notch angle: ≈ −0.34 at 0°, −0.11 at 30°, −0.19 at 45°, −0.14 at 60°, and −0.34 at 90°, the 90° value showing that the ligament center stays at the uniaxial‐compression state throughout loading. The onset equivalent plastic strain is lowest at 0° (≈ 0.19) and highest at 90° (≈ 0.43) although both lie at η ≈ −0.34, and stays at 0.25–0.27 for the three intermediate angles: The two extremes differ in how far the imposed strain is dispersed, not in stress state, since the 0° field concentrates in a narrow shear band at the ligament whereas barrelling spreads the 90° field over the whole gauge section. Triaxiality alone therefore cannot rank localization resistance, and the end‐of‐test value at 0° reaches −0.55. EBSD shows that both the α ′‐martensite area fraction and the mean local misorientation peak at 45° (24.5% and 1.80°, against 12.3%–13.6% and 1.38°–1.77° at 30° and 60°), so the transformation follows local plastic strain rather than global triaxiality, whereas the inferred initiation sites remain at local maxima of η and migrate from the notch root (30°) toward the central ligament (60°). Because the γ (111) and α ′(110) reflections overlap within 1.1°, the α ′ fraction was quantified by EBSD rather than XRD."
+},
+"169682f489a4265c": {
+"title_zh": "钢桥墩延性断裂预测模型",
+"tldr": "建立钢桥墩延性断裂预测模型，用于评估其在不同加载条件下的断裂行为。",
+"abstract_zh": ""
+},
+"f80a9ec515ed04c6": {
+"title_zh": "7075 铝合金在非等温条件下的高温变形行为研究",
+"tldr": "通过非等温单轴拉伸试验研究 7075 铝合金的高温变形行为，建立考虑位错密度和损伤因素的本构模型，并验证其预测精度。",
+"abstract_zh": "This study examines the high-temperature rheological stress evolution of 7075 aluminum alloy using uniaxial tensile testing. Isothermal tests used three strain rates (0.01–1 s−1) and three temperatures (300–400 °C), whereas non-isothermal tests started at 450 °C and used three strain rates (0.015–0.025 s−1) and three cooling rates (7–14 °C/s). Based on the test results, a high-temperature constitutive model was developed using a genetic algorithm, considering dislocation density and damage factors. By comparing the model predictions with the experimental data, the minimum linear correlation coefficient RR was found to be 0.95 under isothermal conditions and 0.97 under non-isothermal conditions, demonstrating the good predictive accuracy of the model. The material’s deformation resistance under non-isothermal conditions was lower than under isothermal conditions, attributed to the effect of high temperature on dislocations. Introducing cooling rate altered the failure temperature, and comparing deformation limits at the same temperature showed an improvement in deformation capability. The model was implemented in a user material subroutine (VUMAT) and applied to predict the forming limit of 7075 sheet in a hot stamping process. The experimental data indicated that the forming limit was influenced by both the cooling rate and the deformation path: under the same cooling rate the forming limit temperature varied with the strain path, a longer deformation time leading to a lower temperature. Simulation results showed that as the cooling rate increased from 0 to 100 °C/s, the forming limit curve evolved from nonlinear to linear."
+},
+"e3ec7bc55b94637f": {
+"title_zh": "HTPB 火药在温度和应变率依赖下的基于介观损伤的力学行为建模",
+"tldr": "建立考虑温度和应变率依赖的介观损伤本构模型，模拟 HTPB 火药的界面脱粘行为及其对力学性能的影响。",
+"abstract_zh": "This study develops a temperature- and rate-dependent damage constitutive model for Hydroxyl-Terminated Polybutadiene (HTPB) propellant, incorporating viscoelasticity, temperature, strain rate, and damage-induced softening mechanisms. Mesoscopic observations reveal that the evolution of damage is primarily governed by particle/matrix interface debonding. Quantitative analysis of microstructural changes is performed using a Representative Volume Element (RVE) approach. The cohesive zone model is employed to simulate interface debonding behavior, and a debonding damage function derived from RVE simulations is utilized for parameter calibration. The model is then programmed into ABAQUS via a subroutine, facilitating numerical simulations that systematically investigate the coupled influence of strain rate and temperature on the mechanical response. Comparisons between model predictions and experimental results show good agreement, indicating that the proposed model can reasonably capture the temperature- and rate-dependent behavior within the investigated range."
+},
+"866a90c0e526bb84": {
+"title_zh": "基于大语言模型的代理生成ABAQUS UMAT子程序用于土壤塑性模型",
+"tldr": "利用大语言模型生成ABAQUS UMAT子程序，用于模拟土壤塑性行为。",
+"abstract_zh": ""
+},
+"e78133c20f741799": {
+"title_zh": "高应变率对 metastable 奥氏体钢 321 微结构和显微硬度的影响：以 Taylor 冲击试验为例",
+"tldr": "通过 Taylor 冲击试验研究高应变率对 321 钢微结构和显微硬度的影响，发现变形孪晶、马氏体形成及 delta 铁素体细化。",
+"abstract_zh": "The microstructure and microhardness of austenitic steel 321 were studied after Taylor impact testing at velocities of 120-245 m/s. High-strain-rate (HSR) deformation was found to induce deformation twins in austenite grains, martensite formation, and refinement of delta-ferrite particles. Martensite formed at all tested velocities, whereas shear bands are observed only at the highest test velocity of 245 m/s. HSR deformation by Taylor impact test increased the hardness in the impact zone. The hardness of the steel in this zone reached 3780-3800 MPa and was comparable to that of ultrafine-grained steel. With increasing distance from the impact zone, the hardness varied in a non-monotonic manner, indicating the occurrence of dynamic recrystallization. The effect of annealing temperature on the hardness and microstructure of the steel was also investigated. Annealing at 600 and 700C did not lead to significant changes in the microstructure, whereas increasing the annealing temperature to 800C initiated recrystallization in all samples. Upon heating to 800C, pronounced softening of the deformed steel was observed in the impact zone. After recrystallization annealing, the steel tested at a velocity of 245 m/s exhibited the in the minimum hardness in the impact zone. It was shown that, at high strain rates, plastic deformation was localized predominantly near the impact zone, whereas at low strain rates, strain hardening occurred more uniformly throughout the sample volume. The temperature increase of the sample during impact at 245 m/s did not exceed 200C, while the local strain in the impact zone reached 70%. The parameters of the Johnson-Cook (JC) constitutive model were determined using a combined experimental and computational approach. The simulation results were compared with the measured microhardness distributions in the samples."
+},
+"0fd3cadb019f0e98": {
+"title_zh": "剪切诱导的 ω 相缺陷及氧再分布对钛合金的影响",
+"tldr": "研究剪切变形下 ω 相与氧的相互作用，揭示其对微结构和力学性能的影响机制。",
+"abstract_zh": "Titanium alloys face a strength-ductility trade-off associated with the embrittling ω phase and interstitial oxygen. Using atomic-level observations and theoretical calculations, we show that, under shear deformation, the ω phase and interstitial oxygen couple to affect microstructure and mechanical properties through defect and O redistribution. High-pressure torsion induces an α -to- ω transformation, accompanied by abundant stacking fault formation within the ω phase. In addition to suppressing the ω volume fraction, oxygen is associated with an increased density of transformation-induced stacking faults in the ω phase. At the same deformation shear strain (HPT 1-turn), the alloy containing 0.36 wt.% O exhibits both higher strength and greater fracture strain than that containing 0.14 wt.% O. Atom-probe tomography further discloses that, under high shear strain and in the ultrafine-grained regime, continued phase transformation drives oxygen redistribution, resulting in O-depleted ω grains embedded in an O-enriched α matrix. This process generates nanoscale heterogeneity in both chemical composition and crystal structure. These findings reveal an oxygen-dependent defect state in the ω phase and demonstrate that shear-induced transformation can redistribute oxygen at the nanoscale. The interplay between these mechanisms offers a potential strategy for converting traditionally detrimental microstructural features into effective tools for tailoring the mechanical properties of titanium alloys."
+},
+"060ce75b15342c14": {
+"title_zh": "通过微选择性激光熔化（µSLM）实现可持续的 316L 负泊松比元生物材料",
+"tldr": "利用 µSLM 技术制备 316L 负泊松比元生物材料，以提高其在骨植入物中的生物功能性和力学性能。",
+"abstract_zh": "Given the growing concerns over the long-term resource availability, cost, and procurement stability of titanium, 316 L stainless steel presents a highly accessible and cost-effective alternative for orthopedic applications. Providing 316 L auxetic meta-biomaterials with optimized elastic moduli and negative Poisson’s ratios increases their potential integration at the implant-tissue interface to mitigate stress shielding and improve implant fixation. Achieving this requires fine tuning the geometry of the auxetic unit cells at the submillimeter scale to promote bone ingrowth through the interconnected porosity. However, conventional selective laser melting (SLM) lacks the resolution required to accurately fabricate such fine geometrical features. This work investigates the capability of micro-selective laser melting (µSLM) to fabricate high-fidelity submillimeter 316 L re-entrant honeycomb auxetic structures with tailored geometries, followed by comprehensive morphological and microstructural characterization. Mechanical properties under static compression were evaluated in conjunction with digital image correlation (DIC) for full-field strain analysis. The fabricated structures exhibited auxetic behavior (Poisson’s ratios ranging between –0.15 and –0.8) and elastic moduli ranging from 123 MPa to 339 MPa, within the range of the apparent stiffness of trabecular bone. The findings represent a basis for further exploring whether µSLM-fabricated 316 L auxetic meta-biomaterials could enable the development of a more accessible and cost-effective alternative to Ti-based orthopedic implants with comparable biofunctionality."
+},
+"b2232fe6e42ef4ba": {
+"title_zh": "利用 FEMU-EUCLID 进行材料模型发现",
+"tldr": "提出 FEMU-EUCLID 方法，通过有限元模型更新发现稀疏且可解释的材料模型。",
+"abstract_zh": "Data from imaging play an increasingly pivotal role in material model calibration and discovery. Approaches such as the equilibrium gap method (EGM) identify material parameters from full-field displacements and reaction forces, but are sensitive to noise because they differentiate the measured data. EUCLID (Efficient Unsupervised Constitutive Law Identification and Discovery) extends the EGM to the discovery of sparse, interpretable models from a potentially large feature library and inherits this sensitivity. We propose FEMU-EUCLID, which replaces the EGM with finite element model updating (FEMU): the weights and exponents of invariant-based and Ogden library features are identified by minimizing the $\\ell_1$-regularized mismatch between simulated and measured displacements and reaction forces, without differentiating the data. The non-convex minimization problem is solved by Basin-Hopping with adjoint-based gradients; after thresholding and unregularized calibration, the sparsest model within a small tolerance of the lowest cost is selected over a range of regularization parameters. On synthetic data from seven hyperelastic models, with white Gaussian noise of standard deviation up to 1% of the applied displacement, FEMU-EUCLID always selects exactly the ground-truth features and identifies the dominant parameters within 0.4%. EGM-based EUCLID (EGM-EUCLID) succeeds without noise but fails for all seven models already at one hundredth of the highest noise level. From digital image correlation data on two natural rubber specimens, FEMU-EUCLID discovers a four-parameter model. On eight specimens, six not used for discovery, its reaction-force error is significantly lower than that of its EGM-EUCLID counterpart, at comparable displacement error."
+},
+"ba9cfbda7df2c079": {
+"title_zh": "一种考虑滑移和孪晶变形的六方密堆积材料本构模型",
+"tldr": "建立六方密堆积材料的本构模型，考虑滑移和孪晶变形机制。",
+"abstract_zh": ""
+},
+"b3368b622d692042": {
+"title_zh": "夹杂物密度对延性断裂韧性及表面粗糙度的影响",
+"tldr": "研究夹杂物密度对材料延性断裂韧性及表面粗糙度的影响。",
+"abstract_zh": ""
+},
+"52716f6159df9562": {
+"title_zh": "锻造铝合金组件汽车碰撞安全性模拟的断裂准则",
+"tldr": "基于测试数据验证两种断裂准则，用于汽车碰撞模拟中预测锻造铝合金的塑性变形和断裂行为。",
+"abstract_zh": "In automobile crashworthiness simulation, the prediction of plastic deformation and fracture of each significant, single component is critical to correctly represent the transient energy absorption through the car structure. There is currently a need, in the commercial FEM community, for validated material fracture models which adequately represent this phenomenon. The aim of this paper is to compare and to validate existing numerical approaches to predict failure with test data. All studies presented in this paper were carried out on aluminium wrought alloys: AlMgSi1.F31 and AlMgSiCu-T6. A viscoplastic material law, whose parameters are derived from uniaxial tensile and compression tests at various strain rates, is developed and presented herein. Fundamental ductile fracture mechanisms such as void nucleation, void growth, and void coalescence as well as shear band fracture are present in the tested samples and taken into consideration in the development of the fracture model. Two approaches to the prediction of fracture initiation are compared. The first is based on failure curves expressed by instantaneous macroscopic stresses and strains (i. e. maximum equivalent plastic strain vs. stress triaxiality). The second approach is based on the modified Gurson model and uses state variables at the mesoscopic scale (i. e. critical void volume fraction). Notched tensile specimens with varying notch radii and axisymmetric shear specimens were used to produce ductile fractures and shear band fractures at different stress states. The critical macroscopic and mesoscopic damage values at the fracture initiation locations were evaluated using FEM simulations of the different specimens. The derived fracture criteria (macroscopic and mesoscopic) were applied to crashworthiness experiments with real components. The quality of the prediction on component level is discussed for both types of criteria."
+},
+"96695bf044e5ebd2": {
+"title_zh": "基于扩展有限元法（XFEM）和用户自定义场变量（USDFLD）的分级直管在内压和循环三点弯曲下的损伤演化数值分析",
+"tldr": "对分级直管在内压和循环三点弯曲下的损伤演化进行数值分析，采用 USDFLD 子程序引入变量场模拟循环行为，结果表明不同分级概念对结构响应和抗力有显著影响。",
+"abstract_zh": ""
+},
+"f70e50f3ae786a02": {
+"title_zh": "Q&P980 钢的应变率依赖拉伸变形与本构建模",
+"tldr": "通过拉伸试验研究 Q&P980 钢的应变率依赖行为，采用 Voce–Johnson–Cook 模型显著降低误差，识别出应变率扩展的局限性。",
+"abstract_zh": "在室温下对 Q&P980 钢进行了七种名义应变率（10−3 到 103 s−1）的单轴拉伸试验。两种试验装置中屈服强度和抗拉强度均有所提高，断裂后伸长率在 103 s−1 时比 10−3 s−1 高出 36%。五个本构模型被拟合到相同的应力-应变点，并通过每次排除一个名义应变率同时提供测量参考屈服强度进行比较。与经典 Johnson–Cook 模型相比，Voce–Johnson–Cook 模型在相同拟合系数数量下，将全数据均方根误差（RMSE）降低了 47.5% 到 14.91 MPa，将汇总保留数据的 RMSE 降低了 36.7% 到 19.93 MPa。它在五个内部应变率中也给出了最低的保留数据 RMSE。在最高应变率 103 s−1 时，Cowper–Symonds 模型给出了最低的保留数据 RMSE（33.09 MPa）。这些结果为所测单轴数据建立了总体排序，并识别了将其扩展到端点应变率的限制。"
+},
+"08c5a28b3d2d193f": {
+"title_zh": "用于地下洞室动态灾害缓解的新型高强度高延性钢的动态拉伸行为与本构建模",
+"tldr": "通过宽应变率范围试验研究 HSHD 钢的动态性能，建立分段 Johnson-Cook 模型并应用于洞室抗爆模拟，结果表明其能有效提升抗爆性能。",
+"abstract_zh": "缓解深部地下洞室中岩爆等动态灾害，高度依赖于支护材料的动态力学性能，新型高强度高延性（HSHD）钢锚杆在该领域展现出巨大潜力。为明确应变率效应并建立动态本构模型，对 HSHD 钢在 0.001 s−1 到 1000 s−1 的宽应变率范围内进行了单轴拉伸试验。结果表明，HSHD 钢兼具高强度与均匀变形能力，表现出显著的应变率依赖性。屈服强度从 0.001 s−1 到 0.1 s−1 逐渐降低，随后持续增加，在 1000 s−1 时达到 910 MPa。抗拉强度在 1 s−1 时达到最低值约 940 MPa，而断裂后伸长率随应变率增加总体下降，最大个体值为 58.2%（在 0.001 s−1 时），最小组平均值为 25.7%。为表征完整的变形与失效过程，将考虑两阶段应变率敏感性的分段 Johnson-Cook（J-C）本构模型与失效准则耦合。校准后的模型再现了在测试应变率范围内的应力-应变响应和断裂行为，并进一步应用于地下洞室抗爆数值模拟。结果表明，HSHD 锚杆能有效提升地下洞室的抗爆性能，且在基于现场测试的条件下估算了加固洞室的临界抗爆极限。本研究为 HSHD 钢在深部地下工程动态灾害缓解中的应用提供了理论指导和技术支持。"
+},
+"90d84adec0f5375c": {
+"title_zh": "使用微机械断裂模型预测地震中钢节点的延性断裂行为",
+"tldr": "通过微机械断裂模型预测地震中钢节点的延性断裂行为，评估不同材料和结构对断裂的响应。",
+"abstract_zh": ""
+},
+"ae844b2d046c00f1": {
+"title_zh": "通过工程路线依赖的微结构提升 CoCrNi 增强 Ti6Al4V 合金的机械与摩擦性能",
+"tldr": "通过激光粉末床熔融和火花等离子烧结制备 CoCrNi 增强 Ti6Al4V 合金，研究成分与工艺路线对相组成、微结构及性能的影响。",
+"abstract_zh": "Ti6Al4V（Ti64）广泛应用于先进结构领域，但其工程应用受限于同时实现良好强度-延性平衡和耐磨性的困难。本文通过激光粉末床熔融（LPBF）制备了 CoCrNi 中熵合金增强的 Ti64，并利用回收的 LPBF 粉末通过火花等离子烧结（SPS）进行致密化，以阐明成分和工艺路线对相组成、微结构以及机械和摩擦性能的影响。在 LPBF 过程中，CoCrNi 组元在 Ti64 矩阵中经历了显著的溶解和元素再分布，伴随局部化学异质性、β 相稳定化和缺陷密度增加。在所研究的 LPBF 成分中，3.0 wt% CoCrNi-Ti64 合金表现出良好的强度-延性平衡，其原因在于细晶粒状/片状 α′ 马氏体基体、保留 β 相、α′/β 界面以及快速凝固和重复热循环引起的高密度加工诱导位错。工艺路线也决定了最终的结构状态。在 SPS 样品中，CoCrNi 粒子部分溶解并形成次相增强复合材料，具有相对均匀的 α+β 微结构，并表现出增强的耐磨性和延性断裂行为。这些结果表明，通过成分和工艺控制的集成，可以定制 Ti64 基合金和复合材料的相组成、缺陷结构以及最终的机械和摩擦性能。"
+},
+"3e8655c2204927ee": {
+"title_zh": "主 α 相在稳定 β 钛合金中调控应力诱导马氏体相变和应变适应的作用",
+"tldr": "研究主 α 相在稳定 β 钛合金中调控应力诱导马氏体相变和应变适应的作用，揭示其对力学性能的协同效应。",
+"abstract_zh": "系统研究了稳定 β 钛合金 Ti-7Mo-3Nb-3Cr-3Al（Ti-7333）中等轴主 α（αP）析出相在调控应力诱导马氏体相变（SIM α\"）及应变适应中的作用。结果表明，引入约 6% 的 αP 析出相可实现优异的强度-延性协同效应，归因于 β 相稳定性的增加、α 析出相强化以及 αP 析出相与各种变形诱导微观结构特征的相互作用。变形通过一个顺序机制进行：首先在 αP/β 界面处产生 SIM α\"，随后大量 SIM α\" 片层生成，最后激活 {130}<310> α\" 和 {011}<0-11> α\" 复合孪生。随着应变增加，SIM α\" 片层经历穿透或弯曲，伴随 {-111} α\" 类 I 孪生的激活，最终在严重应变下导致孪生 SIM α\" 的再取向。αP 析出相不仅提高了 SIM α\" 变换的临界应力，还阻碍了 SIM α\" 片层的传播和生长。在 αP/SIM α\" 相撞区域，通过 SIM α\" 弯曲、{-111} α\" 类 I 孪生激活、与 αP 形成剪切带以及棱柱 <a> 型和棱锥 <c+a> 型位错滑移，有效缓解了高局部应力集中，从而提升了延性和持续加工硬化。本研究为 αP 与 SIM α\" 的耦合变形行为提供了全面理解，为稳定 β-Ti 合金的微结构工程奠定了基础。"
+},
+"69efd40caee929c4": {
+"title_zh": "钨合金长杆弹以高速穿透 603 装甲钢的数值模拟与实验验证",
+"tldr": "对钨合金长杆弹以高速穿透 603 装甲钢进行数值模拟和实验验证，校准 Johnson–Cook 本构与失效模型参数，结果表明模拟与实验吻合良好。",
+"abstract_zh": "为满足地面战斗车辆对高速穿透弹的防护需求，本文系统研究了钨合金长杆弹以高速穿透 603 装甲钢的过程，包括 93W 烧结钨合金的准静态和动态力学测试、Johnson–Cook 本构与失效模型参数校准、数值模拟以及弹道冲击验证。首先，通过准静态和动态拉伸试验获取了不同应变率和温度下的应力-应变数据，用于校准 Johnson–Cook 本构参数（A=857 MPa，B=1160.3 MPa，n=0.56，C=0.05，m=1.2）和失效模型参数（D1=0.04，D2=3.28，D3=–7.59，D4=0，D5=0.144）。随后，将校准后的材料参数嵌入数值模拟模型，计算质量为 6 g、长径比为 3.6 的弹丸在 603 装甲钢靶材中的穿透过程，得到不同冲击速度下的穿透深度和弹坑形态。此外，使用 20 毫米口径弹道发射器进行了弹道冲击试验以验证模拟结果。结果表明，模拟的弹坑形态随速度增加的演化与实验观察一致，均表现出穿透加深和入口处唇缘卷曲增强的现象。计算与实验穿透深度的最大相对偏差小于 7%，证实了校准后的材料参数和模拟模型的有效性。本研究为评估钨合金动能弹的穿透效果以及设计抗穿甲弹头的防护结构提供了可靠的数据支持和可信的数值方法。"
+},
+"4ee567dfba431b1d": {
+"title_zh": "从稀疏数据中识别复杂本构模型参数——利用神经网络代理模型探索不确定性",
+"tldr": "利用神经网络代理模型从稀疏数据中识别复杂本构模型参数，结合不确定性分析评估参数预测的可信度。",
+"abstract_zh": "实验数据的有限性导致复杂材料行为本构模型参数的可靠识别面临重大挑战。如果数据不足以可靠校准本构模型以捕捉材料在通用载荷下的响应，那么至少确定这些响应的可能范围并提供预测可信度指标就变得至关重要。不确定性分析的这些方面可以通过蒙特卡洛方法解决，但需要大量的模型评估。然而，对于具有内部状态变量的先进本构模型，其直接实施会因隐式时间积分演化方程和高维参数空间而变得计算密集甚至不可行。因此，本文提出了一种基于似然的框架，利用神经网络代理模型进行不确定性感知的参数识别，同时保留已建立的本构理论。该方法在软生物组织的非线性各向异性可压缩粘弹性本构模型中进行了演示，该模型在拉伸控制的单轴拉伸后经历应力松弛。不同应变率下的斜坡响应用于校准，而松弛响应则作为未见载荷情况以评估预测的不确定性。首先使用经典逆分析和隐式求解器对演化方程进行校准，以说明该特定问题校准结果的非唯一性。为减少重复模型评估的计算成本，随后研究了两种类型的神经网络代理模型。一种是物理信息神经网络，作为符合模型的代理模型，其训练过程中嵌入了本构方程，但仅能在狭窄的参数域内训练。作为替代方案，引入了一种曲线特征人工神经网络（cf-ANN），其中机械响应曲线由少量 B 样条系数表示。该模型在全参数域内保持可训练性，并能够高效探索可接受的参数组合。随后，将 cf-ANN 嵌入到广义似然不确定性估计（GLUE）流程中，为可接受参数集分配高斯似然权重，并将由此产生的参数不确定性传播到预测的松弛响应中。结果强烈表明，所提出的 GLUE–cf-ANN 流程是利用稀疏数据校准已建立的复杂本构模型不确定性的一种实用方法，并可用于评估未见载荷情况下的预测不确定性。"
+},
+"13bc15ffe45454ac": {
+"title_zh": "使用双孔试样识别厚高强度钢三维各向异性屈服面的多DIC装置",
+"tldr": "对厚高强度钢采用多DIC装置和双孔试样，识别其三维各向异性屈服面。",
+"abstract_zh": ""
+},
+"4158e51114d51a17": {
+"title_zh": "大应变、高应变率和高温作用下材料的本构模型及数据",
+"tldr": "对材料在大应变、高应变率和高温条件下建立本构模型并提供相关数据。",
+"abstract_zh": ""
+},
+"4994fdf38a590061": {
+"title_zh": "Q690D高强度钢焊缝的动态失效分析：基于实验和FEM验证的改进Johnson–Cook模型",
+"tldr": "对Q690D高强度钢焊缝建立改进Johnson–Cook模型，通过实验和FEM验证其动态失效行为。",
+"abstract_zh": "本研究通过不同状态的拉伸实验和分裂霍普金森压力杆动态实验，结合Abaqus有限元模拟，为Q690D高强度钢对接接头的每个微区（母材、热影响区和焊缝区）建立了改进的Johnson–Cook本构模型和断裂准则。为验证模型的准确性，对12 mm厚的对接接头试样进行了高能动态锤冲击实验。结果表明，有限元模拟与实验失效模式高度一致，误差仅为4.36%，证实该模型能够准确表征Q690D接头在广泛应变率范围（0.001–5000 s−1）下的力学响应和失效行为。本研究为焊接结构的抗冲击设计提供了高精度的模拟方法。该方法在工程安全评估中具有很高的价值。"
+},
+"2d1ea1da02f82145": {
+"title_zh": "金属塑性中的非关联流动：一致性与模型开发",
+"tldr": "研究金属塑性中非关联流动规则的热力学一致性及模型开发。",
+"abstract_zh": "众所周知，遵循晶粒级Schmid定律的多晶体集合体具有由关联流动规则（AFR）定义的整体本构响应，即塑性变形速率沿屈服面的外法线方向。我们表明，当考虑非Schmid效应时，集合体的整体响应为非关联流动。非关联流动规则（NAFR）现象学模型的热力学一致性最小条件是塑性势的梯度指向弹性域的外部。目前，各向异性NAFR模型的标定是通过独立拟合屈服函数和塑性势来完成的，这在数据不足，特别是薄板金属的情况下，会增加已有AFR模型的不确定性。我们提出了一种基于与最佳AFR模型比较的合理标定方法，涉及通过数据驱动建模和有限元模拟的迭代过程来发现适当的机械数据范围。我们通过文献中报道的孔扩张和杯突实验，以O和T4退火状态的铝合AA6016为例，演示了该方法。"
 }
 }
