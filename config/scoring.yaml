@@ -258,6 +258,45 @@ research_priorities:
       - ["gigacycle fatigue", "giga cycle fatigue", "ultrahigh cycle fatigue",
          "ultra high cycle fatigue", "very high cycle fatigue", "十亿周疲劳", "超高周疲劳"]
       - ["thin film", "thin films", "nanocrystalline film", "薄膜"]
+  # #55–#59: title-level research objects only. Do not penalize a material
+  # or a mechanics facet just because it appeared in a negative vote.
+  - name: "HTPB 推进剂力学"
+    multiplier: 0.55
+    match_fields: title
+    required_groups:
+      - ["HTPB", "hydroxyl terminated polybutadiene", "端羟基聚丁二烯"]
+      - ["propellant", "推进剂"]
+  - name: "增强合金组织与摩擦性能设计"
+    multiplier: 0.55
+    match_fields: title
+    unless_title_terms: *mechanics_method_title
+    required_groups:
+      - ["reinforced", "增强"]
+      - ["tribological performance", "tribological properties", "摩擦学性能"]
+      - ["microstructure", "microstructural", "显微组织"]
+  - name: "亚稳钛合金初生相与相变"
+    multiplier: 0.55
+    match_fields: title
+    unless_title_terms: *mechanics_method_title
+    required_groups:
+      - ["metastable β titanium", "metastable beta titanium", "亚稳β钛", "亚稳 β 钛"]
+      - ["primary α phase", "primary alpha phase", "初生α相"]
+      - ["martensitic transformation", "马氏体相变"]
+  - name: "钛中相变与氧再分布"
+    multiplier: 0.55
+    match_fields: title
+    unless_title_terms: *mechanics_method_title
+    required_groups:
+      - ["titanium", "钛"]
+      - ["ω phase", "omega phase", "ω相"]
+      - ["oxygen redistribution", "氧再分布"]
+  - name: "负泊松比生物材料设计"
+    multiplier: 0.55
+    match_fields: title
+    unless_title_terms: *mechanics_method_title
+    required_groups:
+      - ["auxetic", "negative Poisson's ratio", "负泊松比"]
+      - ["biomaterial", "meta-biomaterial", "生物材料"]
   # #36: a component-level load-capacity check can mention fracture in the
   # abstract without studying the material's fracture response or failure model.
   - name: "构件承载能力评估"
