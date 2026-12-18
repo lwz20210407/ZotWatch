@@ -100,13 +100,16 @@ authors:
   enabled: true
   openalex_ids:
   - A5077106792
+  - A5160586110  # #60: same institution and mechanics line; retain both records.
   reason: 应力状态依赖塑性、差异硬化与屈服面
   institution_ids: []
   evidence_dois:
   - 10.1016/j.ijimpeng.2019.02.004
   - 10.1016/j.ijimpeng.2018.06.008
   - 10.1016/j.jmapro.2023.07.067
-  verified_on: '2026-09-17'
+  - 10.1016/j.mechmat.2022.104387
+  - 10.1016/b978-0-443-45509-4.00013-8
+  verified_on: '2026-12-18'
 - name: Jeong Whan Yoon
   enabled: true
   openalex_ids:
