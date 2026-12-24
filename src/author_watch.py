@@ -12,6 +12,7 @@ import requests
 from .models import CandidateWork, RankedWork
 from .settings import AuthorWatchConfig, Settings
 from .source_paging import iter_works
+from .discovery_health import Results
 
 logger = logging.getLogger(__name__)
 
@@ -130,11 +131,11 @@ def _select_polled_author_ids(config: AuthorWatchConfig, since: datetime) -> tup
 
 
 def fetch_author_works(session: requests.Session, settings: Settings, since: datetime) -> List[CandidateWork]:
+    results = Results()
     from datetime import timedelta
 
     config = settings.author_watch
     core_ids, extended_ids = _select_polled_author_ids(config, since)
-    results = []
     seen_keys: set[str] = set()
     # Batch stable IDs, not names; other coauthors cannot create a name-match false positive.
     cohorts = [(core_ids, since, "core"), (extended_ids, since - timedelta(days=14), "extended")]
@@ -148,18 +149,21 @@ def fetch_author_works(session: requests.Session, settings: Settings, since: dat
                 "sort": "publication_date:desc", "per-page": settings.sources.page_size,
                 "mailto": settings.sources.openalex.mailto,
             }
-            for item in iter_works(session, "https://api.openalex.org/works", params, provider="openalex",
-                                   max_pages=config.max_pages, interval_seconds=settings.sources.request_interval_seconds,
-                                   logger=logger, context=f"Author watch {tier_name} batch {batch_no}"):
-                work = candidate_from_openalex(item)
-                if work is None:
-                    continue
-                work = mark_watched_authors(work, config)
-                if work.extra.get("watched_authors"):
-                    key = work_key(work)
-                    if key not in seen_keys:
-                        seen_keys.add(key)
-                        results.append(work)
+            with results.batch():
+                for item in iter_works(session, "https://api.openalex.org/works", params, provider="openalex",
+                                       max_pages=config.max_pages, interval_seconds=settings.sources.request_interval_seconds,
+                                       logger=logger, context=f"Author watch {tier_name} batch {batch_no}"):
+                    work = candidate_from_openalex(item)
+                    if work is None:
+                        continue
+                    work = mark_watched_authors(work, config)
+                    if work.extra.get("watched_authors"):
+                        key = work_key(work)
+                        if key not in seen_keys:
+                            seen_keys.add(key)
+                            results.append(work)
+            if results.failure == "deferred":
+                return results
     logger.info("Author watch fetched %d works from %d core + %d biweekly extended identifiers",
                 len(results), len(core_ids), len(extended_ids))
     return results

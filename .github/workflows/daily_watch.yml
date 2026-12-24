@@ -15,10 +15,8 @@ concurrency:
 # worst of all -- marked those papers as already delivered, so they never appeared
 # in the real Thursday digest. Code changes are validated by ci.yml instead.
 on:
-  # PRIMARY TRIGGER IS EXTERNAL. An outside scheduler (cron-job.org) calls the
-  # workflow_dispatch API at 15:00 Thursday Beijing (retry 17:00) with trigger=scheduled;
-  # a dispatch starts within seconds and the run takes ~30 minutes, so the email lands
-  # around 15:30. GitHub's own schedule cannot be made punctual: the docs say
+  # External cron-job.org dispatches at 15:30 Beijing on Thursday (verified 2026-12-24).
+  # HTTP 204 means dispatch accepted, not SMTP delivery. GitHub's own schedule cannot be made punctual: the docs say
   # scheduled events "can be delayed during periods of high loads" and may be dropped,
   # and in June 2026 the Actions product manager called the throttle "global" and said
   # no time of day is reliably better. Measured here: 5h09m late on 2026-09-24,
@@ -28,8 +26,7 @@ on:
   # guard job makes every extra trigger harmless: the first run to deliver records the
   # week, and any later one exits in seconds.
   schedule:
-    # Fallback only. Beijing is UTC+8, so 15:30 Thursday Beijing = 07:30 Thursday UTC --
-    # after the external 15:00 trigger, so on a normal week these find the ledger and exit.
+    # Fallback only: the same week guard covers simultaneous external dispatch.
     - cron: "30 7 * * 4"
     - cron: "30 9 * * 4"
     - cron: "30 11 * * 4"
@@ -125,7 +122,9 @@ jobs:
               data = json.load(sys.stdin)
           except ValueError:
               sys.exit(2)
-          sys.exit(0 if isinstance(data, dict) and os.environ['WEEK'] in data else 1)"
+          if not isinstance(data, dict):
+              sys.exit(2)
+          sys.exit(0 if os.environ['WEEK'] in data else 1)"
           status=$?
           set -e
           if [ "$status" -eq 0 ]; then
@@ -147,6 +146,8 @@ jobs:
 
   watch:
     needs: guard
+    outputs:
+      mail_result: ${{ steps.email.outcome }}
     if: needs.guard.outputs.should_run == 'true'
     runs-on: ubuntu-latest
     # 60, not 50: the method-comparison section (2026-10-05) may add up to 8 minutes
@@ -356,6 +357,16 @@ jobs:
             candidate-v1-${{ github.ref_name }}-${{ steps.model.outputs.slug }}-
             candidate-v1-main-${{ steps.model.outputs.slug }}-
 
+      - name: Restore last complete candidate list
+        if: env.RECOVER_RUN == ''
+        uses: actions/cache/restore@v4
+        with:
+          path: data/cache/candidate_cache.json
+          key: complete-v1-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            complete-v1-${{ github.ref_name }}-
+            complete-v1-main-
+
       - name: Restore recovered abstracts and feedback texts
         if: env.RECOVER_RUN == ''
         uses: actions/cache/restore@v4
@@ -391,17 +402,38 @@ jobs:
         if: env.RECOVER_RUN == '' && steps.prebuilt.outputs.found != 'true' && steps.cache-profile.outputs.cache-matched-key == ''
         run: python -m src.cli profile --full
 
-      # --prebuilt-profile skips the Web API sync and the re-embed: the profile
-      # already covers the whole library and this runner cannot see the rest of it.
+      - name: Probe embedding and translation independently
+        if: env.RECOVER_RUN == ''
+        continue-on-error: true
+        timeout-minutes: 2
+        run: python -m src.provider_health
+
+      # Use the prebuilt full library when available; no remote Zotero sync.
       - name: Watch
         id: build_digest
         if: env.RECOVER_RUN == ''
         run: |
+          set -euo pipefail
+          args=(watch --rss --report --top 20 --defer-history)
           if [ "${{ steps.prebuilt.outputs.found }}" = "true" ]; then
-            python -m src.cli watch --rss --report --top 20 --defer-history --prebuilt-profile
-          else
-            python -m src.cli watch --rss --report --top 20 --defer-history
+            args+=(--prebuilt-profile)
           fi
+          # Only retry a classified pre-delivery outage. Never repeat SMTP.
+          python -m src.cli "${args[@]}" || {
+            rc=$?
+            [ "$rc" = 75 ] || exit "$rc"
+            echo "::warning::No usable discovery; one bounded retry with the saved cooldowns"
+            sleep 45
+            python -m src.cli "${args[@]}"
+          }
+
+      - name: Save last complete candidate list
+        if: ${{ !cancelled() && env.RECOVER_RUN == '' && hashFiles('data/cache/candidate_cache.json') != '' }}
+        uses: actions/cache/save@v4
+        continue-on-error: true
+        with:
+          path: data/cache/candidate_cache.json
+          key: complete-v1-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: Save profile
         if: always() && env.RECOVER_RUN == '' && steps.prebuilt.outputs.found != 'true'
@@ -548,7 +580,7 @@ jobs:
       # Email and its receipt are handled before Pages publication.
       - name: Prepare Pages
         id: prepare_pages
-        if: ${{ !cancelled() && env.DRY_RUN != 'true' && (steps.build_digest.outcome == 'success' || steps.recover.outcome == 'success') }}
+        if: ${{ !cancelled() && steps.email.outcome == 'success' }}
         run: |
           set -euo pipefail
           mkdir -p public
@@ -606,3 +638,38 @@ jobs:
             reports/
           if-no-files-found: warn
           retention-days: 90
+
+  alert:
+    needs: [guard, watch]
+    if: >-
+      ${{ always() && !inputs.dry_run &&
+          (github.event_name == 'schedule' || inputs.trigger == 'scheduled') &&
+          needs.watch.outputs.mail_result != 'success' &&
+          (needs.guard.result == 'failure' || needs.watch.result == 'failure' || needs.watch.result == 'cancelled') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Alert once per week, separate from digest delivery
+        env:
+          WEEK: ${{ needs.guard.outputs.week }}
+          GH_TOKEN: ${{ github.token }}
+          EMAIL_TO: ${{ vars.EMAIL_TO || secrets.EMAIL_TO }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USERNAME: ${{ secrets.SMTP_USERNAME }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          SMTP_FROM: ${{ secrets.SMTP_FROM }}
+        run: |
+          set -euo pipefail
+          WEEK="${WEEK:-$(TZ=Asia/Shanghai date +%G-W%V)}"
+          existing=$(git ls-remote origin "refs/tags/zotwatch-mail-alert-$WEEK")
+          if [ -z "$existing" ]; then
+            python -m src.weekly_delivery alert --week "$WEEK"
+          fi

@@ -12,7 +12,7 @@ from datetime import datetime, timedelta, timezone
 import requests
 
 from .author_watch import candidate_from_openalex, work_key
-from .http_utils import request_with_retry
+from .http_utils import DeferredRequest, request_with_retry
 
 logger = logging.getLogger(__name__)
 
@@ -111,6 +111,8 @@ class CitationDiscovery:
         self.requests = 0
         self.warnings = []
         self.seed_records = {}
+        self.deferred = False
+        self.incomplete = False
 
     def warn(self, message):
         if message not in self.warnings:
@@ -121,6 +123,8 @@ class CitationDiscovery:
         cursor = "*"
         seen = set()
         for page in range(max_pages):
+            if self.deferred:
+                break
             if self.requests >= self.config.max_requests:
                 self.warn("引文扩展已达到本轮请求上限，覆盖不完整。")
                 break
@@ -135,15 +139,25 @@ class CitationDiscovery:
                 data = request_with_retry(self.session, "GET", "https://api.openalex.org/works",
                                           params=params, timeout=30, attempts=2,
                                           logger=logger, context="Citation discovery").json()
+                if (not isinstance(data, dict) or not isinstance(data.get("results"), list)
+                        or not isinstance(data.get("meta", {}), dict)):
+                    raise ValueError("Invalid OpenAlex citation response")
+            except DeferredRequest:
+                self.incomplete = True
+                self.deferred = True
+                self.warn("OpenAlex 引文通道暂缓，本期保留已获取的结果。")
+                break
             except (requests.RequestException, ValueError):
+                self.incomplete = True
                 self.warn("部分引文 API 请求失败，本轮引文覆盖不完整；常规检索仍继续。")
                 break
             rows = data.get("results", [])
-            yield from rows
-            total = data.get("meta", {}).get("count", 0)
+            yield from (row for row in rows if isinstance(row, dict))
+            meta = data.get("meta") or {}
+            total = meta.get("count", 0)
             if len(rows) < 100 or (total and (page + 1) * 100 >= total):
                 break
-            nxt = data.get("meta", {}).get("next_cursor")
+            nxt = meta.get("next_cursor")
             if page + 1 == max_pages or not nxt or nxt in seen:
                 self.warn("部分引文查询触及分页上限或游标缺失，覆盖不完整。")
                 break

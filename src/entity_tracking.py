@@ -166,6 +166,8 @@ def fetch_entities(session, settings, entries, since, cache_dir, *, per_run=2):
     """Bounded confirmed OpenAlex mappings per run, one page each, in the existing budget."""
     from .author_watch import candidate_from_openalex
     from .source_paging import iter_works
+    from .discovery_health import Results, SOURCE_ERRORS, RECORD_ERRORS
+    from .http_utils import DeferredRequest
     eligible = [r for r in entries if r['enabled'] and r['openalex_ids']]
     if not eligible or not settings.sources.openalex.enabled:
         return []
@@ -178,7 +180,7 @@ def fetch_entities(session, settings, entries, since, cache_dir, *, per_run=2):
             start = int(saved['next']) % len(eligible)
     except (OSError, ValueError, KeyError, TypeError):
         pass
-    results = []
+    results = Results()
     fields = {'person': 'authorships.author.id', 'organization': 'authorships.institutions.id', 'venue': 'primary_location.source.id'}
     attempted = 0
     batch_limit = max(1, int(per_run or 2))
@@ -200,8 +202,12 @@ def fetch_entities(session, settings, entries, since, cache_dir, *, per_run=2):
                     tagged = mark_entities(work, [row])
                     if tagged.extra['watched_entities']:
                         results.append(tagged)
-        except Exception as exc:
+        except (*SOURCE_ERRORS, *RECORD_ERRORS, OSError) as exc:
+            results.failed(exc)
             logger.warning('Entity discovery incomplete: %s', type(exc).__name__)
+            if isinstance(exc, DeferredRequest):
+                attempted -= 1
+                break
     try:
         atomic_json(cursor_path, {'fingerprint': fingerprint, 'next': (start + attempted) % len(eligible)})
     except OSError:

@@ -76,12 +76,14 @@ def _rule(label: str, count: int, note: str = "") -> str:
 
 
 def render_digest(works: Sequence[RankedWork], *, report_url: str = "", feed_url: str = "",
-                  issue_no: int = 0, extras: Optional[dict] = None) -> str:
+                  issue_no: int = 0, extras: Optional[dict] = None, notice: str = "") -> str:
     now = beijing_now()
     must = [w for w in works if w.label == "must_read"]
     rest = [w for w in works if w.label != "must_read"]
 
     rows: List[str] = []
+    if notice:
+        rows.append(f'<tr><td style="padding:8px 0;color:#925421">{escape(notice)}</td></tr>')
     if must:
         rows.append(_rule("必读", len(must), "标题、中文标题与一句话结论。"))
         rows += [_full(w, i) for i, w in enumerate(must, 1)]
@@ -158,13 +160,15 @@ def render_digest(works: Sequence[RankedWork], *, report_url: str = "", feed_url
 
 
 def render_text(works: Sequence[RankedWork], *, report_url: str = "",
-                issue_no: int = 0) -> str:
+                issue_no: int = 0, notice: str = "") -> str:
     now = beijing_now()
     must = [w for w in works if w.label == "must_read"]
     rest = [w for w in works if w.label != "must_read"]
     issue = f"第 {issue_no} 期 · " if issue_no else ""
     lines = [f"每周最新文献订阅与追踪 · {issue}{now:%Y-%m-%d}",
              f"本期 {len(works)} 篇" + (f"，其中必读 {len(must)} 篇" if must else ""), ""]
+    if notice:
+        lines += [notice, ""]
     if report_url:
         lines += [f"完整周报：{report_url}", ""]
 

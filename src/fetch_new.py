@@ -13,7 +13,9 @@ from typing import List
 import feedparser
 import requests
 
-from .http_utils import request_with_retry
+from .http_utils import DeferredRequest, request_with_retry
+from .discovery_health import RECORD_ERRORS, Results, run_route
+from .utils import atomic_json
 from .author_watch import authorship_identifiers, candidate_from_openalex, fetch_author_works, mark_watched_authors, work_key
 from .network_budget import BudgetSession
 from .aminer_source import AMinerSource, align_identities
@@ -47,6 +49,7 @@ class CandidateFetcher:
         self.top_venues = self._load_top_venues()
 
     def fetch_all(self) -> List[CandidateWork]:
+        self.health = {}
         baseline = self._fetch_existing()
         self.aminer_candidates = []
         self.aminer_summary = {"enabled": self.settings.sources.aminer.enabled}
@@ -63,13 +66,19 @@ class CandidateFetcher:
             source.record_topic_results(aminer_topic)
             self.aminer_summary.update(source.stats, mode=self.settings.sources.aminer.mode)
             combined = self._filter_by_topic(merge_candidates([*baseline, *self.aminer_candidates]))
-        except (requests.RequestException, ValueError, TypeError, OSError):
+        except (requests.RequestException, ValueError, *RECORD_ERRORS, OSError):
             logger.warning("AMiner discovery failed; existing sources continue")
             stats = source.stats if source is not None else {}
             self.aminer_summary.update(stats, mode=self.settings.sources.aminer.mode)
             if not self.aminer_summary.get("warnings"):
                 self.aminer_summary["warnings"] = ["source_processing_failure"]
             aminer_topic, combined = [], baseline
+        warnings = self.aminer_summary.get("warnings") or []
+        limited = warnings and all(str(w).endswith("_cap") for w in warnings)
+        self.health["AMiner (" + self.settings.sources.aminer.mode + ")"] = {
+            "state": "capped" if limited else ("partial" if aminer_topic else "failed") if warnings else "ok",
+            "count": len(aminer_topic),
+        }
         self.discovery_comparison = {"baseline": baseline, "aminer": aminer_topic,
                                      "combined": combined}
         # AMiner candidates never enter the legacy aggregate cache; disabling the source is immediate.
@@ -78,24 +87,32 @@ class CandidateFetcher:
     def _fetch_existing(self) -> List[CandidateWork]:
         now = datetime.now(timezone.utc)
         since = now - timedelta(days=self.settings.sources.window_days)
-        semantic = self._fetch_semantic(since) if self.settings.research.enabled and self.settings.research.semantic_enabled else []
-        watched = fetch_author_works(self.session, self.settings, since)
-        entity_works = fetch_entities(
-            self.session,
-            self.settings,
-            getattr(self, 'tracked_entities', []),
-            since,
-            getattr(self, 'base_dir', Path('.')) / 'data/cache/entity-tracking',
-            per_run=getattr(self.settings.network, 'entities_per_run', 2),
-        )
+        self.health = {}
+        semantic, watched, entity_works = [], [], []
+        if self.settings.sources.openalex.enabled:
+            if self.settings.research.enabled and self.settings.research.semantic_enabled:
+                semantic, _ = self._run_fetch_source("OpenAlex semantic", lambda: self._fetch_semantic(since))
+            if self.settings.author_watch.enabled:
+                watched, _ = self._run_fetch_source(
+                    "OpenAlex authors", lambda: fetch_author_works(self.session, self.settings, since))
+            if getattr(self, "tracked_entities", []):
+                entity_works, _ = self._run_fetch_source("OpenAlex entities", lambda: fetch_entities(
+                    self.session, self.settings, self.tracked_entities, since,
+                    self.base_dir / 'data/cache/entity-tracking', per_run=self.settings.network.entities_per_run))
         watched = merge_candidates([*watched, *entity_works])
         stale_candidates: List[CandidateWork] | None = None
-        cached = self._load_cache()
+        try:
+            cached = self._load_cache()
+        except (ValueError, TypeError, KeyError, AttributeError, OverflowError):
+            logger.warning("Invalid candidate cache ignored")
+            cached = None
         if cached:
             fetched_at, candidates = cached
-            stale_candidates = candidates
             age = datetime.now(timezone.utc) - fetched_at
-            if age <= timedelta(hours=12):
+            if timedelta(0) <= age <= timedelta(days=min(8, self.settings.sources.window_days)):
+                stale_candidates = candidates
+            if stale_candidates and age <= timedelta(hours=12):
+                self.health["Candidate cache"] = {"state": "fresh", "count": len(candidates)}
                 logger.info(
                     "Using cached candidate list from %s (age %.1f hours)",
                     fetched_at.isoformat(),
@@ -154,42 +171,28 @@ class CandidateFetcher:
                 failed_sources += int(failed)
 
         if self.settings.sources.crossref.enabled:
-            top_venue_results, _ = self._run_fetch_source(
+            top_venue_results, failed = self._run_fetch_source(
                 "Crossref tracked/top venues",
                 lambda: self._fetch_crossref_top_venues(since),
             )
             results.extend(top_venue_results)
+            failed_sources += int(failed)
+            enabled_sources += 1
 
-        if enabled_sources and failed_sources == enabled_sources and stale_candidates:
-            logger.warning(
-                "All %d enabled sources failed; falling back to stale cache with %d candidates",
-                enabled_sources,
-                len(stale_candidates),
-            )
-            return self._filter_by_topic(merge_candidates([*semantic, *watched, *stale_candidates]))
-
+        if stale_candidates and (failed_sources or any(v["state"] not in {"ok", "capped"} for v in self.health.values())):
+            self.health["Candidate cache"] = {"state": "fallback", "count": len(stale_candidates)}
+            logger.warning("Supplementing partial retrieval with %d cached works", len(stale_candidates))
+            results.extend(stale_candidates)
         results = self._filter_by_topic(merge_candidates(results))
         logger.info("Fetched %d candidate works", len(results))
-        # Never overwrite a good cache with the result of a partly failed run. The
-        # cache carries a fetched_at that the next run uses for a 12-hour freshness
-        # short-circuit, so writing an outage's empty result here made the following
-        # run return nothing while issuing no requests at all.
-        if failed_sources and not results:
-            logger.warning(
-                "%d of %d sources failed and nothing was retrieved; keeping the previous "
-                "candidate cache rather than recording an empty run",
-                failed_sources, enabled_sources,
-            )
-        else:
+        if results and enabled_sources and all(row["state"] in {"ok", "capped"} for row in self.health.values()):
             self._save_cache(results)
+        elif failed_sources:
+            logger.warning("Incomplete discovery; preserving last complete candidate cache")
         return results
 
     def _run_fetch_source(self, source_name: str, fetcher) -> tuple[List[CandidateWork], bool]:
-        try:
-            return fetcher(), False
-        except requests.RequestException as exc:
-            logger.warning("%s fetch failed; continuing without this source: %s", source_name, exc)
-            return [], True
+        return run_route(self.health, source_name, fetcher)
 
     def _enabled_public_sources(self) -> List[str]:
         source_flags = (
@@ -319,7 +322,7 @@ class CandidateFetcher:
             return None
         if payload.get("config_fingerprint") != self._cache_fingerprint():
             return None
-        fetched_at = iso_to_datetime(payload.get("fetched_at"))
+        fetched_at = _ensure_aware(iso_to_datetime(payload.get("fetched_at")))
         if not fetched_at:
             return None
         items = payload.get("candidates", [])
@@ -340,13 +343,16 @@ class CandidateFetcher:
             "candidates": [self._serialize_candidate(c) for c in candidates],
         }
         try:
-            self.cache_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+            atomic_json(self.cache_path, payload)
         except Exception as exc:
             logger.warning("Failed to write candidate cache: %s", exc)
 
     def _cache_fingerprint(self):
         # AMiner has its own cache and is always joined AFTER the legacy cache read.
         cfg = self.settings.sources.model_dump(exclude={"aminer"})
+        cfg["author_watch"] = self.settings.author_watch.model_dump()
+        cfg["entities"] = getattr(self, "tracked_entities", [])
+        cfg["facets"] = [f.model_dump() for f in self.settings.research.facets]
         return hashlib.sha256(json.dumps(cfg, sort_keys=True).encode()).hexdigest()
 
     @staticmethod
@@ -356,10 +362,11 @@ class CandidateFetcher:
         return data
 
     def _fetch_openalex(self, since: datetime) -> List[CandidateWork]:
+        results = Results()
         url = "https://api.openalex.org/works"
-        results = []
         for query in self._scheduled_queries("openalex"):
             if isinstance(self.session, BudgetSession) and self.session.remaining() < 0.02:
+                results.capped = True
                 logger.warning("OpenAlex topic budget cap reached; reserve retained for citation/version metadata")
                 break
             params = {
@@ -370,42 +377,45 @@ class CandidateFetcher:
                 "mailto": self.settings.sources.openalex.mailto,
             }
             logger.info("Fetching OpenAlex works for query '%s' since %s", query, since.date())
-            for item in iter_works(
-                self.session, url, params, provider="openalex",
-                max_pages=self.settings.sources.query_max_pages,
-                interval_seconds=self.settings.sources.request_interval_seconds,
-                logger=logger, context=f"openalex query {query}",
-            ):
-                title = _clean_title(item.get("display_name"))
-                if not title:
-                    continue
-                work_id = item.get("id") or item.get("ids", {}).get("openalex")
-                primary_location = item.get("primary_location") or {}
-                source_info = primary_location.get("source") or {}
-                landing_page = primary_location.get("landing_page_url")
-                results.append(
-                    CandidateWork(
-                        source="openalex",
-                        identifier=work_id or item.get("doi") or title,
-                        title=title,
-                        abstract=_extract_openalex_abstract(item),
-                        authors=[auth.get("author", {}).get("display_name", "") for auth in item.get("authorships", [])],
-                        doi=item.get("doi"),
-                        url=source_info.get("url") or landing_page,
-                        published=_parse_date(item.get("publication_date")),
-                        venue=source_info.get("display_name"),
-                        metrics={"cited_by": float(item.get("cited_by_count", 0))},
-                        extra={"concepts": [c.get("display_name") for c in item.get("concepts", [])], "query": query,
-                               "openalex_authorships": authorship_identifiers(item), "is_retracted": bool(item.get("is_retracted")),
-                               "openalex_source_id": (source_info.get('id') or '').rsplit('/', 1)[-1], 'issns': source_info.get('issn') or [],
-                               "referenced_works": item.get("referenced_works") or [], "work_type": item.get("type")},
+            with results.batch():
+                for item in iter_works(
+                    self.session, url, params, provider="openalex",
+                    max_pages=self.settings.sources.query_max_pages,
+                    interval_seconds=self.settings.sources.request_interval_seconds,
+                    logger=logger, context=f"openalex query {query}",
+                ):
+                    title = _clean_title(item.get("display_name"))
+                    if not title:
+                        continue
+                    work_id = item.get("id") or item.get("ids", {}).get("openalex")
+                    primary_location = item.get("primary_location") or {}
+                    source_info = primary_location.get("source") or {}
+                    landing_page = primary_location.get("landing_page_url")
+                    results.append(
+                        CandidateWork(
+                            source="openalex",
+                            identifier=work_id or item.get("doi") or title,
+                            title=title,
+                            abstract=_extract_openalex_abstract(item),
+                            authors=[auth.get("author", {}).get("display_name", "") for auth in item.get("authorships", [])],
+                            doi=item.get("doi"),
+                            url=source_info.get("url") or landing_page,
+                            published=_parse_date(item.get("publication_date")),
+                            venue=source_info.get("display_name"),
+                            metrics={"cited_by": float(item.get("cited_by_count", 0))},
+                            extra={"concepts": [c.get("display_name") for c in item.get("concepts", [])], "query": query,
+                                   "openalex_authorships": authorship_identifiers(item), "is_retracted": bool(item.get("is_retracted")),
+                                   "openalex_source_id": (source_info.get('id') or '').rsplit('/', 1)[-1], 'issns': source_info.get('issn') or [],
+                                   "referenced_works": item.get("referenced_works") or [], "work_type": item.get("type")},
+                        )
                     )
-                )
-        return _dedupe_candidates(results)
+            if results.failure == "deferred":
+                return results
+        return results
 
     def _fetch_crossref(self, since: datetime) -> List[CandidateWork]:
+        results = Results()
         url = "https://api.crossref.org/works"
-        results = []
         for query in self._scheduled_queries("crossref"):
             params = {
                 "filter": f"from-pub-date:{since.date().isoformat()}",
@@ -416,41 +426,44 @@ class CandidateFetcher:
                 "mailto": self.settings.sources.crossref.mailto,
             }
             logger.info("Fetching Crossref works for query '%s' since %s", query, since.date())
-            for item in iter_works(
-                self.session, url, params, provider="crossref",
-                max_pages=self.settings.sources.query_max_pages,
-                interval_seconds=self.settings.sources.request_interval_seconds,
-                logger=logger, context=f"crossref query {query}",
-            ):
-                title = _clean_title((item.get("title") or [""])[0])
-                if not title:
-                    continue
-                doi = item.get("DOI")
-                authors = [
-                    " ".join(filter(None, [p.get("given"), p.get("family")])).strip()
-                    for p in item.get("author", [])
-                ]
-                # Keep the precision alongside the date: Crossref year-only records
-                # are stored as YYYY-01-01, and the report must not print that as a
-                # full date the publisher never stated.
-                published, precision = crossref_publication_date_precise(item)
-                results.append(
-                    CandidateWork(
-                        source="crossref",
-                        identifier=doi or item.get("URL", "unknown"),
-                        title=title,
-                        abstract=_clean_crossref_abstract(item.get("abstract")),
-                        authors=[a for a in authors if a],
-                        doi=doi,
-                        url=item.get("URL"),
-                        published=published,
-                        venue=(item.get("container-title") or [None])[0],
-                        metrics={"is-referenced-by": float(item.get("is-referenced-by-count", 0))},
-                        extra={"type": item.get("type"), "query": query, "issns": item.get('ISSN') or [],
-                               "date_precision": precision},
+            with results.batch():
+                for item in iter_works(
+                    self.session, url, params, provider="crossref",
+                    max_pages=self.settings.sources.query_max_pages,
+                    interval_seconds=self.settings.sources.request_interval_seconds,
+                    logger=logger, context=f"crossref query {query}",
+                ):
+                    title = _clean_title((item.get("title") or [""])[0])
+                    if not title:
+                        continue
+                    doi = item.get("DOI")
+                    authors = [
+                        " ".join(filter(None, [p.get("given"), p.get("family")])).strip()
+                        for p in item.get("author", [])
+                    ]
+                    # Keep the precision alongside the date: Crossref year-only records
+                    # are stored as YYYY-01-01, and the report must not print that as a
+                    # full date the publisher never stated.
+                    published, precision = crossref_publication_date_precise(item)
+                    results.append(
+                        CandidateWork(
+                            source="crossref",
+                            identifier=doi or item.get("URL", "unknown"),
+                            title=title,
+                            abstract=_clean_crossref_abstract(item.get("abstract")),
+                            authors=[a for a in authors if a],
+                            doi=doi,
+                            url=item.get("URL"),
+                            published=published,
+                            venue=(item.get("container-title") or [None])[0],
+                            metrics={"is-referenced-by": float(item.get("is-referenced-by-count", 0))},
+                            extra={"type": item.get("type"), "query": query, "issns": item.get('ISSN') or [],
+                                   "date_precision": precision},
+                        )
                     )
-                )
-        return _dedupe_candidates(results)
+            if results.failure == "deferred":
+                return results
+        return results
 
     def _topic_queries(self) -> List[str]:
         queries = [query.strip() for query in self.settings.sources.queries if query.strip()]
@@ -470,7 +483,7 @@ class CandidateFetcher:
         return queries
 
     def _fetch_semantic(self, since):
-        results = []
+        results = Results()
         if not self.settings.sources.openalex.enabled:
             return results
         for facet in self.settings.research.facets:
@@ -484,7 +497,9 @@ class CandidateFetcher:
             try:
                 response = request_with_retry(self.session, "GET", "https://api.openalex.org/works",
                     params=params, timeout=30, logger=logger, context="Semantic discovery " + facet.id)
-                rows = response.json().get("results", [])
+                rows = response.json().get("results")
+                if not isinstance(rows, list):
+                    raise ValueError("Invalid OpenAlex semantic response")
                 if len(rows) == 50:
                     logger.warning("Semantic coverage cap: top 50 annual matches for %s, not exhaustive recent coverage", facet.id)
                 for raw in rows:
@@ -492,9 +507,13 @@ class CandidateFetcher:
                     if work:
                         work.extra.update(discovery_route="semantic", semantic_facets=[facet.id])
                         results.append(work)
-            except (requests.RequestException, ValueError):
+            except (requests.RequestException, ValueError, TypeError, AttributeError) as exc:
+                results.failed(exc)
                 logger.warning("Semantic discovery incomplete for %s; other routes continue", facet.id)
-        return merge_candidates(results)
+                if isinstance(exc, DeferredRequest):
+                    break
+        results[:] = merge_candidates(results)
+        return results
 
     def _filter_by_topic(self, candidates: List[CandidateWork]) -> List[CandidateWork]:
         # Preserve distinct raw candidates for facet coverage diagnostics, including rejected ones.
@@ -565,14 +584,15 @@ class CandidateFetcher:
         return _dedupe_candidates(kept)
 
     def _fetch_crossref_top_venues(self, since: datetime) -> List[CandidateWork]:
+        results = Results()
         venues = self._tracked_venues()
         if not venues:
-            return []
+            return results
         if isinstance(self.session, BudgetSession):
             venues = self.session.iter_rotation("crossref_venues", venues, len(venues))
-        results: List[CandidateWork] = []
         for venue in venues:
             if isinstance(self.session, BudgetSession) and self.session.calls.get("api.crossref.org", 0) >= self.settings.network.crossref_max_requests - 25:
+                results.capped = True
                 logger.warning("Crossref venue coverage budget cap; reserve retained for version checks")
                 break
             issn = self.settings.sources.tracked_venue_issns.get(venue)
@@ -584,44 +604,47 @@ class CandidateFetcher:
                 "rows": self.settings.sources.page_size,
                 "mailto": self.settings.sources.crossref.mailto,
             }
-            for item in iter_works(
-                self.session, "https://api.crossref.org/works", params, provider="crossref",
-                max_pages=self.settings.sources.venue_max_pages,
-                interval_seconds=self.settings.sources.request_interval_seconds,
-                logger=logger, context=f"Crossref venue {venue}",
-            ):
-                title = _clean_title((item.get("title") or [""])[0])
-                if not title:
-                    continue
-                doi = item.get("DOI")
-                authors = [
-                    " ".join(filter(None, [p.get("given"), p.get("family")])).strip()
-                    for p in item.get("author", [])
-                ]
-                # Keep the precision alongside the date: Crossref year-only records
-                # are stored as YYYY-01-01, and the report must not print that as a
-                # full date the publisher never stated.
-                published, precision = crossref_publication_date_precise(item)
-                results.append(
-                    CandidateWork(
-                        source="crossref",
-                        identifier=doi or item.get("URL", "unknown"),
-                        title=title,
-                        abstract=_clean_crossref_abstract(item.get("abstract")),
-                        authors=[a for a in authors if a],
-                        doi=doi,
-                        url=item.get("URL"),
-                        published=published,
-                        venue=(item.get("container-title") or [venue])[0],
-                        metrics={"is-referenced-by": float(item.get("is-referenced-by-count", 0))},
-                        extra={
-                            "source": "top_venue",
-                            "issns": item.get('ISSN') or [],
-                            "type": item.get("type"),
-                            "date_precision": precision,
-                        },
+            with results.batch():
+                for item in iter_works(
+                    self.session, "https://api.crossref.org/works", params, provider="crossref",
+                    max_pages=self.settings.sources.venue_max_pages,
+                    interval_seconds=self.settings.sources.request_interval_seconds,
+                    logger=logger, context=f"Crossref venue {venue}",
+                ):
+                    title = _clean_title((item.get("title") or [""])[0])
+                    if not title:
+                        continue
+                    doi = item.get("DOI")
+                    authors = [
+                        " ".join(filter(None, [p.get("given"), p.get("family")])).strip()
+                        for p in item.get("author", [])
+                    ]
+                    # Keep the precision alongside the date: Crossref year-only records
+                    # are stored as YYYY-01-01, and the report must not print that as a
+                    # full date the publisher never stated.
+                    published, precision = crossref_publication_date_precise(item)
+                    results.append(
+                        CandidateWork(
+                            source="crossref",
+                            identifier=doi or item.get("URL", "unknown"),
+                            title=title,
+                            abstract=_clean_crossref_abstract(item.get("abstract")),
+                            authors=[a for a in authors if a],
+                            doi=doi,
+                            url=item.get("URL"),
+                            published=published,
+                            venue=(item.get("container-title") or [venue])[0],
+                            metrics={"is-referenced-by": float(item.get("is-referenced-by-count", 0))},
+                            extra={
+                                "source": "top_venue",
+                                "issns": item.get('ISSN') or [],
+                                "type": item.get("type"),
+                                "date_precision": precision,
+                            },
+                        )
                     )
-                )
+            if results.failure == "deferred":
+                return results
         if results:
             logger.info("Fetched %d additional works from tracked/top venues", len(results))
         return results
