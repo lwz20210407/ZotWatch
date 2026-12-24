@@ -196,9 +196,10 @@ research_priorities:
          "formability-performance trade-off", "nano-precipitation", "nanodispersions",
          "microstructural insights", "microstructure-controlled nanoscale deformation",
          "hierarchical α microstructure", "microstructures enable", "microstructure enables",
+         "nanostructure design", "nanostructural design",
          "hardness toughness trade-off", "strength toughness trade-off",
          "post processing microstructure tensile property relationship",
-         "加工图", "工艺窗口优化", "纳米析出", "强韧性匹配"]
+         "加工图", "工艺窗口优化", "纳米析出", "纳米结构设计", "强韧性匹配"]
   - name: "异种材料界面组织"
     multiplier: 0.55
     match_fields: title
@@ -228,7 +229,8 @@ research_priorities:
     unless_title_terms: *mechanics_method_title
     required_groups:
       - ["fatigue life prediction", "short-time evaluation",
-         "fatigue indicator parameter", "疲劳寿命预测", "加速寿命预测"]
+         "fatigue indicator parameter", "Basquin", "Basquin constant", "Basquin law",
+         "疲劳寿命预测", "加速寿命预测", "Basquin常数"]
   # #51–#53: weigh the actual research topic, not a whole metal family or facet.
   - name: "高熵合金相变强化主导"
     multiplier: 0.55
@@ -297,6 +299,46 @@ research_priorities:
     required_groups:
       - ["auxetic", "negative Poisson's ratio", "负泊松比"]
       - ["biomaterial", "meta-biomaterial", "生物材料"]
+  # #63–#70: title-level research objects and non-metal armor/laminate targets only.
+  # Keep cross-metal plasticity/fracture/constitutive/inverse calibration and
+  # temperature/strain-rate mechanics intact; never add broad material or facet bans.
+  - name: "冲击诱导梯度硬化与缺陷闭合"
+    multiplier: 0.55
+    match_fields: title
+    unless_title_terms: *mechanics_method_title
+    required_groups:
+      - ["shock-induced", "shock induced", "laser shock", "冲击诱导", "激光冲击"]
+      - ["gradient hardening", "defect closure", "pore closure", "梯度硬化", "缺陷闭合", "孔隙闭合"]
+  - name: "蓝宝石脆性本构与侵彻"
+    multiplier: 0.55
+    match_fields: title
+    required_groups:
+      - ["sapphire", "single-crystal sapphire", "蓝宝石"]
+      - ["JH-2", "JH2", "Johnson-Holmquist", "constitutive", "penetration", "impact",
+         "本构", "侵彻", "冲击"]
+  - name: "析出相主导变形机制"
+    multiplier: 0.55
+    match_fields: title
+    unless_title_terms: *mechanics_method_title
+    required_groups:
+      - ["precipitate", "precipitates", "NiAl precipitate", "NiAl precipitates", "析出相"]
+      - ["deformation mechanism", "deformation mechanisms", "变形机制", "变形机理"]
+  - name: "纤维金属层合板抗冲击"
+    multiplier: 0.55
+    match_fields: title
+    required_groups:
+      - ["FML", "FMLs", "fiber metal laminate", "fibre metal laminate",
+         "fiber-metal laminate", "fibre-metal laminate", "纤维金属层合板"]
+      - ["impact", "ballistic", "penetration", "perforation", "energy absorption", "blast",
+         "冲击", "弹道", "侵彻", "吸能"]
+  - name: "低温位错滑移硬化机制"
+    multiplier: 0.55
+    match_fields: title
+    unless_title_terms: *mechanics_method_title
+    required_groups:
+      - ["dislocation slip", "位错滑移"]
+      - ["cryogenic hardening", "cryogenic deformation", "cryogenic strengthening",
+         "低温硬化", "低温强化"]
   # #36: a component-level load-capacity check can mention fracture in the
   # abstract without studying the material's fracture response or failure model.
   - name: "构件承载能力评估"
