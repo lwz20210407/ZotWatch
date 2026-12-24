@@ -16,6 +16,7 @@ from .citation_watch import CitationDiscovery, merge_candidates
 from .watch_history import WatchHistory
 from .dedupe import DedupeEngine
 from .fetch_new import CandidateFetcher
+from .discovery_health import DiscoveryUnavailable, require_usable_digest, run_route
 from .ingest_zotero_api import ZoteroIngestor
 from .zotero_local import ingest_local
 from .logging_utils import setup_logging
@@ -120,8 +121,12 @@ def main(argv: Optional[list[str]] = None) -> None:
         run_profile(base_dir, settings, storage, full=args.full or args.weekly,
                     local=args.local, bundle=args.bundle, reembed=args.reembed)
     elif args.command == "watch":
-        run_watch(base_dir, settings, storage, rss=args.rss, report=args.report, top=args.top, push=args.push,
-                  defer_history=args.defer_history, prebuilt_profile=args.prebuilt_profile)
+        try:
+            run_watch(base_dir, settings, storage, rss=args.rss, report=args.report, top=args.top, push=args.push,
+                      defer_history=args.defer_history, prebuilt_profile=args.prebuilt_profile)
+        except DiscoveryUnavailable as exc:
+            logging.getLogger(__name__).error("%s", exc)
+            raise SystemExit(75) from None
 
 
 def run_profile(base_dir: Path, settings: Settings, storage: ProfileStorage, *, full: bool,
@@ -257,6 +262,7 @@ def _run_watch(
     fetcher = CandidateFetcher(settings, base_dir)
     fetcher.feedback = feedback
     candidates = fetcher.fetch_all()
+    health = fetcher.health if isinstance(getattr(fetcher, "health", None), dict) else {}
 
     dedupe = DedupeEngine(storage)
     filtered = dedupe.filter(candidates)
@@ -282,9 +288,14 @@ def _run_watch(
                if w.label != "ignore" and w.similarity >= settings.citation_watch.min_similarity]
     discovery = CitationDiscovery(settings, fetcher.session)
     library_snapshot = _optional("Load library items for co-citation bridge", lambda: list(storage.iter_items()), [])
-    discovered = discovery.fetch(dynamic[:settings.citation_watch.dynamic_seed_count], library_items=library_snapshot)
+    discovered, _ = run_route(health, "OpenAlex citations", lambda: discovery.fetch(
+        dynamic[:settings.citation_watch.dynamic_seed_count], library_items=library_snapshot))
+    if getattr(discovery, "incomplete", False) is True and health["OpenAlex citations"]["state"] == "ok":
+        health["OpenAlex citations"]["state"] = ("partial" if discovered else
+                                                   "deferred" if discovery.deferred else "failed")
     discovered = fetcher._filter_by_topic(discovered)
-    merged = discovery.annotate(merge_candidates([*discovered, *filtered]))
+    merged = merge_candidates([*discovered, *filtered])
+    merged = _optional("Citation annotation", lambda: discovery.annotate(merged), merged)
     deduped = dedupe.filter(merged)
     if config.enabled and getattr(config, "pre_rank_abstract_recovery", True):
         deduped, _ = _optional(
@@ -383,8 +394,9 @@ def _run_watch(
     elif top:
         ranked = ranked[:top]
 
-    combined = enrich_ranked_works(merge_report_works(merge_report_works(merge_report_works(ranked, watched), classics), exploration), settings,
-                                   session=fetcher.session)
+    selected = merge_report_works(merge_report_works(merge_report_works(ranked, watched), classics), exploration)
+    combined = _optional("Metadata enrichment", lambda: enrich_ranked_works(
+        selected, settings, session=fetcher.session), selected)
     if config.enabled:
         combined = [attach_evidence(work, config) for work in combined]
     combined = attach_topics(combined, base_dir / "reports/research")
@@ -401,7 +413,8 @@ def _run_watch(
         abstract_fill = _optional("AMiner abstract fill", lambda: weekly_fill(
             combined, settings, base_dir, f"{iso[0]}-W{iso[1]:02d}"), None)
     # Chinese title + one-sentence TLDR for everything that will be shown.
-    enrich_chinese(combined, settings.translation, base_dir / "data" / "zh-cache.json")
+    _optional("Chinese translation", lambda: enrich_chinese(
+        combined, settings.translation, base_dir / "data" / "zh-cache.json"), None)
     if config.enabled and getattr(config, "mechanics_cards_enabled", True):
         combined = _optional("Mechanics applicability cards", lambda: attach_mechanics_cards(combined, enabled=True), combined)
     enriched_by_key = {work_key(work): work for work in combined}
@@ -413,6 +426,12 @@ def _run_watch(
     monitor = VersionMonitor(settings, fetcher.session)
     alerts = _optional("Version monitoring", lambda: monitor.check(
         combined, history.state), []) if config.enabled else []
+    require_usable_digest(health, combined, alerts)
+    degraded = [name for name, row in health.items() if name not in {"AMiner (shadow)", "Candidate cache"} and row["state"] not in {"ok", "fresh", "capped"}]
+    notice = "检索覆盖不完整：" + "、".join(degraded) if degraded else ""
+    if health.get("Candidate cache", {}).get("state") == "fallback":
+        notice += "（使用历史缓存补充）"
+    logging.getLogger(__name__).info("Discovery health: %s", health)
     retrieval_warnings = list(getattr(warning_recorder, "messages", [])) + discovery.warnings
     if isinstance(getattr(fetcher, "aminer_summary", None), dict):
         fetcher.aminer_summary = annotate_counts(fetcher.aminer_summary, combined, "selected_for_report")
@@ -425,7 +444,7 @@ def _run_watch(
     entity_cohorts = getattr(fetcher, 'discovery_comparison', None)
     if isinstance(entity_cohorts, dict):
         entity_pool.extend(entity_cohorts.get('aminer', []))
-    diagnostics = {"coverage": coverage, "proposals": proposals,
+    diagnostics = {"source_health": health, "coverage": coverage, "proposals": proposals,
                    "entity_tracking": tracking_report(getattr(fetcher, 'tracked_entities', []) if isinstance(getattr(fetcher, 'tracked_entities', []), list) else [], entity_pool, combined, feedback),
                    "candidate_vectors": ranker.vectorizer.stats if isinstance(getattr(ranker.vectorizer, "stats", None), dict) else {},
                    "aminer_ranking_deferred": len(deferred_aminer),
@@ -518,7 +537,7 @@ def _run_watch(
                         key=lambda kv: -kv[1]))
         # The email carries every paper, but one or three lines each; directions,
         # bylines and scores stay on the page, which is why it needs no names map.
-        digest_args = dict(issue_no=issue_no)
+        digest_args = dict(issue_no=issue_no, notice=notice)
         # This issue's own page, not the site root. The email used to link to the root,
         # which Pages republishes as the newest issue every week, so opening an email
         # from three weeks ago showed this week's papers -- the archive existed but
@@ -597,8 +616,8 @@ def _optional(label: str, produce, default):
         # cli.py has no module-level `logger`. Until 2026-10-05 this line used one, so
         # the first auxiliary failure raised NameError from inside the guard and took
         # the digest down with it -- the exact outcome the guard exists to prevent.
-        logging.getLogger(__name__).warning("%s failed (%s: %s); the digest continues without it",
-                                            label, exc.__class__.__name__, exc)
+        logging.getLogger(__name__).warning("%s failed (%s); the digest continues without it",
+                                            label, exc.__class__.__name__)
         return default
 
 

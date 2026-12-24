@@ -1068,6 +1068,12 @@ _TEMPLATE = """
   <p style="font-size:13px;color:var(--muted)"><b>持续合作组合</b>　仅表示共同署名证据，不推断师生关系或课题组。<br />
   {% for g in diagnostics.collaboration_groups %}{{ g.names|join(' — ') }}：{{ g.count }} 篇<br />{% endfor %}</p>
   {% endif %}
+  {% if diagnostics.get('source_health') %}
+  <p><b>检索通道</b> · 各通道原始返回数，可能重叠，非最终入选数</p>
+  {% for name, row in diagnostics.source_health.items() %}
+    <div>{{ name }}：{{ {'ok':'完成','capped':'预算截断','deferred':'暂缓','failed':'未完成','partial':'部分返回','fresh':'近期缓存','fallback':'使用历史缓存'}.get(row.state, row.state) }} · {{ row.count }} 篇</div>
+  {% endfor %}
+  {% endif %}
   {% if diagnostics.get('network') %}
   <p style="font-size:13px;color:var(--muted)"><b>请求与预算</b>　请求 {{ diagnostics.network.requests }}｜缓存命中 {{ diagnostics.network.cache_hits }}｜
   OpenAlex 本地估算余额 {{ diagnostics.network.local_openalex_remaining_usd }}（非账户实时余额）</p>

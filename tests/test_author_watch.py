@@ -56,7 +56,7 @@ class AuthorWatchTests(unittest.TestCase):
 
     def test_fresh_cache_does_not_skip_author_discovery(self) -> None:
         f=object.__new__(CandidateFetcher);f.settings=self.settings;f.session=Mock()
-        f._load_cache=Mock(return_value=(datetime.now(timezone.utc),[]))
+        f._load_cache=Mock(return_value=(datetime.now(timezone.utc),[self.work()]))
         with patch("src.fetch_new.fetch_author_works",return_value=[self.work()]) as fetch:
             result=f.fetch_all()
         fetch.assert_called_once()

@@ -70,7 +70,8 @@ def request_with_retry(
             if not math.isfinite(delay) or delay > max_retry_wait:
                 if hasattr(session, "defer_host"):
                     session.defer_host(url, delay if math.isfinite(delay) else 86400)
-                logger.warning("%s deferred: provider Retry-After exceeds %.0fs; continuing other sources", context, max_retry_wait)
+                logger.warning("%s deferred: HTTP %s, Retry-After %.0fs exceeds %.0fs; continuing other sources",
+                               context, response.status_code, delay, max_retry_wait)
                 raise DeferredRequest("Provider requested long backoff; checkpoint retained")
             if attempt == attempts:
                 if response.headers.get("Retry-After") and hasattr(session, "defer_host"):

@@ -9,17 +9,16 @@ import shutil
 import smtplib
 import subprocess
 from datetime import timedelta, timezone
+from email.message import EmailMessage
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 from xml.etree import ElementTree
 
-from .models import CandidateWork
-from .notify_email import notify
-from .watch_history import WatchHistory
+from .notify_email import SmtpConfig, notify, send, site_urls
 
 
 def reserve_delivery(delivery_key: str) -> None:
-    if not re.fullmatch(r"(?:\d{4}-W\d{2}|run-\d+)", delivery_key):
+    if not re.fullmatch(r"(?:(?:alert-)?\d{4}-W\d{2}|run-\d+)", delivery_key):
         raise ValueError("Invalid delivery key")
     # POST create-ref rejects an existing ref even when both runs use the same SHA.
     subprocess.run([
@@ -51,7 +50,20 @@ def deliver_digest(base: Path, delivery_key: str) -> None:
         raise
 
 
+def alert_failure(week: str) -> None:
+    """An operations alert is never a digest and cannot consume its weekly slot."""
+    config = SmtpConfig.from_env()
+    msg = EmailMessage()
+    msg["Subject"] = f"[ZotWatch] {week} 周报运行异常"
+    msg["From"], msg["To"] = config.sender, ", ".join(config.recipients)
+    msg.set_content("本期工作流未正常结束。请先检查投递记录和运行日志，勿直接重复发信。\n" + site_urls()[2])
+    send(msg, config, attempts=1, before_submission=lambda: reserve_delivery("alert-" + week))
+
+
 def restore_digest(base: Path, artifact: Path, week: str) -> int:
+    from .models import CandidateWork
+    from .watch_history import WatchHistory
+
     reports = artifact / "reports"
     feed = ElementTree.parse(reports / "feed.xml")
     generated_at = parsedate_to_datetime(feed.findtext("./channel/lastBuildDate", ""))
@@ -95,12 +107,14 @@ def restore_digest(base: Path, artifact: Path, week: str) -> int:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("command", choices=("restore", "send"))
+    parser.add_argument("command", choices=("restore", "send", "alert"))
     parser.add_argument("--week", required=True)
     parser.add_argument("--artifact", type=Path)
     parser.add_argument("--manual", action="store_true")
     args = parser.parse_args()
-    if args.command == "restore":
+    if args.command == "alert":
+        alert_failure(args.week)
+    elif args.command == "restore":
         count = restore_digest(Path.cwd(), args.artifact, args.week)
         print(f"Restored digest with {count} papers from original GitHub Actions artifact")
     else:

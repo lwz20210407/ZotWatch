@@ -45,18 +45,28 @@ def iter_works(
             # issuing a single request -- one outage blanking the digest for another
             # half day. Pages already yielded are kept: the caller sees partial results
             # AND the failure.
-            logger.warning("Incomplete coverage for %s after %d pages: %s", context, page - 1, exc)
+            logger.warning("Incomplete coverage for %s after %d pages: %s", context, page - 1, type(exc).__name__)
             raise
         data = response.json()
+        if not isinstance(data, dict):
+            raise ValueError("Invalid provider envelope")
         if provider == "crossref":
-            message = data.get("message", {})
-            items = message.get("items", [])
+            message = data.get("message")
+            if not isinstance(message, dict):
+                raise ValueError("Invalid Crossref message")
+            items = message.get("items")
             cursor = message.get("next-cursor")
             total = message.get("total-results", 0)
         else:
-            items = data.get("results", [])
-            cursor = data.get("meta", {}).get("next_cursor")
-            total = data.get("meta", {}).get("count", 0)
+            items = data.get("results")
+            meta = data.get("meta", {})
+            if not isinstance(meta, dict):
+                raise ValueError("Invalid OpenAlex metadata")
+            cursor = meta.get("next_cursor")
+            total = meta.get("count", 0)
+        # HTTP 200 with an error envelope is not a successfully empty page.
+        if not isinstance(items, list):
+            raise ValueError("Missing provider result list")
         yield from items
         if len(items) < size or (total and page * size >= total):
             return
