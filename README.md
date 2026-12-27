@@ -2,15 +2,13 @@
 
 <div align="center">
 
-**🌐 简体中文 · [English](README.en.md)**
+<a href="https://lwz20210407.github.io/ZotWatch/"><img src="docs/assets/readme/brand.svg" width="100%" alt="ZotWatch · 每周文献追踪，点击阅读最新一期"></a>
 
-# ZotWatch · 每周文献追踪与订阅
+**简体中文 · [English](README.en.md)**
 
-### A Weekly Research Digest Built on Your Zotero Library
+# ZotWatch · 基于 Zotero 的文献追踪与每周订阅
 
-**从 Zotero 文库出发，找出值得读的新论文、可以借鉴的试验方法，以及漏读的经典文献。**
-
-*Follow new papers, compare methods and trace shared references across your field.*
+**跟踪你关心的研究问题，找出还没读过的论文。**
 
 [![CI](https://github.com/lwz20210407/ZotWatch/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/lwz20210407/ZotWatch/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/Python-3.11-3776ab?style=flat-square&logo=python&logoColor=white)
@@ -19,135 +17,98 @@
 [![RSS](https://img.shields.io/badge/RSS-Subscribe-e77818?style=flat-square&logo=rss&logoColor=white)][feed]
 [![License](https://img.shields.io/badge/License-MIT-2ea44f?style=flat-square)](LICENSE)
 
-**[📖 阅读最新一期][weekly]　·　[🗓 往期周报][archive]　·　[📡 订阅 RSS][feed]　·　[查看运行记录][runs]**
+**[📖 阅读最新周报][weekly]　·　[🗓 往期归档][archive]　·　[📡 订阅 RSS][feed]　·　[运行记录][runs]**
 
-**[本期实例](#example)　·　[推荐依据](#ranking)　·　[本地预览](#quick)　·　[部署自己的周报](#deploy)　·　[常见问题](#faq)**
-
-**🎬 33 秒看完一期周报　·　筛选文献 → 摘要翻译 → 方法对比 → 引文溯源 → 导入 Zotero**
-
-<a href="https://lwz20210407.github.io/ZotWatch/report-20261224.html"><img src="docs/assets/readme/walkthrough.gif" width="100%" alt="第 19 期操作演示：按增材 TC4 筛选，查看中文摘要，对比标定和验证试样，从共同引文跳回论文，批量导出两篇并预览 Zotero RIS 导入结果"></a>
-
-<sub><a href="https://lwz20210407.github.io/ZotWatch/report-20261224.html">跟着操作</a>　·　<a href="docs/assets/readme/walkthrough.gif">查看原始动图</a>　·　<a href="docs/assets/readme/issue-19.png">查看静态全景</a></sub>
-
-<sub>图 1　<a href="https://lwz20210407.github.io/ZotWatch/report-20261224.html">第 19 期 · 2026-12-24</a>　｜　4,422 篇文库画像 · 6,719 篇候选 · 去重后 1,717 篇 · 收录 32 篇 · 必读 4 篇</sub>
+[核心功能](#features)　·　[操作演示](#demo)　·　[定制订阅](#personalize)　·　[快速开始](#quick)　·　[自动部署](#deploy)　·　[常见问题](#faq)
 
 </div>
 
-> **只想订阅？** 直接打开[在线周报][weekly]，或把 `https://lwz20210407.github.io/ZotWatch/feed.xml` 添加到 RSS 阅读器。不需要 GitHub 账号，也不用上传文库。这里订阅的是本仓库的选题；想按自己的文库排序或收取邮件，请看[部署说明](#deploy)。
+ZotWatch 根据你的 Zotero 文库和订阅设置，每周检索公开学术数据库，过滤已入库和已推送的论文。新作、重点作者动态和遗漏的经典文献汇成一份周报，通过邮件、网页和 RSS 交付。
 
-<a id="example"></a>
+- **订阅公开版**：直接[在线阅读][weekly]，或把 `https://lwz20210407.github.io/ZotWatch/feed.xml` 加入 RSS 阅读器。无需账号，内容由本仓库的选题决定。
+- **搭建个人版**：先[本地预览](#quick)，再[配置自己的研究方向](#personalize)和[定时邮件](#deploy)。你的选题、文库与投递历史由自己的部署管理。
 
-## 🔬 从一篇论文读懂周报
+<a id="features"></a>
 
-**同一种 Ti–6Al–4V，换了打印参数或热处理制度，原来的断裂参数还能沿用吗？**
+## ✨ 核心功能
 
-[第 19 期的第 01 篇][card]讨论的就是这个问题。题名里同时出现了激光粉末床熔融、延性断裂和修正 Mohr–Coulomb（MMC）准则。决定是否值得精读，还要看作者拿什么数据做标定，又拿什么数据做验证。
+| 你想知道什么 | ZotWatch 如何帮你找到答案 |
+| :--- | :--- |
+| **最近有哪些新论文？** | 从 OpenAlex 和 Crossref 按主题、期刊和作者查新。可同时设置精确短语、关键词组合和语义查询，覆盖同一问题的不同表述。 |
+| **哪些论文值得先读？** | 比较候选论文与库内近邻、各研究方向的相似度，结合发表时间、引用和期刊信号排序。按方向分配名额，避免热门主题占满整期。 |
+| **关注的人和团队发了什么？** | 按学者标识符追踪新作，单独列出重点作者动态。支持核验学者、机构与期刊身份，减少同名误配。 |
+| **还有哪些重要文献漏读了？** | 从种子论文追踪引用与被引关系，查找多篇论文共同引用但文库尚未收录的来源。经典补漏与近期新作分开呈现。 |
+| **论文后来有变化吗？** | 对种子论文和周报收录的 DOI 分批检查正式发表、版本关联、更正和撤稿等元数据。能否发现更新取决于来源是否收录了对应关系。 |
+| **怎么处理不相关的推荐？** | 查看相近的库内文献和匹配方向，标记已读、无用或值得参考。反馈可以针对单篇论文，也可以限定在某个研究方向。 |
+| **某个来源暂时不可用怎么办？** | 分来源记录检索进度，保留已取得的结果并标出覆盖缺口。定时投递按周去重，网页部署单独重试。 |
 
-### 从 32 篇筛到 4 篇，先读中英文摘要
+<a id="demo"></a>
 
-在左栏选「增材 TC4 缺陷与力学响应」，点第 01 篇摘要下的「翻译」。译文会出现在英文原文下方。要核对试样尺寸、应变率和应力状态，点「显示更多」展开英文摘要。
+## 🎬 从发现新论文到导入 Zotero
 
-[![第 19 期左栏选中增材 TC4 方向，右侧同时显示英文摘要和中文译文](docs/assets/readme/bilingual.png)][card]
+**邮件用来速览，网页用来研读，RSS 用来订阅。** 在邮件里先看必读标题和简短导读；打开网页，按方向筛选、对照摘要、追溯引文。选好的论文可以一次导回 Zotero。
 
-<sub>图 2　左栏数字是当前方向的卡片数。「隐藏译文」只收起中文，英文原文仍然保留。</sub>
+<a href="https://lwz20210407.github.io/ZotWatch/report-20261224.html"><img src="docs/assets/readme/walkthrough.gif" width="100%" alt="ZotWatch 操作演示：筛选论文、显示中文摘要、比较方法、回溯引文、批量导出 Zotero RIS"></a>
 
-### 哪些试样用于标定，哪些留作验证？
+<p align="center"><sub>33 秒操作演示　·　<a href="https://lwz20210407.github.io/ZotWatch/report-20261224.html">打开演示周报</a>　·　<a href="docs/assets/readme/walkthrough.gif">原始动图</a>　·　<a href="docs/assets/readme/issue-19.png">静态全景</a></sub></p>
 
-打开[方法对比][methods]。第 01 篇用光滑圆棒、缺口半径 3 mm 的圆棒和圆柱压缩试样标定模型，另用缺口半径 12 mm 的试样验证。读原文时，先核对两组试验覆盖的应力三轴度和 Lode 参数范围。
+### 按研究方向筛选，保留原文对照
 
-[![方法对比首行：材料、试验与工况、模型与标定、数值实现与验证、关键结论](docs/assets/readme/comparison.png)][methods]
+左栏可切换研究方向，也可以只看「必读」。有译文的卡片会显示「翻译」按钮，展开后英文摘要仍然保留。标题、DOI 和原始出处都在卡片里，方便核对。
 
-<sub>图 3　[论文 DOI：10.1016/j.rineng.2026.114805](https://doi.org/10.1016/j.rineng.2026.114805)　｜　这一行的依据是摘要。表格用于筛读，参数和结论请回原文核实。</sub>
+![研究方向筛选和中英文摘要对照](docs/assets/readme/bilingual.png)
 
-### 手头已有几十篇新论文，先回看哪篇经典？
+### 比较研究方法，追溯共同来源
 
-点[研究脉络][lineage]，可以反过来读这一期：先找被多篇新作共同引用的源头，再沿编号回到相关论文。例如，1952 年的 *Plastic instability under plane stress* 同时出现在第 10、11、20 篇的参考文献里。标记为「文库已有」的条目可直接定位，其他条目可列入补读清单。
+**方法对比**把不同论文使用的数据、试验条件、模型与验证方法放在同一张表里，并标注依据是摘要还是开放获取全文。表格适合筛读，正式引用前应核对原文。
 
-[![共同源头按年代排列，标注引用它的本期论文编号及文库收录情况](docs/assets/readme/origins.png)][lineage]
+[![方法对比表按栏目并排展示研究条件、方法和验证依据](docs/assets/readme/comparison.png)][methods]
 
-<sub>图 4　引文关系来自 OpenAlex。该期主榜 20 篇中有 19 篇取得参考文献表；没有收录记录，不等于没有引用。</sub>
+**研究脉络**从一批新论文反查共同引用的来源。点击编号可以回到引用它的新作，库内已有的条目则可在对应的 Zotero 文库中定位。来源没有收录参考文献表时，这部分关系可能缺失。
 
-### 把选中的两篇一起导入 Zotero
+[![共同参考文献按时间排列，标注库内收录状态和引用它的新论文](docs/assets/readme/origins.png)][lineage]
 
-勾选第 01 篇的「选入 Zotero」，再把研究方向切回「全部」。在「研究脉络」中点击 1952 年文献旁的 **#10**，勾选跳转到的塑性本构论文。左栏会显示「导出已勾选 .ris (2)」。
+### 跨方向选文，批量导入 Zotero
 
-[![第 10 篇已勾选，左栏显示导出已勾选的 2 篇或全部必读的 4 篇](docs/assets/readme/export-ris.png)](https://lwz20210407.github.io/ZotWatch/report-20261224.html#p10)
+在论文卡片上勾选「选入 Zotero」。切换方向后，已选记录仍会保留。左栏可以导出**已勾选的论文**，也可以直接导出**本期全部必读**。
 
-<sub>图 5　跨方向勾选会保留。要带走第 01、10 篇，点上面的「导出已勾选」，下面的按钮导出本期全部必读。</sub>
+![选文复选框与两种 RIS 批量导出方式](docs/assets/readme/export-ris.png)
 
-下载后，在 Zotero 桌面端选择 **文件 → 导入… → 文件**，打开下载的 `.ris` 并按向导完成导入。动图最后一幕是用 Zotero 的 RIS 导入器解析该文件得到的预览；网页勾选和下载都不会直接写入个人文库。
+下载后在 Zotero 桌面端选择 **文件 → 导入… → 文件**，打开 `.ris`。除题录外，有中文导读的论文还会附带笔记。网页勾选和下载不会直接改写本地文库。
 
-<a id="scope"></a>
+<a id="personalize"></a>
 
-## 🎯 这个仓库在追踪什么？
+## 🎯 换成自己的研究方向
 
-这里的配置围绕 **LPBF / SLM 制备的 TC4（Ti–6Al–4V）** 展开，目标是从材料试验走到可验证的本构与失效模型。温度、应变率、应力状态是三个独立的检索方向，不要求一篇论文同时研究三者。
+**文库决定哪些论文与你读过的工作相近，订阅配置决定系统去哪里找、先筛掉什么。** 只替换 Zotero 文库，旧的主题限制仍会生效。本仓库附带的是材料力学方向的示例配置，截图也来自这套配置。迁移到其他领域时，建议按以下顺序调整。
 
-| 研究环节 | 值得追问的问题 | 对应的检索线索 |
+| 步骤 | 先做什么 | 修改位置 |
 | :--- | :--- | :--- |
-| 材料与工艺 | 哪些缺陷或工艺差异会改变塑性与断裂？ | LPBF、SLM、孔隙、未熔合、成形方向、热处理 |
-| 加载条件 | 温度、加载速率或应力路径怎样改变材料响应？ | 热软化、SHPB、应力三轴度、Lode 参数、非比例加载 |
-| 塑性与失效 | 什么时候开始屈服、局部化和断裂？ | 各向异性屈服、颈缩后硬化、延性断裂轨迹、孔洞演化 |
-| 参数标定 | 哪些试验足以识别模型参数？ | DIC、有限元模型修正（FEMU）、LS-OPT、参数反演 |
-| 数值实现 | 模型如何进入求解器，怎样处理网格依赖？ | Abaqus、UMAT / VUMAT、LS-DYNA、损伤正则化 |
-| 独立验证 | 标定后的参数能否预测另一种工况？ | 弹道极限、冲击侵彻、失效模式、残余速度 |
+| 1. 定义研究问题 | 每个方向写一组术语和一句检索描述，分别表达研究对象、方法或问题。 | [research.yaml](config/research.yaml) 的 `facets`、`terms`、`semantic_query` |
+| 2. 设置检索范围 | 换成自己的期刊、ISSN、主题查询和同义词。检查旧的必选词组、排除短语及 `mechanics_anchor_keywords`，避免新领域的论文进不了候选集。 | [sources.yaml](config/sources.yaml) · [请求预算](config/network.yaml) |
+| 3. 添加追踪对象 | 为重点作者核对 OpenAlex ID，选几篇代表作作为引文种子。机构和期刊可以使用已核验的实体标识。 | [作者](config/authors.yaml) · [种子论文](config/citations.yaml) · [实体追踪](docs/entity-tracking.md) |
+| 4. 调整排序 | 先替换领域专用的优先级规则和期刊白名单，再通过试跑检查「必读」和「可读」的数量与质量。 | [scoring.yaml](config/scoring.yaml) · [评分说明](docs/scoring-model.md) |
+| 5. 配置反馈 | 将 `feedback_owner` 和 `feedback_repository` 改为自己的 GitHub 用户名和 `owner/repo`，或使用本地反馈文件。 | [research.yaml](config/research.yaml) · [feedback.yaml](config/feedback.yaml) |
 
-**跨材料也能入选。** 一篇 6061 铝合金的延性断裂参数反演，或一篇钢材的应变率相关塑性研究，都可以和 TC4 论文同档。反过来，题名只有 TC4 和抛光工艺、没有力学问题的论文，未必值得排在前面。
-
-| 研究方向 | 追踪期刊 | 重点作者 | 主题查询 | 纳入词 | 引文种子 |
-| :---: | :---: | :---: | :---: | :---: | :---: |
-| [11](config/research.yaml) | [80](config/sources.yaml) | [108](config/authors.yaml) | [194](config/sources.yaml) | [415](config/sources.yaml) | [26](config/citations.yaml) |
-
-<sub>以上是 2026-12-27 的配置规模。检索按来源预算和轮换策略执行，不代表每周逐项查完。</sub>
-
-<a id="ranking"></a>
-
-## 🧭 一篇论文怎样进入周报？
-
-| 步骤 | ZotWatch 做什么 | 你可以调整什么 |
-| :--- | :--- | :--- |
-| ① 建画像 | 读取 Zotero 条目的标题、摘要等元数据，建立文库向量索引，并按研究方向计算代表向量 | [Zotero 数据源](config/zotero.yaml) · [编码器](config/embedding.yaml) |
-| ② 找候选 | 从 OpenAlex、Crossref 追踪期刊、主题、重点作者及引文关系；近期窗口为 30 天 | [来源与主题](config/sources.yaml) · [作者](config/authors.yaml) · [引文种子](config/citations.yaml) |
-| ③ 筛选与去重 | 检查主题组合、力学证据和排除短语；比对文库、同批候选及历史推送 | [主题匹配](src/topic_matching.py) · [去重](src/dedupe.py) · [历史](src/watch_history.py) |
-| ④ 排序与选篇 | 综合语义相关性、时效、引用与期刊信号，应用研究优先级和反馈，再按方向控制多样性 | [评分规则](config/scoring.yaml) · [研究方向](config/research.yaml) |
-| ⑤ 补充与交付 | 合并重点作者新作、经典补漏和跨圈发现，生成邮件、网页和 RSS；另做版本检查 | [周报流程](src/cli.py) · [交付工作流](.github/workflows/daily_watch.yml) |
-
-**为什么写着 Top 20，却收到了 32 篇？** `--top 20` 限制的是近期主榜。重点作者新作、从参考文献中补回的经典论文和非近期的方法补充另选，合并时再去重。作者受关注本身不增加主榜分数。
-
-### 怎样判断一篇论文能不能借用？
-
-看卡片末尾的「方法迁移说明卡」。以第 01 篇为例，先对照成形方向和热处理状态，再核查试样是否覆盖负三轴度、加载路径是否相同。即使参数不能照搬，试样组合和反演流程也可能值得借鉴。
-
-[![第 01 篇的方法迁移提示、最相近的库内文献、相关度与已展开的反馈原因](docs/assets/readme/evidence.png)][card]
-
-<sub>图 6　蓝色栏指向生成这期周报时最相近的库内文献。展开「反馈原因与适用性确认」可区分材料不符、工况不符和方法可迁移。反馈链接打开公开 Issue 草稿。</sub>
+例如，发现某类新论文始终没有出现时，先核对检索词和必选词组；如果论文已经进入候选集，但总排在后面，再看库内近邻、研究方向和优先级规则。
 
 <details>
-<summary><b>展开评分细节：为什么一篇尚未被引的新作也能排在前面？</b></summary>
+<summary><b>推荐理由和反馈如何影响下一期？</b></summary>
 
-有方向画像时，语义分同时考虑最相近的 5 篇库内文献和最接近的研究方向；没有方向画像时只用文库近邻。当前配置下：
+卡片里的相近文献来自建画像时使用的文库。方法迁移提示来自方向配置，供读者判断是否值得精读。它不是对方法有效性的验证。
 
-$$
-S_{\mathrm{semantic}} = 0.4 \cdot S_{\mathrm{library}} + 0.6 \cdot S_{\mathrm{facet}}
-$$
+![方法迁移提示、库内相近文献、相关度和反馈选项](docs/assets/readme/evidence.png)
 
-| 基础分量 | 语义 | 时效 | 引用 | 期刊质量 | 期刊白名单 | Altmetric | 作者白名单 |
-| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 权重 | 68% | 12% | 8% | 6% | 4% | 2% | 0% |
-
-引用项在 50 次饱和。基础分再乘研究优先级倍率：命中明确的核心规则（`authoritative`）时优先用它；其余命中取最低倍率。当前「必读」阈值为 0.70，「可读」为 0.52。**分数不是命中概率**，换模型或大幅调整文库后应重新看分布。
-
-[评分模型与标定](docs/scoring-model.md) · [排序实现](src/score_rank.py) · [多样性选篇](src/problem_ranking.py)
+网页按钮会打开公开的 GitHub Issue 草稿，需确认提交。工作流只接受配置指定用户的结构化反馈。整篇标为不相关会抑制它在主榜和重点作者新作中再次出现；只对某个方向不适用时，可以使用限定范围的反馈。[反馈与查询调度](docs/feedback-scheduling.md)
 
 </details>
 
 <details>
-<summary><b>作者、引文和反馈：哪些信号会改变下一期？</b></summary>
+<summary><b>为什么周报篇数可能超过主榜上限？</b></summary>
 
-- **重点作者**按 OpenAlex ID 识别，避免只凭姓名匹配。学者、机构和期刊的身份核验见[实体追踪](docs/entity-tracking.md)。
-- **经典补漏**从种子论文及近半年入库论文的共同参考文献中寻找遗漏。经典栏最多 5 篇，其中共同引用发现最多占 2 篇；不同于图 4 对本期论文的回溯。
-- **反馈**按钮打开预填的 GitHub Issue，提交后才生效。工作流读取配置指定的反馈人提交的结构化内容，包括已关闭的 Issue。整篇标为「不相关」会抑制该文在主榜和重点作者新作中再次出现，不会把整个材料类别拉黑。[反馈机制](docs/feedback-scheduling.md)
-- **AMiner** 默认为 `shadow` 对照模式。有凭据时，独有候选可在网页试验区查看，不直接混入主榜和邮件。[接入边界](docs/aminer-capabilities.md)
+`--top` 只控制近期主榜。重点作者新作、经典补漏和跨方向的方法发现单独选篇，之后合并去重。被关注的作者不会因此自动获得更高的主榜分数。
+
+AMiner 默认是 `shadow` 模式。配置凭据后可在网页独立比较新增候选，不直接把它们混进主榜和邮件。[接入说明](docs/aminer-integration.md)
 
 </details>
 
@@ -171,7 +132,7 @@ python tools/preview_report.py --open
 
 <p align="center">
   <img src="docs/assets/readme/email.png" width="600" alt="无密钥模式下的邮件样例，包含完整周报入口和两篇必读论文的标题"><br>
-  <sub>图 7　本地样例邮件（节选），未调用翻译服务。这里的期号和篇目是演示数据。</sub>
+  <sub>本地样例邮件（节选），未调用翻译服务。这里的期号和篇目是演示数据。</sub>
 </p>
 
 ### 再用自己的文库跑一期
@@ -200,16 +161,9 @@ python -m src.cli notify --dry-run
 
 ## 📬 部署自己的周报
 
-**先在自己的仓库完成配置，再启用定时运行。** 只订阅公开周报的读者不需要以下步骤。
+在自己的 GitHub 仓库中完成[订阅配置](#personalize)，确认预览符合预期后再启用定时运行。自动化使用 GitHub Actions，不需要常驻服务器。
 
-### 1. 换成你的研究问题
-
-| 想改什么 | 从哪里入手 |
-| :--- | :--- |
-| 论文从哪里来 | [sources.yaml](config/sources.yaml) 的期刊、ISSN、查询、词组及排除短语；[network.yaml](config/network.yaml) 的来源预算 |
-| 什么算相关 | [research.yaml](config/research.yaml) 的 `facets`、`terms`、`semantic_query` 和迁移提示；[scoring.yaml](config/scoring.yaml) 的优先级、阈值和白名单 |
-| 跟踪谁、从哪些文献出发 | [authors.yaml](config/authors.yaml)、[citations.yaml](config/citations.yaml)、[entity-tracking.json](config/entity-tracking.json) |
-| 谁能影响你的排序 | 将 [research.yaml](config/research.yaml) 的 `feedback_owner`、`feedback_repository` 改为自己的用户名和 `owner/repo`；本地显式反馈见 [feedback.yaml](config/feedback.yaml) |
+### 1. 初始化独立的投递历史
 
 新副本会继承示例报告、翻译缓存和投递记录。**仅在首次初始化自己的副本时**，用 `{"version":1,"sent":{}}` 初始化 `data/watch-state/state.json`，用 `{}` 初始化同目录的 `scheduled-deliveries.json`，并检查 `reports/`、`data/zh-cache.json` 与 `data/watch-state/aminer-shadow/` 中哪些内容要保留。正在投递的仓库不要重置历史。
 
@@ -224,7 +178,10 @@ python -m src.cli notify --dry-run
 | 正式发信 | `EMAIL_TO`、`SMTP_HOST`、`SMTP_USERNAME`、`SMTP_PASSWORD`；`SMTP_PORT` 默认 587，`SMTP_FROM` 默认同用户名 |
 | 检索与监测 | 建议配置 `OPENALEX_API_KEY`；按需设置 `OPENALEX_MAILTO`、`CROSSREF_MAILTO`、`AMINER_API_KEY`、`HC_PING_URL` |
 
-本地画像方案：先在**自己的仓库**创建名为 `profile-latest` 的 **Draft Release**，将同名标签对应的草稿保持为未发布状态，附件名为 `profile-bundle.tar.gz`。也可在已登录 GitHub CLI 的副本中执行：
+<details>
+<summary><b>使用本地画像：把画像包交给 GitHub Actions</b></summary>
+
+在自己的仓库创建标签为 `profile-latest` 的草稿 Release，上传附件 `profile-bundle.tar.gz`。保持草稿未发布。已登录 GitHub CLI 时，也可执行：
 
 ```bash
 # 先确认显示的是自己的仓库。首次创建草稿，之后只更新附件。
@@ -233,6 +190,8 @@ gh release create profile-latest data/profile-bundle.tar.gz --draft --title "Zot
 ```
 
 后续更新前先确认仍是草稿，再执行 `gh release upload profile-latest data/profile-bundle.tar.gz --clobber`。Windows 自动化可参考 [刷新脚本](tools/refresh_profile.ps1) 和 [任务注册脚本](tools/install_refresh_task.ps1)；**先改刷新脚本的 `--repo` 目标**，并检查其 `.venv` 路径。工作流下载不到包时会尝试 Web API；包已下载但校验失败会停止。
+
+</details>
 
 > [!IMPORTANT]
 > 本地建画像不等于数据全程留在本地。默认远程编码会发送题名、摘要等文本。网页「方法对比」还会尝试从开放获取 PDF 提取片段交给模型，无可用全文时退回摘要；不需要时把 `method_comparison` 设为 `false`。中文化另由 [translation.yaml](config/translation.yaml) 控制。不要公开画像包或提交 `.env`。报告、库内相近论文、反馈 Issue、缓存和运行产物都可能暴露阅读偏好，启用前请检查可见范围。
@@ -247,9 +206,7 @@ gh release create profile-latest data/profile-bundle.tar.gz --draft --title "Zot
 | 正式投递或安全补发 | `false` | `scheduled` | 按北京时间 ISO 周检查，已发送或已有发送占位就跳过 |
 | 刻意另发一期 | `false` | `manual` | **绕过每周去重**。手动界面默认是这个组合，不要用来试跑或补发 |
 
-本仓库每周四的安排（北京时间）：**13:00** 本机计划刷新画像 → **15:30** cron-job.org 主触发 → **17:00** 外部备用。GitHub 自带定时器另在 **15:30、17:30、19:30** 计划触发。它们共用同一个工作流，时间是启动计划，不是到信承诺。复制仓库不会复制外部任务。
-
-[定时器与故障恢复](docs/precise-schedule.md) · [一次真实的防重跳过记录](https://github.com/lwz20210407/ZotWatch/actions/runs/51577367858) · [返回顶部 ↑](#top)
+每周计划由 [Weekly Watch & RSS](.github/workflows/daily_watch.yml) 定义。可选的外部定时器也应使用 `trigger=scheduled`，与 GitHub 定时任务共用周去重检查。外部定时器和本机画像刷新任务不会随仓库复制。[定时器配置与故障恢复](docs/precise-schedule.md)
 
 <a id="faq"></a>
 
@@ -272,13 +229,11 @@ gh release create profile-latest data/profile-bundle.tar.gz --draft --title "Zot
 先看来源和时间窗口，再看主题门、文库去重、已推送历史与反馈，最后检查分数和方向名额。不要只降阈值：根本没有抓到的论文，调分也找不回来。
 
 <details>
-<summary><b>看实例：为什么抓到 304 篇延性断裂论文，最后只推送了 2 篇？</b></summary>
+<summary><b>查看运行诊断示例</b></summary>
 
-打开[第 19 期](https://lwz20210407.github.io/ZotWatch/report-20261224.html)底部的「运行诊断」。在「延性断裂准则」一行，从左往右读：304 篇候选中，157 篇通过主题筛选，去重后还剩 108 篇，最终 2 篇入选。状态列提示覆盖不完整，因此不能断言当周只有 2 篇相关新作。
+![运行诊断按方向列出抓取、主题通过、去重、推送和覆盖状态](docs/assets/readme/coverage.png)
 
-![第 19 期运行诊断，按研究方向列出抓取、主题通过、去重后和推送数量，以及覆盖状态](docs/assets/readme/coverage.png)
-
-<sub>图 8　诊断按每个方向分别统计匹配，一篇论文可以命中多个方向。左栏筛选按卡片展示标签计数，两处数字不必相等。</sub>
+诊断表逐个方向统计，同一篇论文可以匹配多个方向。网页左栏按每张卡片的展示标签计数，两者口径不同。若来源限流或本轮未覆盖所有查询，零命中不代表没有新作。
 
 </details>
 
@@ -292,7 +247,7 @@ gh release create profile-latest data/profile-bundle.tar.gz --draft --title "Zot
 | 用 AMiner 做对照 | [接入方式](docs/aminer-integration.md) · [身份与反馈](docs/aminer-feedback-quality.md) · [按需高级检索](docs/aminer-advanced-research.md) |
 | 单独研究一个专题 | [专题工作流](docs/research-workflow.md) · [证据工作台](docs/research-dossiers.md) · [私有归档](docs/research-archive.md) · [研究助手](docs/research-assistant.md) |
 
-修改规则前，建议准备一篇应排除的论文和一篇措辞接近、必须保留的论文。[12 月 24 日回归测试](tests/test_feedback_1224.py)展示了如何同时验证主榜、重点作者新作和跨材料方法。
+修改规则前，建议准备一篇应排除的论文和一篇措辞接近、必须保留的论文。[反馈回归测试](tests/test_feedback_1224.py)展示了如何同时验证主榜和重点作者新作。
 
 ```bash
 python -m src.check_config
@@ -314,7 +269,6 @@ python -B tools/run_offline_tests.py
 [weekly]: https://lwz20210407.github.io/ZotWatch/
 [archive]: https://lwz20210407.github.io/ZotWatch/archive.html
 [feed]: https://lwz20210407.github.io/ZotWatch/feed.xml
-[card]: https://lwz20210407.github.io/ZotWatch/report-20261224.html#p1
 [methods]: https://lwz20210407.github.io/ZotWatch/report-20261224.html#methods
 [lineage]: https://lwz20210407.github.io/ZotWatch/report-20261224.html#lineage
 [runs]: https://github.com/lwz20210407/ZotWatch/actions/workflows/daily_watch.yml

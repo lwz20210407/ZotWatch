@@ -2,13 +2,13 @@
 
 <div align="center">
 
-**🌐 [简体中文](README.md) · English**
+<a href="https://lwz20210407.github.io/ZotWatch/"><img src="docs/assets/readme/brand.svg" width="100%" alt="ZotWatch · Weekly Research Digest — open the latest issue"></a>
 
-# ZotWatch · Weekly Literature Watch
+**[简体中文](README.md) · English**
 
-### A Weekly Research Digest Built on Your Zotero Library
+# ZotWatch · Weekly Literature Alerts for Zotero
 
-**Find new papers, compare experimental methods and follow references back to the work you missed.**
+**Follow topics, journals and authors. Get a weekly reading list ranked against your Zotero library.**
 
 [![CI](https://github.com/lwz20210407/ZotWatch/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/lwz20210407/ZotWatch/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/Python-3.11-3776ab?style=flat-square&logo=python&logoColor=white)
@@ -17,68 +17,96 @@
 [![RSS](https://img.shields.io/badge/RSS-Subscribe-e77818?style=flat-square&logo=rss&logoColor=white)][feed]
 [![License](https://img.shields.io/badge/License-MIT-2ea44f?style=flat-square)](LICENSE)
 
-**[Latest issue][weekly] · [Archive][archive] · [RSS][feed] · [Workflow runs][runs] · [Run locally](#quick) · [Deploy](#deploy)**
+**[Latest issue][weekly] · [Archive][archive] · [Subscribe via RSS][feed] · [Workflow runs][runs]**
 
-**🎬 33-second walkthrough · Filter papers → Translate abstracts → Compare methods → Trace citations → Import into Zotero**
-
-<a href="https://lwz20210407.github.io/ZotWatch/report-20261224.html"><img src="docs/assets/readme/walkthrough.gif" width="100%" alt="Issue 19 walkthrough: filter for LPBF titanium, translate the abstract, compare tests, follow a shared reference and preview two RIS records for Zotero"></a>
-
-<sub><a href="https://lwz20210407.github.io/ZotWatch/report-20261224.html">Follow along</a> · <a href="docs/assets/readme/walkthrough.gif">Full-size GIF</a> · <a href="docs/assets/readme/issue-19.png">Static overview</a></sub>
-
-<sub>Issue 19 · 24 December 2026 · 4,422 library items · 6,719 candidates · 1,717 after deduplication · 32 included · 4 must-reads</sub>
+[Features](#features) · [Walkthrough](#demo) · [Personalize](#personalize) · [Quick start](#quick) · [Deploy](#deploy) · [FAQ](#faq)
 
 </div>
 
-> **Just want to follow this topic?** Read the [published digest][weekly] or add `https://lwz20210407.github.io/ZotWatch/feed.xml` to your feed reader. No account or library upload is required. The public edition uses the maintainer’s research profile. Run your own copy for a personalized ranking and email delivery.
+ZotWatch is a self-hosted literature monitor. It searches scholarly databases on a schedule, compares new papers with the work you have saved in Zotero, and filters out library items and past recommendations. Each issue combines new research, updates from watched authors and older work you may have missed.
 
-## 🔬 How to read an issue
+- **Read the public edition:** [Open the latest issue][weekly] or add `https://lwz20210407.github.io/ZotWatch/feed.xml` to your RSS reader. No account is required. You will follow this repository’s topics.
+- **Build a personal edition:** [Preview locally](#quick), [define your interests](#personalize) and [schedule delivery](#deploy). Your own deployment manages your profile, feedback and delivery history.
 
-[Paper 01 in issue 19][card] asks how processing affects ductile fracture in laser powder bed-fused Ti–6Al–4V. For someone calibrating a modified Mohr–Coulomb model, a key question is **which experiments were held out for validation**.
+<a id="features"></a>
 
-### Filter by topic and read the abstract
+## ✨ Features
 
-Select “增材 TC4 缺陷与力学响应” in the sidebar to narrow 32 papers to four. Click “翻译” under paper 01 to show the Chinese translation alongside the original. Use “显示更多” to expand the English abstract.
+| Research question | How ZotWatch helps |
+| :--- | :--- |
+| What has appeared recently? | Search OpenAlex and Crossref by topic, journal and author. Combine exact terms, keyword groups and semantic queries to cover different terminology. |
+| What should I read first? | Rank by similarity to library neighbors and research topics, along with recency, citation and venue signals. Balance the shortlist across topics. |
+| Who should I keep up with? | Follow authors by OpenAlex ID and review their new publications separately. Verify author, institution and journal identities to avoid name collisions. |
+| Which earlier work did I miss? | Follow references and citations around seed papers. Find sources shared by several papers but missing from your library. |
+| Has a paper changed? | Check batches of seed and digest DOIs for publication links, corrections and retractions where the providers have recorded them. |
+| How do I refine the results? | Inspect the closest library match, mark papers as read or irrelevant, and give feedback on a paper as a whole or within a specific topic. |
+| What if a source is unavailable? | Track progress by source, retain partial results and flag gaps in coverage. Scheduled deliveries are deduplicated by week. Page deployment retries separately. |
 
-[![Four papers match the LPBF titanium topic. The English abstract remains visible above the Chinese translation.](docs/assets/readme/bilingual.png)][card]
+<a id="demo"></a>
 
-### Compare calibration and validation specimens
+## 🎬 From discovery to Zotero
 
-The [comparison table][methods] separates smooth-bar, 3 mm notch and compression tests used for calibration from the 12 mm notch geometry used for validation. This row is based on the abstract. Use the [paper](https://doi.org/10.1016/j.rineng.2026.114805) to check specimen geometry, stress paths and parameter values before reusing them.
+Scan the shortlist in **email**, compare papers in the **web edition**, or subscribe via **RSS**. The web edition lets you filter, inspect citations and export selected papers without opening a separate search for each one.
 
-[![Method comparison with separate columns for calibration and validation](docs/assets/readme/comparison.png)][methods]
+<a href="https://lwz20210407.github.io/ZotWatch/report-20261224.html"><img src="docs/assets/readme/walkthrough.gif" width="100%" alt="Filter papers, reveal translations, compare methods, trace shared references and export selected papers as RIS"></a>
 
-### Trace shared references
+<p align="center"><sub>33-second walkthrough · <a href="https://lwz20210407.github.io/ZotWatch/report-20261224.html">Try the demo issue</a> · <a href="docs/assets/readme/walkthrough.gif">Full-size GIF</a> · <a href="docs/assets/readme/issue-19.png">Static overview</a></sub></p>
 
-Follow [shared references][lineage] to see which papers cite the same source. The links lead back to the numbered cards.
+### Filter by topic and read the original alongside its translation
 
-[![Common references in chronological order, with citing paper numbers and library matches](docs/assets/readme/origins.png)][lineage]
+Select a topic or narrow the list to must-reads. Where a Chinese translation is available, expand it beneath the original abstract. Each card links back to the source.
 
-### Import the two papers from the demo
+![Topic filter and bilingual abstract](docs/assets/readme/bilingual.png)
 
-Select paper 01, restore the “All” filter, then follow **#10** beside the 1952 reference and select that paper too. The upper export button saves the two checked papers. The lower one saves all four must-reads instead.
+### Compare methods and trace shared references
 
-[![Paper 10 selected, with separate sidebar buttons for the two checked papers and all four must-reads](docs/assets/readme/export-ris.png)](https://lwz20210407.github.io/ZotWatch/report-20261224.html#p10)
+The **method comparison** groups study conditions, modeling choices and validation evidence into columns. Each row identifies whether the source was an abstract or open-access full text. Check the paper before citing extracted details.
 
-In Zotero Desktop, use **File → Import… → File** and choose the downloaded `.ris`. The final frame previews the records parsed by Zotero’s RIS translator. Downloading the file does not write to your library.
+[![Methods and evidence sources in a comparison table](docs/assets/readme/comparison.png)][methods]
 
-## 🎯 What gets recommended?
+**Shared references** connect new work to earlier sources. Follow a numbered link back to a citing paper or locate an existing reference in the Zotero library used to generate the issue. Missing reference lists can leave gaps.
 
-The example configuration follows **LPBF/SLM Ti–6Al–4V**, from experiments through constitutive and failure modeling to impact validation. Temperature, strain rate and stress state are independent topics. Parameter identification in aluminum or ductile fracture in steel can be just as useful as a titanium paper.
+[![Shared sources with publication years, citing papers and library matches](docs/assets/readme/origins.png)][lineage]
 
-| Stage | Current behavior | Configuration |
-| :--- | :--- | :--- |
-| Profile | Index titles and abstracts from a read-only copy of the local library, or use synced items from the Zotero API. | [Zotero](config/zotero.yaml) · [Embeddings](config/embedding.yaml) |
-| Discovery | Search OpenAlex and Crossref over a 30-day window. Rotate sources within request budgets. AMiner defaults to a separate shadow comparison. | [Sources](config/sources.yaml) · [Budget](config/network.yaml) |
-| Selection | Filter by topic, remove duplicates and previously sent papers, then balance the main list across research questions. | [Facets](config/research.yaml) · [Scoring](config/scoring.yaml) |
-| Additional sections | Merge watched authors, classic references and older method discoveries without counting the same work twice. | [Authors](config/authors.yaml) · [Citations](config/citations.yaml) |
+### Collect papers across topics
 
-The main list has up to 20 papers. Other sections explain why the issue can be longer. Semantic relevance accounts for 68% of the base score. When facet profiles exist, it blends library neighbors (40%) with the closest facet (60%). Author tracking does not boost the main score. See [ranking code](src/score_rank.py) and [priority rules](src/topic_matching.py).
+Checked papers stay selected when you switch topics. Export just the selection or all must-reads, then choose **File → Import… → File** in Zotero Desktop. The RIS file includes bibliographic data and Chinese reading notes where available. Downloading it does not modify the library.
 
-### Can I reuse the method?
+![Selection and bulk RIS export controls](docs/assets/readme/export-ris.png)
 
-The bottom of each card suggests what to check before transferring a method. For paper 01, compare processing conditions, triaxiality and loading paths. The blue strip points to the nearest paper in the library used for that issue. Feedback links open a public issue draft.
+<a id="personalize"></a>
 
-[![Transfer checks, the closest library paper and feedback options for material, loading conditions and method applicability](docs/assets/readme/evidence.png)][card]
+## 🎯 Adapt the monitor to your field
+
+Your library supplies examples of relevant work. The configuration determines what gets retrieved and which papers reach the ranking stage. The bundled settings and screenshots illustrate a materials mechanics deployment. **Replacing the library alone will not remove its subject filters.**
+
+| Step | What to change |
+| :--- | :--- |
+| Define research questions | Set the facets, terms, semantic queries and reading prompts in [research.yaml](config/research.yaml). |
+| Choose sources | Replace journals, ISSNs, queries, required groups, exclusions and `mechanics_anchor_keywords` in [sources.yaml](config/sources.yaml). Check the [request budget](config/network.yaml). |
+| Follow people and papers | Verify [author IDs](config/authors.yaml), choose [seed papers](config/citations.yaml) and review [tracked entities](docs/entity-tracking.md). |
+| Tune the shortlist | Replace subject-specific priorities and preferred venues in [scoring.yaml](config/scoring.yaml) before adjusting thresholds. |
+| Direct feedback | Set `feedback_owner` and `feedback_repository` in [research.yaml](config/research.yaml) or use [local feedback](config/feedback.yaml). |
+
+<details>
+<summary><b>Why was this paper selected, and how can I give feedback?</b></summary>
+
+Cards show the closest library paper and topic-specific questions to check before borrowing a method. The prompts are suggestions, not proof that a method transfers.
+
+![Method transfer prompts, nearest library match and feedback choices](docs/assets/readme/evidence.png)
+
+Feedback links open public GitHub issue drafts. Only submitted, structured feedback from the configured account is accepted. A global irrelevant rating suppresses the paper in both the main list and watched-author updates.
+
+</details>
+
+<details>
+<summary><b>Why can an issue exceed the requested number of papers?</b></summary>
+
+`--top` caps the main recent-paper list. Watched authors, older references and cross-topic discoveries are merged separately and deduplicated. Being a watched author does not boost the main score.
+
+AMiner defaults to a separate shadow comparison. With credentials configured, its additional candidates can be reviewed on the web without adding them to the main list or email. [Integration guide](docs/aminer-integration.md)
+
+</details>
 
 <a id="quick"></a>
 
@@ -131,18 +159,33 @@ Inspect `reports/report-YYYYMMDD.html`, `reports/feed.xml` and `reports/email-pr
 > [!WARNING]
 > Use `trigger=scheduled` with `dry_run=false` for a real weekly delivery or retry. The manual dispatch default, `trigger=manual`, **bypasses weekly deduplication**. If SMTP acceptance is uncertain, check the mailbox and provider logs before retrying.
 
-This deployment uses cron-job.org on Thursdays at 15:30 and 17:00 Beijing time. GitHub also schedules runs at 15:30, 17:30 and 19:30. The external jobs are not copied when you fork. Scheduled runs check the Beijing ISO week and a pre-send reservation. Email precedes Pages deployment. [Delivery workflow](.github/workflows/daily_watch.yml) · [Scheduling notes in Chinese](docs/precise-schedule.md)
+The [weekly workflow](.github/workflows/daily_watch.yml) checks the Beijing ISO week and reserves delivery before SMTP submission. External schedulers must pass `trigger=scheduled` to share this protection. Email precedes Pages deployment. External schedules and local refresh tasks do not transfer with a fork. [Scheduling notes](docs/precise-schedule.md)
 
 **Privacy and cost.** The default remote encoder receives paper text and may incur charges. Ranking relies on metadata. The web-only comparison can also send excerpts of open-access PDFs to a model; disable `method_comparison` in [research.yaml](config/research.yaml) to skip it. Review [translation settings](config/translation.yaml), reports, artifacts, feedback and caches before sharing. Never publish the profile bundle or commit credentials.
 
-<details>
-<summary><b>Why did only two of 304 ductile fracture candidates appear?</b></summary>
 
-Open the diagnostics at the bottom of [issue 19](https://lwz20210407.github.io/ZotWatch/report-20261224.html). In the “延性断裂准则” row, 157 candidates passed the topic filter, 108 remained after deduplication and two made the digest. Coverage was incomplete, so this does not mean that only two relevant papers were published.
+<a id="faq"></a>
+
+## 💡 FAQ
+
+**Can I retry a missed delivery?**
+
+Check [workflow runs][runs], the [weekly ledger](data/watch-state/scheduled-deliveries.json) and the `zotwatch-mail-YYYY-Www` tag. A reservation alone does not prove delivery. If the email arrived but the website is stale, check the Pages deployment instead of resending the digest.
+
+**When should I refresh my library profile?**
+
+The workflow recomputes topic centroids from stored vectors. Refresh a local bundle after adding library items, changing collection filters or switching encoders. A threshold change alone does not require re-encoding the library.
+
+**Why is a paper missing?**
+
+Check source coverage and the time window first, then topic filters, duplicates, history and feedback. Thresholds and quotas only matter if the paper reached the ranking stage.
+
+<details>
+<summary><b>View a coverage report</b></summary>
 
 ![Per-topic diagnostics showing retrieval, topic filtering, deduplication, delivery and coverage warnings](docs/assets/readme/coverage.png)
 
-Diagnostics count a paper under every matching topic. The sidebar counts each card by its display label, so the two views can differ.
+Diagnostics count a paper under every matching topic. The sidebar counts each card by its display label, so the two views can differ. Zero results with incomplete coverage do not establish that nothing was published.
 
 </details>
 
@@ -157,7 +200,6 @@ Based on [Yorks0n/ZotWatch](https://github.com/Yorks0n/ZotWatch). Code is availa
 [weekly]: https://lwz20210407.github.io/ZotWatch/
 [archive]: https://lwz20210407.github.io/ZotWatch/archive.html
 [feed]: https://lwz20210407.github.io/ZotWatch/feed.xml
-[card]: https://lwz20210407.github.io/ZotWatch/report-20261224.html#p1
 [methods]: https://lwz20210407.github.io/ZotWatch/report-20261224.html#methods
 [lineage]: https://lwz20210407.github.io/ZotWatch/report-20261224.html#lineage
 [runs]: https://github.com/lwz20210407/ZotWatch/actions/workflows/daily_watch.yml
