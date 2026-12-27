@@ -19,7 +19,7 @@
 
 **[Latest issue][weekly] · [Archive][archive] · [Subscribe via RSS][feed] · [Workflow runs][runs]**
 
-[Features](#features) · [Walkthrough](#demo) · [Personalize](#personalize) · [Quick start](#quick) · [Deploy](#deploy) · [FAQ](#faq)
+[Features](#features) · [Walkthrough](#demo) · [Web gallery](#gallery) · [Personalize](#personalize) · [Quick start](#quick) · [Deploy](#deploy) · [FAQ](#faq)
 
 </div>
 
@@ -52,11 +52,72 @@ Scan the shortlist in **email**, compare papers in the **web edition**, or subsc
 
 <p align="center"><sub>33-second walkthrough · <a href="https://lwz20210407.github.io/ZotWatch/report-20261224.html">Try the demo issue</a> · <a href="docs/assets/readme/walkthrough.gif">Full-size GIF</a> · <a href="docs/assets/readme/issue-19.png">Static overview</a></sub></p>
 
-### Filter by topic and read the original alongside its translation
+<a id="gallery"></a>
 
-Select a topic or narrow the list to must-reads. Where a Chinese translation is available, expand it beneath the original abstract. Each card links back to the source.
+## 🖼️ Inside the web digest
+
+[Layout](#layout) · [Paper cards](#cards) · [Authors and discovery](#authors) · [Methods and citations](#trace) · [Diagnostics](#diagnostics)
+
+<a id="layout"></a>
+
+### Scan the issue before choosing what to read
+
+On a wide screen, **filter on the left, read in the center and navigate on the right**. Each sidebar scrolls independently, so you can change topics or jump to a paper without returning to the top. These screenshots come from a [published issue][sample]. Click the overview or any of the six panels below for a closer look.
+
+[![Desktop overview with filters, a paper card and the table of contents](docs/assets/readme/issue-19.png)](docs/assets/readme/issue-19.png)
+
+<table>
+<tr>
+  <td width="33%" valign="top"><b>Issue summary</b><br><br><a href="docs/assets/readme/gallery/overview.png"><img src="docs/assets/readme/gallery/overview.png" width="100%" alt="Issue summary · Compare the reading list with the original candidate pool."></a><br><sub>Compare the reading list with the original candidate pool.</sub></td>
+  <td width="33%" valign="top"><b>Shortcuts and filters</b><br><br><a href="docs/assets/readme/gallery/shortcuts.png"><img src="docs/assets/readme/gallery/shortcuts.png" width="100%" alt="Shortcuts and filters · Jump to methods or references, or show only must-reads."></a><br><sub>Jump to methods or references, or show only must-reads.</sub></td>
+  <td width="33%" valign="top"><b>Journals in this issue</b><br><br><a href="docs/assets/readme/gallery/journals.png"><img src="docs/assets/readme/gallery/journals.png" width="100%" alt="Journals in this issue · See which venues contributed the most papers."></a><br><sub>See which venues contributed the most papers.</sub></td>
+</tr>
+<tr>
+  <td width="33%" valign="top"><b>Contents</b><br><br><a href="docs/assets/readme/gallery/contents.png"><img src="docs/assets/readme/gallery/contents.png" width="100%" alt="Contents · Dots identify topics. A title jumps to its paper card."></a><br><sub>Dots identify topics. A title jumps to its paper card.</sub></td>
+  <td width="33%" valign="top"><b>Library profile</b><br><br><a href="docs/assets/readme/gallery/profile.png"><img src="docs/assets/readme/gallery/profile.png" width="100%" alt="Library profile · Bar lengths represent library counts, not scores."></a><br><sub>Bar lengths represent library counts, not scores.</sub></td>
+  <td width="33%" valign="top"><b>Archive and RSS</b><br><br><a href="docs/assets/readme/gallery/archive.png"><img src="docs/assets/readme/gallery/archive.png" width="100%" alt="Archive and RSS · Revisit a dated issue or copy the feed link."></a><br><sub>Revisit a dated issue or copy the feed link.</sub></td>
+</tr>
+</table>
+
+<details>
+<summary><b>Single-column reading view</b> · Issue header and a complete paper card</summary>
+
+<p align="center"><a href="docs/assets/readme/gallery/narrow.png"><img src="docs/assets/readme/gallery/narrow.png" width="570" alt="Single-column layout at 824 pixels, from issue header to paper feedback"></a></p>
+
+</details>
+
+<a id="cards"></a>
+
+### Read a paper card at a glance
+
+The topic color, title, venue, method tags and one-line summary help you decide whether to open the abstract. Follow the title or DOI to verify the source before citing it.
+
+![Topic, bilingual title, authors, journal, tags and one-line summary](docs/assets/readme/gallery/paper.png)
+
+**Filters and translations.** Combine the topic filter with the must-read switch. Where a translation is available, expand it beneath the original abstract.
 
 ![Topic filter and bilingual abstract](docs/assets/readme/bilingual.png)
+
+**Recommendation context and feedback.** The lower half of the card shows questions to check before reusing a method, the closest library paper, the relevance score and citations. The library link opens the matching record in the Zotero library used to build the profile. The RIS button downloads the new paper’s bibliographic record instead.
+
+![Method transfer prompts, nearest library match and feedback choices](docs/assets/readme/evidence.png)
+
+<a id="authors"></a>
+
+### Follow authors and find work beyond your watchlist
+
+The author panel separates **people already on your list** from **suggested authors**. Check the sample titles before requesting a new watch. The link opens a prefilled issue rather than changing your watchlist automatically.
+
+<table>
+<tr>
+  <td width="31%" valign="top"><b>Author activity</b><br><br><a href="docs/assets/readme/gallery/authors.png"><img src="docs/assets/readme/gallery/authors.png" width="100%" alt="Watched authors represented in the issue"></a><br><br><a href="docs/assets/readme/gallery/suggestions.png"><img src="docs/assets/readme/gallery/suggestions.png" width="100%" alt="Suggested authors, example papers and follow requests"></a></td>
+  <td width="69%" valign="top"><b>Beyond the main list</b><br><br><a href="docs/assets/readme/gallery/new-by-author.png"><img src="docs/assets/readme/gallery/new-by-author.png" width="100%" alt="Recent publications by watched authors"></a><br><br><a href="docs/assets/readme/gallery/backfill.png"><img src="docs/assets/readme/gallery/backfill.png" width="100%" alt="Earlier work found in reference lists"></a><br><br><a href="docs/assets/readme/gallery/explore.png"><img src="docs/assets/readme/gallery/explore.png" width="100%" alt="Methods found outside the seed citation network"></a></td>
+</tr>
+</table>
+
+**Watched-author papers** appear in publication order. **Earlier references** come from citation lists, while **cross-topic discoveries** need no direct citation link to a seed paper. The latter two sections may include older work.
+
+<a id="trace"></a>
 
 ### Compare methods and trace shared references
 
@@ -68,11 +129,40 @@ The **method comparison** groups study conditions, modeling choices and validati
 
 [![Shared sources with publication years, citing papers and library matches](docs/assets/readme/origins.png)][lineage]
 
+**Which papers in my library does this work cite?** The second part of the lineage section matches references against the library. Unlike the closest-paper suggestion, these links represent recorded citations, not just similarity.
+
+![A new paper linked to references already in the library](docs/assets/readme/gallery/lineage-links.png)
+
 ### Collect papers across topics
 
 Checked papers stay selected when you switch topics. Export just the selection or all must-reads, then choose **File → Import… → File** in Zotero Desktop. The RIS file includes bibliographic data and Chinese reading notes where available. Downloading it does not modify the library.
 
 ![Selection and bulk RIS export controls](docs/assets/readme/export-ris.png)
+
+<a id="diagnostics"></a>
+
+## 🔎 Diagnostics and publication updates
+
+**Was an author missing from the search or from the shortlist?** Expand the diagnostics at the bottom of the report. Compare matches in the candidate pool with selections in the report. Neither count confirms email delivery.
+
+![Tracked authors, journals and institutions with matches, selections and feedback](docs/assets/readme/gallery/entities.png)
+
+**Publication updates have a separate section.** Even a previously read paper can receive a correction, withdrawal or formal publication link. Notices identify the original DOI and metadata source. Dates reflect detection, not necessarily publication. This example comes from an [earlier issue](https://lwz20210407.github.io/ZotWatch/report-20260919.html).
+
+![Correction notice with original DOI and metadata source](docs/assets/readme/gallery/versions.png)
+
+<details>
+<summary><b>Source health and AMiner comparison</b> · Check which searches returned partial results</summary>
+
+A paper may appear in multiple sources. Do not sum the counts as unique papers. Check source status and request budgets when retrieval is incomplete.
+
+![Per-source retrieval counts and partial responses](docs/assets/readme/gallery/sources.png)
+
+In `shadow` mode, AMiner-only results appear in a web-only comparison with feedback statistics. They stay out of the regular email.
+
+![AMiner comparison showing additional results and feedback actions](docs/assets/readme/gallery/trial.png)
+
+</details>
 
 <a id="personalize"></a>
 
@@ -89,11 +179,7 @@ Your library supplies examples of relevant work. The configuration determines wh
 | Direct feedback | Set `feedback_owner` and `feedback_repository` in [research.yaml](config/research.yaml) or use [local feedback](config/feedback.yaml). |
 
 <details>
-<summary><b>Why was this paper selected, and how can I give feedback?</b></summary>
-
-Cards show the closest library paper and topic-specific questions to check before borrowing a method. The prompts are suggestions, not proof that a method transfers.
-
-![Method transfer prompts, nearest library match and feedback choices](docs/assets/readme/evidence.png)
+<summary><b>How does feedback affect future issues?</b></summary>
 
 Feedback links open public GitHub issue drafts. Only submitted, structured feedback from the configured account is accepted. A global irrelevant rating suppresses the paper in both the main list and watched-author updates.
 
@@ -163,7 +249,6 @@ The [weekly workflow](.github/workflows/daily_watch.yml) checks the Beijing ISO 
 
 **Privacy and cost.** The default remote encoder receives paper text and may incur charges. Ranking relies on metadata. The web-only comparison can also send excerpts of open-access PDFs to a model; disable `method_comparison` in [research.yaml](config/research.yaml) to skip it. Review [translation settings](config/translation.yaml), reports, artifacts, feedback and caches before sharing. Never publish the profile bundle or commit credentials.
 
-
 <a id="faq"></a>
 
 ## 💡 FAQ
@@ -197,6 +282,7 @@ Based on [Yorks0n/ZotWatch](https://github.com/Yorks0n/ZotWatch). Code is availa
 
 [Back to top ↑](#top)
 
+[sample]: https://lwz20210407.github.io/ZotWatch/report-20261224.html
 [weekly]: https://lwz20210407.github.io/ZotWatch/
 [archive]: https://lwz20210407.github.io/ZotWatch/archive.html
 [feed]: https://lwz20210407.github.io/ZotWatch/feed.xml

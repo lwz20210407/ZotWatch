@@ -19,7 +19,7 @@
 
 **[📖 阅读最新周报][weekly]　·　[🗓 往期归档][archive]　·　[📡 订阅 RSS][feed]　·　[运行记录][runs]**
 
-[核心功能](#features)　·　[操作演示](#demo)　·　[定制订阅](#personalize)　·　[快速开始](#quick)　·　[自动部署](#deploy)　·　[常见问题](#faq)
+[核心功能](#features)　·　[操作演示](#demo)　·　[网页图解](#gallery)　·　[定制订阅](#personalize)　·　[快速开始](#quick)　·　[自动部署](#deploy)　·　[常见问题](#faq)
 
 </div>
 
@@ -52,11 +52,72 @@ ZotWatch 根据你的 Zotero 文库和订阅设置，每周检索公开学术数
 
 <p align="center"><sub>33 秒操作演示　·　<a href="https://lwz20210407.github.io/ZotWatch/report-20261224.html">打开演示周报</a>　·　<a href="docs/assets/readme/walkthrough.gif">原始动图</a>　·　<a href="docs/assets/readme/issue-19.png">静态全景</a></sub></p>
 
-### 按研究方向筛选，保留原文对照
+<a id="gallery"></a>
 
-左栏可切换研究方向，也可以只看「必读」。有译文的卡片会显示「翻译」按钮，展开后英文摘要仍然保留。标题、DOI 和原始出处都在卡片里，方便核对。
+## 🖼️ 网页周报图解
+
+[三栏全景](#layout) · [论文卡片](#cards) · [作者与补充发现](#authors) · [方法与引文](#trace) · [运行诊断](#diagnostics)
+
+<a id="layout"></a>
+
+### 先看整期，再挑论文
+
+桌面宽屏下，**左栏筛选、中间阅读、右栏导航**。两侧可以独立滚动。浏览长摘要时，不必回到页首就能换方向或跳到另一篇。下图来自[已发布的周报][sample]，点击全景或下方六张细节图可放大。
+
+[![网页周报全景：概览与方向筛选、论文卡片、本期目录](docs/assets/readme/issue-19.png)](docs/assets/readme/issue-19.png)
+
+<table>
+<tr>
+  <td width="33%" valign="top"><b>本期概览</b><br><br><a href="docs/assets/readme/gallery/overview.png"><img src="docs/assets/readme/gallery/overview.png" width="100%" alt="本期概览 · 先看推送与必读数，再看候选和去重规模。"></a><br><sub>先看推送与必读数，再看候选和去重规模。</sub></td>
+  <td width="33%" valign="top"><b>专栏与快速筛选</b><br><br><a href="docs/assets/readme/gallery/shortcuts.png"><img src="docs/assets/readme/gallery/shortcuts.png" width="100%" alt="专栏与快速筛选 · 直达对比表或引文区，也可以只看必读。"></a><br><sub>直达对比表或引文区，也可以只看必读。</sub></td>
+  <td width="33%" valign="top"><b>本期期刊</b><br><br><a href="docs/assets/readme/gallery/journals.png"><img src="docs/assets/readme/gallery/journals.png" width="100%" alt="本期期刊 · 看本期论文集中在哪些期刊。"></a><br><sub>看本期论文集中在哪些期刊。</sub></td>
+</tr>
+<tr>
+  <td width="33%" valign="top"><b>本期目录</b><br><br><a href="docs/assets/readme/gallery/contents.png"><img src="docs/assets/readme/gallery/contents.png" width="100%" alt="本期目录 · 色点对应方向，点击题名跳到正文卡片。"></a><br><sub>色点对应方向，点击题名跳到正文卡片。</sub></td>
+  <td width="33%" valign="top"><b>兴趣画像</b><br><br><a href="docs/assets/readme/gallery/profile.png"><img src="docs/assets/readme/gallery/profile.png" width="100%" alt="兴趣画像 · 条形长度反映库内积累，不是本期推荐分。"></a><br><sub>条形长度反映库内积累，不是本期推荐分。</sub></td>
+  <td width="33%" valign="top"><b>往期与订阅</b><br><br><a href="docs/assets/readme/gallery/archive.png"><img src="docs/assets/readme/gallery/archive.png" width="100%" alt="往期与订阅 · 按日期和篇数找回旧刊，或复制 RSS 链接。"></a><br><sub>按日期和篇数找回旧刊，或复制 RSS 链接。</sub></td>
+</tr>
+</table>
+
+<details>
+<summary><b>查看单栏阅读布局</b> · 期刊页眉和一张完整的论文卡片</summary>
+
+<p align="center"><a href="docs/assets/readme/gallery/narrow.png"><img src="docs/assets/readme/gallery/narrow.png" width="570" alt="824 像素宽的单栏阅读视图，从期刊页眉到论文反馈区"></a></p>
+
+</details>
+
+<a id="cards"></a>
+
+### 论文卡片：不展开摘要也能先做判断
+
+先看方向色标、题名和期刊，再看标签与一句话导读。标签帮助定位研究条件或方法，彩色底纹对应当前方向；需要引用时，请通过题名或 DOI 核对原文。
+
+![论文卡片上半部：方向色标、中英文题名、作者、期刊、标签和一句话导读](docs/assets/readme/gallery/paper.png)
+
+**筛选与翻译。** 左栏按方向筛选后，仍可打开「仅看必读」。有译文的卡片会显示「翻译」按钮，展开后英文摘要仍然保留。
 
 ![研究方向筛选和中英文摘要对照](docs/assets/readme/bilingual.png)
+
+**推荐依据与反馈。** 卡片下半部列出方法迁移前需要核对的问题、库内相近文献、相关度和引用数。蓝色栏的「在 Zotero 定位」指向生成该期画像的文库；「导入 Zotero」则用于下载当前论文的 RIS 记录。
+
+![方法迁移提示、库内相近文献、相关度和反馈选项](docs/assets/readme/evidence.png)
+
+<a id="authors"></a>
+
+### 追踪作者，也发现关注名单之外的工作
+
+「作者动向」把**已经关注的人**和**建议关注的人**分开。可以先看候选作者的代表作，再点「加入关注」打开预填的 Issue 草稿；系统不会擅自修改关注名单。
+
+<table>
+<tr>
+  <td width="31%" valign="top"><b>作者动向</b><br><br><a href="docs/assets/readme/gallery/authors.png"><img src="docs/assets/readme/gallery/authors.png" width="100%" alt="已关注作者在本期出现的次数"></a><br><br><a href="docs/assets/readme/gallery/suggestions.png"><img src="docs/assets/readme/gallery/suggestions.png" width="100%" alt="候选作者、样例论文及加入关注入口"></a></td>
+  <td width="69%" valign="top"><b>主榜之外的三个栏目</b><br><br><a href="docs/assets/readme/gallery/new-by-author.png"><img src="docs/assets/readme/gallery/new-by-author.png" width="100%" alt="重点作者新作按发表时间排列"></a><br><br><a href="docs/assets/readme/gallery/backfill.png"><img src="docs/assets/readme/gallery/backfill.png" width="100%" alt="从参考文献发现的早期研究"></a><br><br><a href="docs/assets/readme/gallery/explore.png"><img src="docs/assets/readme/gallery/explore.png" width="100%" alt="通过独立检索找到的跨方向方法"></a></td>
+</tr>
+</table>
+
+**重点作者新作**按发表日期排列；**经典文献补漏**沿参考文献回溯；**跨圈方法发现**不要求与种子论文有直接引文关系。后两栏可能包含早期研究，不能把它们都当作本周新发表的论文。
+
+<a id="trace"></a>
 
 ### 比较研究方法，追溯共同来源
 
@@ -68,6 +129,10 @@ ZotWatch 根据你的 Zotero 文库和订阅设置，每周检索公开学术数
 
 [![共同参考文献按时间排列，标注库内收录状态和引用它的新论文](docs/assets/readme/origins.png)][lineage]
 
+**新论文引用了我读过的哪些工作？** 「研究脉络」下半部分把参考文献与文库逐篇匹配。这里展示已收录的引用关系，和卡片里按相似度找到的近邻不同。
+
+![新作及其引用的库内论文，附 Zotero 定位入口](docs/assets/readme/gallery/lineage-links.png)
+
 ### 跨方向选文，批量导入 Zotero
 
 在论文卡片上勾选「选入 Zotero」。切换方向后，已选记录仍会保留。左栏可以导出**已勾选的论文**，也可以直接导出**本期全部必读**。
@@ -75,6 +140,31 @@ ZotWatch 根据你的 Zotero 文库和订阅设置，每周检索公开学术数
 ![选文复选框与两种 RIS 批量导出方式](docs/assets/readme/export-ris.png)
 
 下载后在 Zotero 桌面端选择 **文件 → 导入… → 文件**，打开 `.ris`。除题录外，有中文导读的论文还会附带笔记。网页勾选和下载不会直接改写本地文库。
+
+<a id="diagnostics"></a>
+
+## 🔎 运行诊断与版本提醒
+
+**某个作者或机构没有入选，是没检索到，还是没通过筛选？** 在网页底部展开「运行诊断」，对照候选命中和报告入选两列。前者统计检索到的匹配，后者才表示进入周报。两者都不能证明邮件已经送达。
+
+![实体追踪诊断中的学者、期刊和机构，含候选命中、报告入选和反馈](docs/assets/readme/gallery/entities.png)
+
+**版本更新单独提醒。** 已经读过的论文也可能出现更正、撤回或正式版本关联。提醒中保留原论文 DOI 和信息来源；日期是系统发现更新的时间。下图来自[一份含勘误通知的往期周报](https://lwz20210407.github.io/ZotWatch/report-20260919.html)。
+
+![勘误通知及其对应的原论文 DOI 和更新来源](docs/assets/readme/gallery/versions.png)
+
+<details>
+<summary><b>来源状态与 AMiner 对照区</b> · 查看哪些通道完整返回，哪些只有部分结果</summary>
+
+同一篇论文可能被多个通道找到，不能把各通道返回数直接相加。出现「部分返回」时，先检查来源状态和请求预算。
+
+![检索通道的完成状态、部分返回和各自的原始数量](docs/assets/readme/gallery/sources.png)
+
+AMiner 在 `shadow` 模式下把独有候选放进网页试验区。这里可以查看增量和反馈统计，不会把试验论文混入正式邮件。
+
+![AMiner 网页试验区展示独有候选、累计数据和反馈入口](docs/assets/readme/gallery/trial.png)
+
+</details>
 
 <a id="personalize"></a>
 
@@ -93,11 +183,7 @@ ZotWatch 根据你的 Zotero 文库和订阅设置，每周检索公开学术数
 例如，发现某类新论文始终没有出现时，先核对检索词和必选词组；如果论文已经进入候选集，但总排在后面，再看库内近邻、研究方向和优先级规则。
 
 <details>
-<summary><b>推荐理由和反馈如何影响下一期？</b></summary>
-
-卡片里的相近文献来自建画像时使用的文库。方法迁移提示来自方向配置，供读者判断是否值得精读。它不是对方法有效性的验证。
-
-![方法迁移提示、库内相近文献、相关度和反馈选项](docs/assets/readme/evidence.png)
+<summary><b>反馈如何影响下一期？</b></summary>
 
 网页按钮会打开公开的 GitHub Issue 草稿，需确认提交。工作流只接受配置指定用户的结构化反馈。整篇标为不相关会抑制它在主榜和重点作者新作中再次出现；只对某个方向不适用时，可以使用限定范围的反馈。[反馈与查询调度](docs/feedback-scheduling.md)
 
@@ -266,6 +352,7 @@ python -B tools/run_offline_tests.py
 
 </div>
 
+[sample]: https://lwz20210407.github.io/ZotWatch/report-20261224.html
 [weekly]: https://lwz20210407.github.io/ZotWatch/
 [archive]: https://lwz20210407.github.io/ZotWatch/archive.html
 [feed]: https://lwz20210407.github.io/ZotWatch/feed.xml
