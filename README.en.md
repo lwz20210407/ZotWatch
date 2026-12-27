@@ -64,8 +64,6 @@ Scan the shortlist in **email**, compare papers in the **web edition**, or subsc
 
 ## 03 🖼️ Web digest and interface
 
-[3.1 Layout](#layout) · [3.2 Cards](#cards) · [3.3 Authors](#authors)<br>[3.4 Methods](#trace) · [3.5 Citations](#lineage) · [3.6 Export](#export)
-
 <a id="layout"></a>
 
 ### 3.1 Layout and navigation
