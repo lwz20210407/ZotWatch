@@ -21,18 +21,22 @@
 
 **[📖 阅读最新周报][weekly] · [🗓 往期归档][archive] · [📡 订阅 RSS][feed] · [运行记录][runs]**
 
-[核心功能](#features) · [操作演示](#demo) · [网页图解](#gallery) · [定制订阅](#personalize) · [快速开始](#quick) · [自动部署](#deploy) · [常见问题](#faq)
+<a id="contents"></a>
+
+**📑 目录**
+
+[01 项目概述](#features) · [02 操作演示](#demo) · [03 网页图解](#gallery)<br>[04 文献推荐](#ranking) · [05 运行诊断](#diagnostics) · [06 定制订阅](#personalize)<br>[07 快速开始](#quick) · [08 自动部署](#deploy) · [09 常见问题](#faq)<br>[10 技术文档](#development) · [11 致谢与许可](#license)
 
 </div>
+
+<a id="features"></a>
+
+## 01 ✨ 项目概述与核心功能
 
 ZotWatch 根据你的 Zotero 文库和订阅设置，每周检索公开学术数据库，过滤已入库和已推送的论文。新作、重点作者动态和遗漏的经典文献汇成一份周报，通过邮件、网页和 RSS 交付。
 
 - **订阅公开版**：直接[在线阅读][weekly]，或把 `https://lwz20210407.github.io/ZotWatch/feed.xml` 加入 RSS 阅读器。无需账号，内容由本仓库的选题决定。
 - **搭建个人版**：先[本地预览](#quick)，再[配置自己的研究方向](#personalize)和[定时邮件](#deploy)。你的选题、文库与投递历史由自己的部署管理。
-
-<a id="features"></a>
-
-## ✨ 核心功能
 
 | 你想知道什么 | ZotWatch 如何帮你找到答案 |
 | :--- | :--- |
@@ -44,9 +48,11 @@ ZotWatch 根据你的 Zotero 文库和订阅设置，每周检索公开学术数
 | **怎么处理不相关的推荐？** | 查看相近的库内文献和匹配方向，标记已读、无用或值得参考。反馈可以针对单篇论文，也可以限定在某个研究方向。 |
 | **某个来源暂时不可用怎么办？** | 分来源记录检索进度，保留已取得的结果并标出覆盖缺口。定时投递按周去重，网页部署单独重试。 |
 
+<p align="right"><a href="#contents">↑ 返回目录</a></p>
+
 <a id="demo"></a>
 
-## 🎬 从发现新论文到导入 Zotero
+## 02 🎬 全流程操作演示
 
 **邮件用来速览，网页用来研读，RSS 用来订阅。** 在邮件里先看必读标题和简短导读；打开网页，按方向筛选、对照摘要、追溯引文。选好的论文可以一次导回 Zotero。
 
@@ -54,15 +60,17 @@ ZotWatch 根据你的 Zotero 文库和订阅设置，每周检索公开学术数
 
 <p align="center">33 秒操作演示 · <a href="https://lwz20210407.github.io/ZotWatch/report-20261224.html">打开演示周报</a> · <a href="docs/assets/readme/walkthrough.gif">原始动图</a> · <a href="docs/assets/readme/issue-19.png">静态全景</a></p>
 
+<p align="right"><a href="#contents">↑ 返回目录</a></p>
+
 <a id="gallery"></a>
 
-## 🖼️ 网页周报图解
+## 03 🖼️ 网页周报与界面设计
 
-[三栏全景](#layout) · [论文卡片](#cards) · [作者与补充发现](#authors) · [方法与引文](#trace) · [运行诊断](#diagnostics)
+[3.1 阅读导航](#layout) · [3.2 论文卡片](#cards) · [3.3 作者追踪](#authors)<br>[3.4 方法对比](#trace) · [3.5 引文溯源](#lineage) · [3.6 文献导入](#export)
 
 <a id="layout"></a>
 
-### 先看整期，再挑论文
+### 3.1 三栏布局与阅读导航
 
 桌面宽屏下，**左栏筛选、中间阅读、右栏导航**。两侧可以独立滚动。浏览长摘要时，不必回到页首就能换方向或跳到另一篇。下图来自[已发布的周报][sample]，点击全景或下方六张细节图可放大。
 
@@ -90,7 +98,7 @@ ZotWatch 根据你的 Zotero 文库和订阅设置，每周检索公开学术数
 
 <a id="cards"></a>
 
-### 论文卡片：不展开摘要也能先做判断
+### 3.2 论文卡片与双语摘要
 
 先看方向色标、题名和期刊，再看标签与一句话导读。标签帮助定位研究条件或方法，彩色底纹对应当前方向；需要引用时，请通过题名或 DOI 核对原文。
 
@@ -106,7 +114,7 @@ ZotWatch 根据你的 Zotero 文库和订阅设置，每周检索公开学术数
 
 <a id="authors"></a>
 
-### 追踪作者，也发现关注名单之外的工作
+### 3.3 作者追踪与学术动态
 
 「作者动向」把**已经关注的人**和**建议关注的人**分开。可以先看候选作者的代表作，再点「加入关注」打开预填的 Issue 草稿；系统不会擅自修改关注名单。
 
@@ -121,11 +129,15 @@ ZotWatch 根据你的 Zotero 文库和订阅设置，每周检索公开学术数
 
 <a id="trace"></a>
 
-### 比较研究方法，追溯共同来源
+### 3.4 研究方法横向对比
 
 **方法对比**把不同论文使用的数据、试验条件、模型与验证方法放在同一张表里，并标注依据是摘要还是开放获取全文。表格适合筛读，正式引用前应核对原文。
 
 [![方法对比表按栏目并排展示研究条件、方法和验证依据](docs/assets/readme/comparison.png)][methods]
+
+<a id="lineage"></a>
+
+### 3.5 引文网络与文献溯源
 
 **研究脉络**从一批新论文反查共同引用的来源。点击编号可以回到引用它的新作，库内已有的条目则可在对应的 Zotero 文库中定位。来源没有收录参考文献表时，这部分关系可能缺失。
 
@@ -135,7 +147,9 @@ ZotWatch 根据你的 Zotero 文库和订阅设置，每周检索公开学术数
 
 ![新作及其引用的库内论文，附 Zotero 定位入口](docs/assets/readme/gallery/lineage-links.png)
 
-### 跨方向选文，批量导入 Zotero
+<a id="export"></a>
+
+### 3.6 Zotero 导入与文献管理
 
 在论文卡片上勾选「选入 Zotero」。切换方向后，已选记录仍会保留。左栏可以导出**已勾选的论文**，也可以直接导出**本期全部必读**。
 
@@ -143,17 +157,49 @@ ZotWatch 根据你的 Zotero 文库和订阅设置，每周检索公开学术数
 
 下载后在 Zotero 桌面端选择 **文件 → 导入… → 文件**，打开 `.ris`。除题录外，有中文导读的论文还会附带笔记。网页勾选和下载不会直接改写本地文库。
 
+<p align="right"><a href="#contents">↑ 返回目录</a></p>
+
+<a id="ranking"></a>
+
+## 04 🔍 文献发现与智能推荐
+
+### 4.1 从文库到候选论文
+
+ZotWatch 用 Zotero 条目的题名和摘要建立文库索引，再按研究方向计算代表向量。每轮检索同时从主题、期刊、重点作者和引文关系寻找候选，按来源预算轮换查询。主题筛选会检查词组与排除条件，去重时再比对库内条目、同批论文和推送历史。
+
+### 4.2 从候选论文到阅读顺序
+
+一篇论文可能与整个文库不太相似，却紧贴你最近关注的某个研究方向。为此，排序会同时考虑两类信号：
+
+| 信号 | 回答的问题 |
+| :--- | :--- |
+| 文库近邻 | 这篇论文和你收藏过的哪些工作相似？ |
+| 方向相似度 | 它最接近你配置的哪个研究问题？ |
+
+有方向画像时，默认语义分由 **40% 文库近邻分 + 60% 方向相似度** 组合而成。这是语义分内部的比例，不是最终分数。系统还会结合时效、引用和期刊信号，应用研究优先级与反馈，再为不同方向保留阅读名额。
+
+[评分规则](docs/scoring-model.md) · [排序实现](src/score_rank.py) · [多样性选篇](src/problem_ranking.py)
+
+<details>
+<summary><b>为什么周报篇数可能超过主榜上限？</b></summary>
+
+`--top` 只控制近期主榜。重点作者新作、经典补漏和跨方向的方法发现单独选篇，之后合并去重。被关注的作者不会因此自动获得更高的主榜分数。
+
+AMiner 默认是 `shadow` 模式。配置凭据后可在网页独立比较新增候选，不直接把它们混进主榜和邮件。[接入说明](docs/aminer-integration.md)
+
+</details>
+
+<p align="right"><a href="#contents">↑ 返回目录</a></p>
+
 <a id="diagnostics"></a>
 
-## 🔎 运行诊断与版本提醒
+## 05 📊 运行诊断与版本监测
+
+### 5.1 追踪对象与入选情况
 
 **某个作者或机构没有入选，是没检索到，还是没通过筛选？** 在网页底部展开「运行诊断」，对照候选命中和报告入选两列。前者统计检索到的匹配，后者才表示进入周报。两者都不能证明邮件已经送达。
 
 ![实体追踪诊断中的学者、期刊和机构，含候选命中、报告入选和反馈](docs/assets/readme/gallery/entities.png)
-
-**版本更新单独提醒。** 已经读过的论文也可能出现更正、撤回或正式版本关联。提醒中保留原论文 DOI 和信息来源；日期是系统发现更新的时间。下图来自[一份含勘误通知的往期周报](https://lwz20210407.github.io/ZotWatch/report-20260919.html)。
-
-![勘误通知及其对应的原论文 DOI 和更新来源](docs/assets/readme/gallery/versions.png)
 
 <details>
 <summary><b>来源状态与 AMiner 对照区</b> · 查看哪些通道完整返回，哪些只有部分结果</summary>
@@ -168,9 +214,17 @@ AMiner 在 `shadow` 模式下把独有候选放进网页试验区。这里可以
 
 </details>
 
+### 5.2 论文版本与更正提醒
+
+**版本更新单独提醒。** 已经读过的论文也可能出现更正、撤回或正式版本关联。提醒中保留原论文 DOI 和信息来源；日期是系统发现更新的时间。下图来自[一份含勘误通知的往期周报](https://lwz20210407.github.io/ZotWatch/report-20260919.html)。
+
+![勘误通知及其对应的原论文 DOI 和更新来源](docs/assets/readme/gallery/versions.png)
+
+<p align="right"><a href="#contents">↑ 返回目录</a></p>
+
 <a id="personalize"></a>
 
-## 🎯 换成自己的研究方向
+## 06 🎯 个性化研究方向配置
 
 **文库决定哪些论文与你读过的工作相近，订阅配置决定系统去哪里找、先筛掉什么。** 只替换 Zotero 文库，旧的主题限制仍会生效。本仓库附带的是材料力学方向的示例配置，截图也来自这套配置。迁移到其他领域时，建议按以下顺序调整。
 
@@ -191,20 +245,13 @@ AMiner 在 `shadow` 模式下把独有候选放进网页试验区。这里可以
 
 </details>
 
-<details>
-<summary><b>为什么周报篇数可能超过主榜上限？</b></summary>
-
-`--top` 只控制近期主榜。重点作者新作、经典补漏和跨方向的方法发现单独选篇，之后合并去重。被关注的作者不会因此自动获得更高的主榜分数。
-
-AMiner 默认是 `shadow` 模式。配置凭据后可在网页独立比较新增候选，不直接把它们混进主榜和邮件。[接入说明](docs/aminer-integration.md)
-
-</details>
+<p align="right"><a href="#contents">↑ 返回目录</a></p>
 
 <a id="quick"></a>
 
-## 🚀 快速开始
+## 07 🚀 快速开始
 
-### 先看版式，不用连接 Zotero
+### 7.1 使用样例预览网页和邮件
 
 使用 Python 3.11，在独立环境中运行。新克隆且未配置密钥时，下面的预览使用内置样例，不发邮件。
 
@@ -223,7 +270,7 @@ python tools/preview_report.py --open
   本地样例邮件（节选），未调用翻译服务。这里的期号和篇目是演示数据。
 </p>
 
-### 再用自己的文库跑一期
+### 7.2 用自己的文库生成周报
 
 1. 把 [config/zotero.yaml](config/zotero.yaml) 的 `local.data_dir` 改为**包含** `zotero.sqlite` 的目录。检查或清空示例库专用的集合键和排除 DOI。
 2. 在项目根目录的 `.env` 中设置 `EMBEDDING_API_KEY`，建议一并设置 `OPENALEX_API_KEY`。默认使用硅基流动的 `Qwen/Qwen3-Embedding-8B`（1,024 维）。首次编码和后续检索可能产生费用。
@@ -245,17 +292,19 @@ python -m src.cli notify --dry-run
 
 `--prebuilt-profile` 让检索沿用刚生成的本地画像，`--defer-history` 只暂存本期记录。预览后不要执行 `commit-history`。如果只使用 Zotero 云端同步条目，可改用 `python -m src.cli profile --full`，并提供 `ZOTERO_USER_ID` 和 `ZOTERO_API_KEY`。
 
+<p align="right"><a href="#contents">↑ 返回目录</a></p>
+
 <a id="deploy"></a>
 
-## 📬 部署自己的周报
+## 08 📬 自动化部署与定时推送
 
 在自己的 GitHub 仓库中完成[订阅配置](#personalize)，确认预览符合预期后再启用定时运行。自动化使用 GitHub Actions，不需要常驻服务器。
 
-### 1. 初始化独立的投递历史
+### 8.1 初始化独立的投递历史
 
 新副本会继承示例报告、翻译缓存和投递记录。**仅在首次初始化自己的副本时**，用 `{"version":1,"sent":{}}` 初始化 `data/watch-state/state.json`，用 `{}` 初始化同目录的 `scheduled-deliveries.json`，并检查 `reports/`、`data/zh-cache.json` 与 `data/watch-state/aminer-shadow/` 中哪些内容要保留。正在投递的仓库不要重置历史。
 
-### 2. 交给 GitHub Actions
+### 8.2 交给 GitHub Actions
 
 在自己的仓库把 Pages 的发布源设为 **GitHub Actions**，确保工作流有权写入投递记录、创建发送占位标签并部署 Pages。在 **Settings → Secrets and variables → Actions** 中配置仓库 Secrets：
 
@@ -284,7 +333,7 @@ gh release create profile-latest data/profile-bundle.tar.gz --draft --title "Zot
 > [!IMPORTANT]
 > 本地建画像不等于数据全程留在本地。默认远程编码会发送题名、摘要等文本。网页「方法对比」还会尝试从开放获取 PDF 提取片段交给模型，无可用全文时退回摘要；不需要时把 `method_comparison` 设为 `false`。中文化另由 [translation.yaml](config/translation.yaml) 控制。不要公开画像包或提交 `.env`。报告、库内相近论文、反馈 Issue、缓存和运行产物都可能暴露阅读偏好，启用前请检查可见范围。
 
-### 3. 先演练，再订阅
+### 8.3 先演练，再订阅
 
 打开 **Actions → Weekly Watch & RSS → Run workflow**，选择 `main`。首次请勾选 `dry_run`，完成后在运行页下载 `watch-state-v1`，检查 `reports/` 中的网页和邮件预览。
 
@@ -296,9 +345,11 @@ gh release create profile-latest data/profile-bundle.tar.gz --draft --title "Zot
 
 每周计划由 [Weekly Watch & RSS](.github/workflows/daily_watch.yml) 定义。可选的外部定时器也应使用 `trigger=scheduled`，与 GitHub 定时任务共用周去重检查。外部定时器和本机画像刷新任务不会随仓库复制。[定时器配置与故障恢复](docs/precise-schedule.md)
 
+<p align="right"><a href="#contents">↑ 返回目录</a></p>
+
 <a id="faq"></a>
 
-## 💡 常见问题
+## 09 💡 常见问题
 
 **今天没收到邮件，能直接重跑吗？**
 
@@ -325,7 +376,11 @@ gh release create profile-latest data/profile-bundle.tar.gz --draft --title "Zot
 
 </details>
 
-## 🗂️ 开发与延伸阅读
+<p align="right"><a href="#contents">↑ 返回目录</a></p>
+
+<a id="development"></a>
+
+## 10 🛠️ 开发与技术文档
 
 | 任务 | 文档与代码 |
 | :--- | :--- |
@@ -342,7 +397,11 @@ python -m src.check_config
 python -B tools/run_offline_tests.py
 ```
 
-## 🙌 来源与许可
+<p align="right"><a href="#contents">↑ 返回目录</a></p>
+
+<a id="license"></a>
+
+## 11 🙌 致谢与开源许可
 
 本项目基于 [Yorks0n/ZotWatch](https://github.com/Yorks0n/ZotWatch) 的 Zotero 画像与文献推荐工作，进一步面向每周订阅，加入本地画像、研究方向排序、方法对比、引文追溯及投递保护。感谢上游作者。
 
@@ -353,6 +412,8 @@ python -B tools/run_offline_tests.py
 **[最新周报][weekly] · [往期周报][archive] · [订阅 RSS][feed] · [返回顶部 ↑](#top)**
 
 </div>
+
+<p align="right"><a href="#contents">↑ 返回目录</a></p>
 
 </div>
 

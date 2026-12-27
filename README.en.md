@@ -19,18 +19,22 @@
 
 **[Latest issue][weekly] · [Archive][archive] · [Subscribe via RSS][feed] · [Workflow runs][runs]**
 
-[Features](#features) · [Walkthrough](#demo) · [Web gallery](#gallery) · [Personalize](#personalize) · [Quick start](#quick) · [Deploy](#deploy) · [FAQ](#faq)
+<a id="contents"></a>
+
+**📑 Contents**
+
+[01 Overview](#features) · [02 Demo](#demo) · [03 Web UI](#gallery)<br>[04 Discovery](#ranking) · [05 Diagnostics](#diagnostics) · [06 Topics](#personalize)<br>[07 Quick start](#quick) · [08 Deploy](#deploy) · [09 FAQ](#faq)<br>[10 Docs](#development) · [11 License](#license)
 
 </div>
+
+<a id="features"></a>
+
+## 01 ✨ Overview and core features
 
 ZotWatch is a self-hosted literature monitor. It searches scholarly databases on a schedule, compares new papers with the work you have saved in Zotero, and filters out library items and past recommendations. Each issue combines new research, updates from watched authors and older work you may have missed.
 
 - **Read the public edition:** [Open the latest issue][weekly] or add `https://lwz20210407.github.io/ZotWatch/feed.xml` to your RSS reader. No account is required. You will follow this repository’s topics.
 - **Build a personal edition:** [Preview locally](#quick), [define your interests](#personalize) and [schedule delivery](#deploy). Your own deployment manages your profile, feedback and delivery history.
-
-<a id="features"></a>
-
-## ✨ Features
 
 | Research question | How ZotWatch helps |
 | :--- | :--- |
@@ -42,9 +46,11 @@ ZotWatch is a self-hosted literature monitor. It searches scholarly databases on
 | How do I refine the results? | Inspect the closest library match, mark papers as read or irrelevant, and give feedback on a paper as a whole or within a specific topic. |
 | What if a source is unavailable? | Track progress by source, retain partial results and flag gaps in coverage. Scheduled deliveries are deduplicated by week. Page deployment retries separately. |
 
+<p align="right"><a href="#contents">↑ Back to contents</a></p>
+
 <a id="demo"></a>
 
-## 🎬 From discovery to Zotero
+## 02 🎬 End-to-end walkthrough
 
 Scan the shortlist in **email**, compare papers in the **web edition**, or subscribe via **RSS**. The web edition lets you filter, inspect citations and export selected papers without opening a separate search for each one.
 
@@ -52,15 +58,17 @@ Scan the shortlist in **email**, compare papers in the **web edition**, or subsc
 
 <p align="center">33-second walkthrough · <a href="https://lwz20210407.github.io/ZotWatch/report-20261224.html">Try the demo issue</a> · <a href="docs/assets/readme/walkthrough.gif">Full-size GIF</a> · <a href="docs/assets/readme/issue-19.png">Static overview</a></p>
 
+<p align="right"><a href="#contents">↑ Back to contents</a></p>
+
 <a id="gallery"></a>
 
-## 🖼️ Inside the web digest
+## 03 🖼️ Web digest and interface
 
-[Layout](#layout) · [Paper cards](#cards) · [Authors and discovery](#authors) · [Methods and citations](#trace) · [Diagnostics](#diagnostics)
+[3.1 Layout](#layout) · [3.2 Cards](#cards) · [3.3 Authors](#authors)<br>[3.4 Methods](#trace) · [3.5 Citations](#lineage) · [3.6 Export](#export)
 
 <a id="layout"></a>
 
-### Scan the issue before choosing what to read
+### 3.1 Layout and navigation
 
 On a wide screen, **filter on the left, read in the center and navigate on the right**. Each sidebar scrolls independently, so you can change topics or jump to a paper without returning to the top. These screenshots come from a [published issue][sample]. Click the overview or any of the six panels below for a closer look.
 
@@ -88,7 +96,7 @@ On a wide screen, **filter on the left, read in the center and navigate on the r
 
 <a id="cards"></a>
 
-### Read a paper card at a glance
+### 3.2 Paper cards and bilingual abstracts
 
 The topic color, title, venue, method tags and one-line summary help you decide whether to open the abstract. Follow the title or DOI to verify the source before citing it.
 
@@ -104,7 +112,7 @@ The topic color, title, venue, method tags and one-line summary help you decide 
 
 <a id="authors"></a>
 
-### Follow authors and find work beyond your watchlist
+### 3.3 Author tracking and research updates
 
 The author panel separates **people already on your list** from **suggested authors**. Check the sample titles before requesting a new watch. The link opens a prefilled issue rather than changing your watchlist automatically.
 
@@ -119,11 +127,15 @@ The author panel separates **people already on your list** from **suggested auth
 
 <a id="trace"></a>
 
-### Compare methods and trace shared references
+### 3.4 Comparing research methods
 
 The **method comparison** groups study conditions, modeling choices and validation evidence into columns. Each row identifies whether the source was an abstract or open-access full text. Check the paper before citing extracted details.
 
 [![Methods and evidence sources in a comparison table](docs/assets/readme/comparison.png)][methods]
+
+<a id="lineage"></a>
+
+### 3.5 Citation networks and shared references
 
 **Shared references** connect new work to earlier sources. Follow a numbered link back to a citing paper or locate an existing reference in the Zotero library used to generate the issue. Missing reference lists can leave gaps.
 
@@ -133,23 +145,57 @@ The **method comparison** groups study conditions, modeling choices and validati
 
 ![A new paper linked to references already in the library](docs/assets/readme/gallery/lineage-links.png)
 
-### Collect papers across topics
+<a id="export"></a>
+
+### 3.6 RIS export and Zotero import
 
 Checked papers stay selected when you switch topics. Export just the selection or all must-reads, then choose **File → Import… → File** in Zotero Desktop. The RIS file includes bibliographic data and Chinese reading notes where available. Downloading it does not modify the library.
 
 ![Selection and bulk RIS export controls](docs/assets/readme/export-ris.png)
 
+<p align="right"><a href="#contents">↑ Back to contents</a></p>
+
+<a id="ranking"></a>
+
+## 04 🔍 Paper discovery and ranking
+
+### 4.1 From library to candidates
+
+ZotWatch indexes titles and abstracts from Zotero and builds a representative vector for each research topic. It looks for candidates by topic, journal, author and citation links, rotating queries within each source’s budget. Topic filters check required phrases and exclusions. Deduplication checks the library, the current batch and delivery history.
+
+### 4.2 From candidates to a reading list
+
+A paper can be unlike most of your library yet closely match one of your research questions. The ranker considers two signals:
+
+| Signal | Question |
+| :--- | :--- |
+| Library neighbors | Which papers in your collection resemble this one? |
+| Topic similarity | Which of your research questions is the closest match? |
+
+With topic profiles available, the semantic score blends **40% library similarity and 60% topic similarity**. These percentages describe the semantic component, not the final score. The ranker also considers recency, citations and venue signals, applies priorities and feedback, then allocates space across topics.
+
+[Scoring model](docs/scoring-model.md) · [Ranker](src/score_rank.py) · [Topic diversity](src/problem_ranking.py)
+
+<details>
+<summary><b>Why can an issue exceed the requested number of papers?</b></summary>
+
+`--top` caps the main recent-paper list. Watched authors, older references and cross-topic discoveries are merged separately and deduplicated. Being a watched author does not boost the main score.
+
+AMiner defaults to a separate shadow comparison. With credentials configured, its additional candidates can be reviewed on the web without adding them to the main list or email. [Integration guide](docs/aminer-integration.md)
+
+</details>
+
+<p align="right"><a href="#contents">↑ Back to contents</a></p>
+
 <a id="diagnostics"></a>
 
-## 🔎 Diagnostics and publication updates
+## 05 📊 Diagnostics and version tracking
+
+### 5.1 Tracked entities and selections
 
 **Was an author missing from the search or from the shortlist?** Expand the diagnostics at the bottom of the report. Compare matches in the candidate pool with selections in the report. Neither count confirms email delivery.
 
 ![Tracked authors, journals and institutions with matches, selections and feedback](docs/assets/readme/gallery/entities.png)
-
-**Publication updates have a separate section.** Even a previously read paper can receive a correction, withdrawal or formal publication link. Notices identify the original DOI and metadata source. Dates reflect detection, not necessarily publication. This example comes from an [earlier issue](https://lwz20210407.github.io/ZotWatch/report-20260919.html).
-
-![Correction notice with original DOI and metadata source](docs/assets/readme/gallery/versions.png)
 
 <details>
 <summary><b>Source health and AMiner comparison</b> · Check which searches returned partial results</summary>
@@ -164,9 +210,17 @@ In `shadow` mode, AMiner-only results appear in a web-only comparison with feedb
 
 </details>
 
+### 5.2 Publication updates and corrections
+
+**Publication updates have a separate section.** Even a previously read paper can receive a correction, withdrawal or formal publication link. Notices identify the original DOI and metadata source. Dates reflect detection, not necessarily publication. This example comes from an [earlier issue](https://lwz20210407.github.io/ZotWatch/report-20260919.html).
+
+![Correction notice with original DOI and metadata source](docs/assets/readme/gallery/versions.png)
+
+<p align="right"><a href="#contents">↑ Back to contents</a></p>
+
 <a id="personalize"></a>
 
-## 🎯 Adapt the monitor to your field
+## 06 🎯 Personalizing your research topics
 
 Your library supplies examples of relevant work. The configuration determines what gets retrieved and which papers reach the ranking stage. The bundled settings and screenshots illustrate a materials mechanics deployment. **Replacing the library alone will not remove its subject filters.**
 
@@ -185,18 +239,13 @@ Feedback links open public GitHub issue drafts. Only submitted, structured feedb
 
 </details>
 
-<details>
-<summary><b>Why can an issue exceed the requested number of papers?</b></summary>
-
-`--top` caps the main recent-paper list. Watched authors, older references and cross-topic discoveries are merged separately and deduplicated. Being a watched author does not boost the main score.
-
-AMiner defaults to a separate shadow comparison. With credentials configured, its additional candidates can be reviewed on the web without adding them to the main list or email. [Integration guide](docs/aminer-integration.md)
-
-</details>
+<p align="right"><a href="#contents">↑ Back to contents</a></p>
 
 <a id="quick"></a>
 
-## 🚀 Run locally
+## 07 🚀 Quick start
+
+### 7.1 Preview the web digest and email
 
 In an isolated Python 3.11 environment:
 
@@ -215,6 +264,8 @@ The fixture preview writes `reports/preview/preview-web.html` and `preview-mail.
   Sample email without translation credentials. The issue number and papers are fixture data.
 </p>
 
+### 7.2 Generate a digest from your library
+
 To use your library, set `local.data_dir` in [zotero.yaml](config/zotero.yaml) to the directory containing `zotero.sqlite`. Review collection keys and exclusions. Put `EMBEDDING_API_KEY` in an untracked `.env` and preferably set `OPENALEX_API_KEY`. Run in a separate working copy: generated files may replace same-day output.
 
 ```bash
@@ -226,14 +277,19 @@ python -m src.cli notify --dry-run
 
 Inspect `reports/report-YYYYMMDD.html`, `reports/feed.xml` and `reports/email-preview.eml`. The last command does not send email. Leave the staged history uncommitted for previews.
 
+<p align="right"><a href="#contents">↑ Back to contents</a></p>
+
 <a id="deploy"></a>
 
-## 📬 Deploy your own weekly digest
+## 08 📬 Deployment and scheduled delivery
 
-1. In **your own copy**, adapt the research topics, tracked entities, author IDs, seed papers, scoring rules and the `feedback_owner` / `feedback_repository` settings. Initialize a new copy’s [paper history](data/watch-state/state.json) to `{"version":1,"sent":{}}` and [weekly ledger](data/watch-state/scheduled-deliveries.json) to `{}`. Review inherited reports and caches before publishing. Never reset a live deployment this way.
-2. Enable GitHub Actions and set the Pages source to **GitHub Actions**. Allow the workflow to write delivery history and reservation tags. Set repository secrets as below.
-3. Upload `data/profile-bundle.tar.gz` as an asset of a **draft** release tagged `profile-latest`. Keep it unpublished. Alternatively, provide the Zotero API credentials for synced items. If the download fails, the workflow attempts the API path. The Windows [refresh script](tools/refresh_profile.ps1) targets this repository explicitly: change `--repo` before using it.
-4. In **Actions → Weekly Watch & RSS → Run workflow**, select `main` and **check `dry_run`**. Inspect the `watch-state-v1` artifact. This uses real API calls but skips email, Pages deployment and delivery accounting.
+### 8.1 Initialize a separate delivery history
+
+In **your own copy**, adapt the research topics, tracked entities, author IDs, seed papers, scoring rules and the `feedback_owner` / `feedback_repository` settings. Initialize a new copy’s [paper history](data/watch-state/state.json) to `{"version":1,"sent":{}}` and [weekly ledger](data/watch-state/scheduled-deliveries.json) to `{}`. Review inherited reports and caches before publishing. Never reset a live deployment this way.
+
+### 8.2 Configure GitHub Actions
+
+Enable GitHub Actions and set the Pages source to **GitHub Actions**. Allow the workflow to write delivery history and reservation tags. Set repository secrets as below.
 
 | Secret | Purpose |
 | :--- | :--- |
@@ -242,20 +298,32 @@ Inspect `reports/report-YYYYMMDD.html`, `reports/feed.xml` and `reports/email-pr
 | `EMAIL_TO`, `SMTP_HOST`, `SMTP_USERNAME`, `SMTP_PASSWORD` | Real delivery; `SMTP_PORT` defaults to 587 and `SMTP_FROM` to the username |
 | `OPENALEX_API_KEY`, `OPENALEX_MAILTO`, `CROSSREF_MAILTO`, `AMINER_API_KEY`, `HC_PING_URL` | Source credentials, contact addresses and optional heartbeat |
 
+Upload `data/profile-bundle.tar.gz` as an asset of a **draft** release tagged `profile-latest`. Keep it unpublished. Alternatively, provide the Zotero API credentials for synced items. If the download fails, the workflow attempts the API path. The Windows [refresh script](tools/refresh_profile.ps1) targets this repository explicitly: change `--repo` before using it.
+
+**Privacy and cost.** The default remote encoder receives paper text and may incur charges. Ranking relies on metadata. The web-only comparison can also send excerpts of open-access PDFs to a model; disable `method_comparison` in [research.yaml](config/research.yaml) to skip it. Review [translation settings](config/translation.yaml), reports, artifacts, feedback and caches before sharing. Never publish the profile bundle or commit credentials.
+
+### 8.3 Test before scheduling delivery
+
+In **Actions → Weekly Watch & RSS → Run workflow**, select `main` and **check `dry_run`**. Inspect the `watch-state-v1` artifact. This uses real API calls but skips email, Pages deployment and delivery accounting.
+
 > [!WARNING]
 > Use `trigger=scheduled` with `dry_run=false` for a real weekly delivery or retry. The manual dispatch default, `trigger=manual`, **bypasses weekly deduplication**. If SMTP acceptance is uncertain, check the mailbox and provider logs before retrying.
 
 The [weekly workflow](.github/workflows/daily_watch.yml) checks the Beijing ISO week and reserves delivery before SMTP submission. External schedulers must pass `trigger=scheduled` to share this protection. Email precedes Pages deployment. External schedules and local refresh tasks do not transfer with a fork. [Scheduling notes](docs/precise-schedule.md)
 
-**Privacy and cost.** The default remote encoder receives paper text and may incur charges. Ranking relies on metadata. The web-only comparison can also send excerpts of open-access PDFs to a model; disable `method_comparison` in [research.yaml](config/research.yaml) to skip it. Review [translation settings](config/translation.yaml), reports, artifacts, feedback and caches before sharing. Never publish the profile bundle or commit credentials.
+<p align="right"><a href="#contents">↑ Back to contents</a></p>
 
 <a id="faq"></a>
 
-## 💡 FAQ
+## 09 💡 Frequently asked questions
 
 **Can I retry a missed delivery?**
 
-Check [workflow runs][runs], the [weekly ledger](data/watch-state/scheduled-deliveries.json) and the `zotwatch-mail-YYYY-Www` tag. A reservation alone does not prove delivery. If the email arrived but the website is stale, check the Pages deployment instead of resending the digest.
+Check [workflow runs][runs], the [weekly ledger](data/watch-state/scheduled-deliveries.json) and the `zotwatch-mail-YYYY-Www` tag. A reservation alone does not prove delivery.
+
+**The email arrived but the website is stale. What should I do?**
+
+Check the Pages deployment instead of resending the digest. Email delivery and website publication are separate steps.
 
 **When should I refresh my library profile?**
 
@@ -274,13 +342,32 @@ Diagnostics count a paper under every matching topic. The sidebar counts each ca
 
 </details>
 
-## 🛠 Development and license
+<p align="right"><a href="#contents">↑ Back to contents</a></p>
+
+<a id="development"></a>
+
+## 10 🛠️ Development and documentation
+
+| Task | Guides and code |
+| :--- | :--- |
+| Discovery | [Topics](docs/topic-monitoring.md) · [Authors](docs/author-tracking.md) · [Citations](docs/citation-discovery.md) |
+| Reliability | [Recovery](docs/ranking-resilience.md) · [Request budget](src/network_budget.py) · [Delivery guard](src/weekly_delivery.py) |
+| Presentation | [Web](src/report_html.py) · [Email](src/digest_email.py) · [RSS](src/rss_writer.py) |
+| Optional research tools | [AMiner](docs/aminer-integration.md) · [Research workflow](docs/research-workflow.md) · [Evidence dossiers](docs/research-dossiers.md) |
 
 Run `python -m src.check_config` and `python -B tools/run_offline_tests.py` before proposing changes. [Feedback regression examples](tests/test_feedback_1224.py) cover both the main list and watched authors.
+
+<p align="right"><a href="#contents">↑ Back to contents</a></p>
+
+<a id="license"></a>
+
+## 11 🙌 Acknowledgments and license
 
 Based on [Yorks0n/ZotWatch](https://github.com/Yorks0n/ZotWatch). Code is available under the [MIT License](LICENSE). Third-party papers and metadata remain subject to their respective terms.
 
 [Back to top ↑](#top)
+
+<p align="right"><a href="#contents">↑ Back to contents</a></p>
 
 [sample]: https://lwz20210407.github.io/ZotWatch/report-20261224.html
 [weekly]: https://lwz20210407.github.io/ZotWatch/
