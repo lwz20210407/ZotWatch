@@ -35,15 +35,31 @@
 
 [Paper 01 in issue 19][card] asks how processing affects ductile fracture in laser powder bed-fused Ti–6Al–4V. For someone calibrating a modified Mohr–Coulomb model, a key question is **which experiments were held out for validation**.
 
+### Filter by topic and read the abstract
+
+Select “增材 TC4 缺陷与力学响应” in the sidebar to narrow 32 papers to four. Click “翻译” under paper 01 to show the Chinese translation alongside the original. Use “显示更多” to expand the English abstract.
+
+[![Four papers match the LPBF titanium topic. The English abstract remains visible above the Chinese translation.](docs/assets/readme/bilingual.png)][card]
+
+### Compare calibration and validation specimens
+
 The [comparison table][methods] separates smooth-bar, 3 mm notch and compression tests used for calibration from the 12 mm notch geometry used for validation. This row is based on the abstract. Use the [paper](https://doi.org/10.1016/j.rineng.2026.114805) to check specimen geometry, stress paths and parameter values before reusing them.
 
 [![Method comparison with separate columns for calibration and validation](docs/assets/readme/comparison.png)][methods]
 
-Follow [shared references][lineage] to see which papers cite the same source. The links lead back to the numbered cards. Select papers to export a batch of RIS records for Zotero.
+### Trace shared references
+
+Follow [shared references][lineage] to see which papers cite the same source. The links lead back to the numbered cards.
 
 [![Common references in chronological order, with citing paper numbers and library matches](docs/assets/readme/origins.png)][lineage]
 
-**Import the two papers from the demo.** Select paper 01, restore the “All” filter, then follow **#10** beside the 1952 reference and select that paper too. Export the two selected records from the sidebar. In Zotero Desktop, use **File → Import… → File** and choose the downloaded `.ris`. The final frame previews the records parsed by Zotero’s RIS translator. Downloading the file does not write to your library.
+### Import the two papers from the demo
+
+Select paper 01, restore the “All” filter, then follow **#10** beside the 1952 reference and select that paper too. The upper export button saves the two checked papers. The lower one saves all four must-reads instead.
+
+[![Paper 10 selected, with separate sidebar buttons for the two checked papers and all four must-reads](docs/assets/readme/export-ris.png)](https://lwz20210407.github.io/ZotWatch/report-20261224.html#p10)
+
+In Zotero Desktop, use **File → Import… → File** and choose the downloaded `.ris`. The final frame previews the records parsed by Zotero’s RIS translator. Downloading the file does not write to your library.
 
 ## 🎯 What gets recommended?
 
@@ -57,6 +73,12 @@ The example configuration follows **LPBF/SLM Ti–6Al–4V**, from experiments t
 | Additional sections | Merge watched authors, classic references and older method discoveries without counting the same work twice. | [Authors](config/authors.yaml) · [Citations](config/citations.yaml) |
 
 The main list has up to 20 papers. Other sections explain why the issue can be longer. Semantic relevance accounts for 68% of the base score. When facet profiles exist, it blends library neighbors (40%) with the closest facet (60%). Author tracking does not boost the main score. See [ranking code](src/score_rank.py) and [priority rules](src/topic_matching.py).
+
+### Can I reuse the method?
+
+The bottom of each card suggests what to check before transferring a method. For paper 01, compare processing conditions, triaxiality and loading paths. The blue strip points to the nearest paper in the library used for that issue. Feedback links open a public issue draft.
+
+[![Transfer checks, the closest library paper and feedback options for material, loading conditions and method applicability](docs/assets/readme/evidence.png)][card]
 
 <a id="quick"></a>
 
@@ -73,6 +95,11 @@ python tools/preview_report.py --open
 ```
 
 The fixture preview writes `reports/preview/preview-web.html` and `preview-mail.html`. No Zotero account is needed. Leave `EMBEDDING_API_KEY` unset to avoid calling the translation service.
+
+<p align="center">
+  <img src="docs/assets/readme/email.png" width="600" alt="Local email preview with a link to the full issue and the two must-read titles"><br>
+  <sub>Sample email without translation credentials. The issue number and papers are fixture data.</sub>
+</p>
 
 To use your library, set `local.data_dir` in [zotero.yaml](config/zotero.yaml) to the directory containing `zotero.sqlite`. Review collection keys and exclusions. Put `EMBEDDING_API_KEY` in an untracked `.env` and preferably set `OPENALEX_API_KEY`. Run in a separate working copy: generated files may replace same-day output.
 
@@ -107,6 +134,17 @@ Inspect `reports/report-YYYYMMDD.html`, `reports/feed.xml` and `reports/email-pr
 This deployment uses cron-job.org on Thursdays at 15:30 and 17:00 Beijing time. GitHub also schedules runs at 15:30, 17:30 and 19:30. The external jobs are not copied when you fork. Scheduled runs check the Beijing ISO week and a pre-send reservation. Email precedes Pages deployment. [Delivery workflow](.github/workflows/daily_watch.yml) · [Scheduling notes in Chinese](docs/precise-schedule.md)
 
 **Privacy and cost.** The default remote encoder receives paper text and may incur charges. Ranking relies on metadata. The web-only comparison can also send excerpts of open-access PDFs to a model; disable `method_comparison` in [research.yaml](config/research.yaml) to skip it. Review [translation settings](config/translation.yaml), reports, artifacts, feedback and caches before sharing. Never publish the profile bundle or commit credentials.
+
+<details>
+<summary><b>Why did only two of 304 ductile fracture candidates appear?</b></summary>
+
+Open the diagnostics at the bottom of [issue 19](https://lwz20210407.github.io/ZotWatch/report-20261224.html). In the “延性断裂准则” row, 157 candidates passed the topic filter, 108 remained after deduplication and two made the digest. Coverage was incomplete, so this does not mean that only two relevant papers were published.
+
+![Per-topic diagnostics showing retrieval, topic filtering, deduplication, delivery and coverage warnings](docs/assets/readme/coverage.png)
+
+Diagnostics count a paper under every matching topic. The sidebar counts each card by its display label, so the two views can differ.
+
+</details>
 
 ## 🛠 Development and license
 
