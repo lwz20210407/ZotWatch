@@ -23,7 +23,11 @@
 
 **[本期实例](#example)　·　[推荐依据](#ranking)　·　[本地预览](#quick)　·　[部署自己的周报](#deploy)　·　[常见问题](#faq)**
 
-<a href="https://lwz20210407.github.io/ZotWatch/report-20261224.html"><img src="docs/assets/readme/issue-19.png" width="100%" alt="第 19 期周报实景：左栏按研究方向筛选，中栏显示 LPBF Ti–6Al–4V 延性断裂论文，右栏为本期目录"></a>
+**🎬 33 秒看完一期周报　·　筛选文献 → 摘要翻译 → 方法对比 → 引文溯源 → 导入 Zotero**
+
+<a href="https://lwz20210407.github.io/ZotWatch/report-20261224.html"><img src="docs/assets/readme/walkthrough.gif" width="100%" alt="第 19 期操作演示：按增材 TC4 筛选，查看中文摘要，对比标定和验证试样，从共同引文跳回论文，批量导出两篇并预览 Zotero RIS 导入结果"></a>
+
+<sub><a href="https://lwz20210407.github.io/ZotWatch/report-20261224.html">跟着操作</a>　·　<a href="docs/assets/readme/walkthrough.gif">查看原始动图</a>　·　<a href="docs/assets/readme/issue-19.png">查看静态全景</a></sub>
 
 <sub>图 1　<a href="https://lwz20210407.github.io/ZotWatch/report-20261224.html">第 19 期 · 2026-12-24</a>　｜　4,422 篇文库画像 · 6,719 篇候选 · 去重后 1,717 篇 · 收录 32 篇 · 必读 4 篇</sub>
 
@@ -41,7 +45,7 @@
 
 1. **筛选方向。** 左侧选「增材 TC4 缺陷与力学响应」，在论文卡片中切换中英文摘要。卡片还会给出相近的库内论文，方便回到 Zotero 对照旧笔记。
 2. **分清标定和验证。** 打开[方法对比][methods]。这一行列出了光滑圆棒、缺口半径 3 mm 的圆棒和圆柱压缩试样；验证栏则单独列出缺口半径 12 mm 的试样。读原文时，先核对两组试验覆盖的应力三轴度和 Lode 参数范围。
-3. **决定怎么用。** 对自己的试样，先比较成形方向、热处理状态和加载路径。即使参数不能照搬，试样组合和反演流程也可能值得借鉴。勾选论文，导出 `.ris`，在 Zotero 中导入。
+3. **决定怎么用。** 对自己的试样，先比较成形方向、热处理状态和加载路径。即使参数不能照搬，试样组合和反演流程也可能值得借鉴。
 
 [![方法对比首行：材料、试验与工况、模型与标定、数值实现与验证、关键结论](docs/assets/readme/comparison.png)][methods]
 
@@ -54,6 +58,12 @@
 [![共同源头按年代排列，标注引用它的本期论文编号及文库收录情况](docs/assets/readme/origins.png)][lineage]
 
 <sub>图 3　引文关系来自 OpenAlex。该期主榜 20 篇中有 19 篇取得参考文献表；没有收录记录，不等于没有引用。</sub>
+
+### 把选中的两篇一起导入 Zotero
+
+勾选第 01 篇的「选入 Zotero」，再把研究方向切回「全部」。在「研究脉络」中点击 1952 年文献旁的 **#10**，勾选跳转到的塑性本构论文。左栏会显示「导出已勾选 .ris (2)」。
+
+下载后，在 Zotero 桌面端选择 **文件 → 导入… → 文件**，打开下载的 `.ris` 并按向导完成导入。动图最后一幕是用 Zotero 的 RIS 导入器解析该文件得到的预览；网页勾选和下载都不会直接写入个人文库。
 
 <a id="scope"></a>
 

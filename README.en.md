@@ -19,7 +19,11 @@
 
 **[Latest issue][weekly] · [Archive][archive] · [RSS][feed] · [Workflow runs][runs] · [Run locally](#quick) · [Deploy](#deploy)**
 
-<a href="https://lwz20210407.github.io/ZotWatch/report-20261224.html"><img src="docs/assets/readme/issue-19.png" width="100%" alt="Issue 19: filter by topic, read the bilingual paper card, or jump to a paper in the index"></a>
+**🎬 33-second walkthrough · Filter papers → Translate abstracts → Compare methods → Trace citations → Import into Zotero**
+
+<a href="https://lwz20210407.github.io/ZotWatch/report-20261224.html"><img src="docs/assets/readme/walkthrough.gif" width="100%" alt="Issue 19 walkthrough: filter for LPBF titanium, translate the abstract, compare tests, follow a shared reference and preview two RIS records for Zotero"></a>
+
+<sub><a href="https://lwz20210407.github.io/ZotWatch/report-20261224.html">Follow along</a> · <a href="docs/assets/readme/walkthrough.gif">Full-size GIF</a> · <a href="docs/assets/readme/issue-19.png">Static overview</a></sub>
 
 <sub>Issue 19 · 24 December 2026 · 4,422 library items · 6,719 candidates · 1,717 after deduplication · 32 included · 4 must-reads</sub>
 
@@ -38,6 +42,8 @@ The [comparison table][methods] separates smooth-bar, 3 mm notch and compression
 Follow [shared references][lineage] to see which papers cite the same source. The links lead back to the numbered cards. Select papers to export a batch of RIS records for Zotero.
 
 [![Common references in chronological order, with citing paper numbers and library matches](docs/assets/readme/origins.png)][lineage]
+
+**Import the two papers from the demo.** Select paper 01, restore the “All” filter, then follow **#10** beside the 1952 reference and select that paper too. Export the two selected records from the sidebar. In Zotero Desktop, use **File → Import… → File** and choose the downloaded `.ris`. The final frame previews the records parsed by Zotero’s RIS translator. Downloading the file does not write to your library.
 
 ## 🎯 What gets recommended?
 
