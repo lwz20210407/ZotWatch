@@ -1,228 +1,274 @@
-# ZotWatch
+<a id="top"></a>
 
-[English Version](README.en.md)
+<div align="center">
 
-从 Zotero 文库反推研究兴趣画像，每周自动检索新发表文献，按相关度排序后推送到邮箱、
-RSS 和 GitHub Pages。
+**🌐 简体中文 · [English](README.en.md)**
 
-每周四北京时间 07:00 由 GitHub Actions 自动运行，也可手动触发或本地执行。
+# ZotWatch · 每周文献追踪与订阅
 
-> Fork 自 [Yorks0n/ZotWatch](https://github.com/Yorks0n/ZotWatch)，保留原作者的整体思路，
-> 在检索、打分、画像来源和投递链路上做了较多改动，详见 [与上游的差异](#与上游的差异)。
+### A Weekly Research Digest Built on Your Zotero Library
 
----
+**从 Zotero 文库出发，找出值得读的新论文、可以借鉴的试验方法，以及漏读的经典文献。**
 
-## 它怎么判断"跟我相关"
+*Follow new papers, compare methods and trace shared references across your field.*
 
-不是靠一张手写的关键词表，而是靠你的文库：
+[![CI](https://github.com/lwz20210407/ZotWatch/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/lwz20210407/ZotWatch/actions/workflows/ci.yml)
+![Python](https://img.shields.io/badge/Python-3.11-3776ab?style=flat-square&logo=python&logoColor=white)
+![Zotero](https://img.shields.io/badge/Zotero-RIS%20%2B%20SQLite-b92028?style=flat-square&logo=zotero&logoColor=white)
+![Sources](https://img.shields.io/badge/OpenAlex-Crossref-087f7c?style=flat-square)
+[![RSS](https://img.shields.io/badge/RSS-Subscribe-e77818?style=flat-square&logo=rss&logoColor=white)][feed]
+[![License](https://img.shields.io/badge/License-MIT-2ea44f?style=flat-square)](LICENSE)
 
+**[📖 阅读最新一期][weekly]　·　[🗓 往期周报][archive]　·　[📡 订阅 RSS][feed]　·　[查看运行记录][runs]**
+
+**[本期实例](#example)　·　[推荐依据](#ranking)　·　[本地预览](#quick)　·　[部署自己的周报](#deploy)　·　[常见问题](#faq)**
+
+<a href="https://lwz20210407.github.io/ZotWatch/report-20261224.html"><img src="docs/assets/readme/issue-19.png" width="100%" alt="第 19 期周报实景：左栏按研究方向筛选，中栏显示 LPBF Ti–6Al–4V 延性断裂论文，右栏为本期目录"></a>
+
+<sub>图 1　<a href="https://lwz20210407.github.io/ZotWatch/report-20261224.html">第 19 期 · 2026-12-24</a>　｜　4,422 篇文库画像 · 6,719 篇候选 · 去重后 1,717 篇 · 收录 32 篇 · 必读 4 篇</sub>
+
+</div>
+
+> **只想订阅？** 直接打开[在线周报][weekly]，或把 `https://lwz20210407.github.io/ZotWatch/feed.xml` 添加到 RSS 阅读器。不需要 GitHub 账号，也不用上传文库。这里订阅的是本仓库的选题；想按自己的文库排序或收取邮件，请看[部署说明](#deploy)。
+
+<a id="example"></a>
+
+## 🔬 从一篇论文读懂周报
+
+**同一种 Ti–6Al–4V，换了打印参数或热处理制度，原来的断裂参数还能沿用吗？**
+
+[第 19 期的第 01 篇][card]讨论的就是这个问题。题名里同时出现了激光粉末床熔融、延性断裂和修正 Mohr–Coulomb（MMC）准则。决定是否值得精读，还要看作者拿什么数据做标定，又拿什么数据做验证。
+
+1. **筛选方向。** 左侧选「增材 TC4 缺陷与力学响应」，在论文卡片中切换中英文摘要。卡片还会给出相近的库内论文，方便回到 Zotero 对照旧笔记。
+2. **分清标定和验证。** 打开[方法对比][methods]。这一行列出了光滑圆棒、缺口半径 3 mm 的圆棒和圆柱压缩试样；验证栏则单独列出缺口半径 12 mm 的试样。读原文时，先核对两组试验覆盖的应力三轴度和 Lode 参数范围。
+3. **决定怎么用。** 对自己的试样，先比较成形方向、热处理状态和加载路径。即使参数不能照搬，试样组合和反演流程也可能值得借鉴。勾选论文，导出 `.ris`，在 Zotero 中导入。
+
+[![方法对比首行：材料、试验与工况、模型与标定、数值实现与验证、关键结论](docs/assets/readme/comparison.png)][methods]
+
+<sub>图 2　[论文 DOI：10.1016/j.rineng.2026.114805](https://doi.org/10.1016/j.rineng.2026.114805)　｜　这一行的依据是摘要。表格用于筛读，参数和结论请回原文核实。</sub>
+
+### 手头已有几十篇新论文，先回看哪篇经典？
+
+点[研究脉络][lineage]，可以反过来读这一期：先找被多篇新作共同引用的源头，再沿编号回到相关论文。例如，1952 年的 *Plastic instability under plane stress* 同时出现在第 10、11、20 篇的参考文献里。标记为「文库已有」的条目可直接定位，其他条目可列入补读清单。
+
+[![共同源头按年代排列，标注引用它的本期论文编号及文库收录情况](docs/assets/readme/origins.png)][lineage]
+
+<sub>图 3　引文关系来自 OpenAlex。该期主榜 20 篇中有 19 篇取得参考文献表；没有收录记录，不等于没有引用。</sub>
+
+<a id="scope"></a>
+
+## 🎯 这个仓库在追踪什么？
+
+这里的配置围绕 **LPBF / SLM 制备的 TC4（Ti–6Al–4V）** 展开，目标是从材料试验走到可验证的本构与失效模型。温度、应变率、应力状态是三个独立的检索方向，不要求一篇论文同时研究三者。
+
+| 研究环节 | 值得追问的问题 | 对应的检索线索 |
+| :--- | :--- | :--- |
+| 材料与工艺 | 哪些缺陷或工艺差异会改变塑性与断裂？ | LPBF、SLM、孔隙、未熔合、成形方向、热处理 |
+| 加载条件 | 温度、加载速率或应力路径怎样改变材料响应？ | 热软化、SHPB、应力三轴度、Lode 参数、非比例加载 |
+| 塑性与失效 | 什么时候开始屈服、局部化和断裂？ | 各向异性屈服、颈缩后硬化、延性断裂轨迹、孔洞演化 |
+| 参数标定 | 哪些试验足以识别模型参数？ | DIC、有限元模型修正（FEMU）、LS-OPT、参数反演 |
+| 数值实现 | 模型如何进入求解器，怎样处理网格依赖？ | Abaqus、UMAT / VUMAT、LS-DYNA、损伤正则化 |
+| 独立验证 | 标定后的参数能否预测另一种工况？ | 弹道极限、冲击侵彻、失效模式、残余速度 |
+
+**跨材料也能入选。** 一篇 6061 铝合金的延性断裂参数反演，或一篇钢材的应变率相关塑性研究，都可以和 TC4 论文同档。反过来，题名只有 TC4 和抛光工艺、没有力学问题的论文，未必值得排在前面。
+
+| 研究方向 | 追踪期刊 | 重点作者 | 主题查询 | 纳入词 | 引文种子 |
+| :---: | :---: | :---: | :---: | :---: | :---: |
+| [11](config/research.yaml) | [80](config/sources.yaml) | [108](config/authors.yaml) | [194](config/sources.yaml) | [415](config/sources.yaml) | [26](config/citations.yaml) |
+
+<sub>以上是 2026-12-27 的配置规模。检索按来源预算和轮换策略执行，不代表每周逐项查完。</sub>
+
+<a id="ranking"></a>
+
+## 🧭 一篇论文怎样进入周报？
+
+| 步骤 | ZotWatch 做什么 | 你可以调整什么 |
+| :--- | :--- | :--- |
+| ① 建画像 | 读取 Zotero 条目的标题、摘要等元数据，建立文库向量索引，并按研究方向计算代表向量 | [Zotero 数据源](config/zotero.yaml) · [编码器](config/embedding.yaml) |
+| ② 找候选 | 从 OpenAlex、Crossref 追踪期刊、主题、重点作者及引文关系；近期窗口为 30 天 | [来源与主题](config/sources.yaml) · [作者](config/authors.yaml) · [引文种子](config/citations.yaml) |
+| ③ 筛选与去重 | 检查主题组合、力学证据和排除短语；比对文库、同批候选及历史推送 | [主题匹配](src/topic_matching.py) · [去重](src/dedupe.py) · [历史](src/watch_history.py) |
+| ④ 排序与选篇 | 综合语义相关性、时效、引用与期刊信号，应用研究优先级和反馈，再按方向控制多样性 | [评分规则](config/scoring.yaml) · [研究方向](config/research.yaml) |
+| ⑤ 补充与交付 | 合并重点作者新作、经典补漏和跨圈发现，生成邮件、网页和 RSS；另做版本检查 | [周报流程](src/cli.py) · [交付工作流](.github/workflows/daily_watch.yml) |
+
+**为什么写着 Top 20，却收到了 32 篇？** `--top 20` 限制的是近期主榜。重点作者新作、从参考文献中补回的经典论文和非近期的方法补充另选，合并时再去重。作者受关注本身不增加主榜分数。
+
+<details>
+<summary><b>展开评分细节：为什么一篇尚未被引的新作也能排在前面？</b></summary>
+
+有方向画像时，语义分同时考虑最相近的 5 篇库内文献和最接近的研究方向；没有方向画像时只用文库近邻。当前配置下：
+
+$$
+S_{\mathrm{semantic}} = 0.4 \cdot S_{\mathrm{library}} + 0.6 \cdot S_{\mathrm{facet}}
+$$
+
+| 基础分量 | 语义 | 时效 | 引用 | 期刊质量 | 期刊白名单 | Altmetric | 作者白名单 |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 权重 | 68% | 12% | 8% | 6% | 4% | 2% | 0% |
+
+引用项在 50 次饱和。基础分再乘研究优先级倍率：命中明确的核心规则（`authoritative`）时优先用它；其余命中取最低倍率。当前「必读」阈值为 0.70，「可读」为 0.52。**分数不是命中概率**，换模型或大幅调整文库后应重新看分布。
+
+[评分模型与标定](docs/scoring-model.md) · [排序实现](src/score_rank.py) · [多样性选篇](src/problem_ranking.py)
+
+</details>
+
+<details>
+<summary><b>作者、引文和反馈：哪些信号会改变下一期？</b></summary>
+
+- **重点作者**按 OpenAlex ID 识别，避免只凭姓名匹配。学者、机构和期刊的身份核验见[实体追踪](docs/entity-tracking.md)。
+- **经典补漏**从种子论文及近半年入库论文的共同参考文献中寻找遗漏。经典栏最多 5 篇，其中共同引用发现最多占 2 篇；不同于图 3 对本期论文的回溯。
+- **反馈**按钮打开预填的 GitHub Issue，提交后才生效。工作流读取配置指定的反馈人提交的结构化内容，包括已关闭的 Issue。整篇标为「不相关」会抑制该文在主榜和重点作者新作中再次出现，不会把整个材料类别拉黑。[反馈机制](docs/feedback-scheduling.md)
+- **AMiner** 默认为 `shadow` 对照模式。有凭据时，独有候选可在网页试验区查看，不直接混入主榜和邮件。[接入边界](docs/aminer-capabilities.md)
+
+</details>
+
+<a id="quick"></a>
+
+## 🚀 快速开始
+
+### 先看版式，不用连接 Zotero
+
+使用 Python 3.11，在独立环境中运行。新克隆且未配置密钥时，下面的预览使用内置样例，不发邮件。
+
+```bash
+git clone https://github.com/lwz20210407/ZotWatch.git
+cd ZotWatch
+python -m pip install -r requirements.txt -r requirements-research.txt
+python -m src.check_config
+python tools/preview_report.py --open
 ```
-1. 画像   读本地 zotero.sqlite 的全部 4399 篇 → 标题+摘要编码成向量 → FAISS 索引
-2. 检索   OpenAlex / Crossref 拉近 30 天新论文（主题、期刊、重点作者、引文关系四条线）
-3. 打分   每篇新论文编码后，与画像中最近 5 篇求余弦均值 → 语义分（权重 0.68）
-4. 投递   去重、多样性选择 Top 20 → 邮件正文 + RSS + Pages
-```
 
-关键词配置（`config/sources.yaml`）只负责**粗筛**决定去抓什么，排序由向量相似度决定。
+打开 `reports/preview/preview-web.html` 和 `preview-mail.html` 即可对照网页版和邮件版。已配置 `EMBEDDING_API_KEY` 时，预览工具可能调用翻译服务。样例里的反馈链接指向本仓库，请勿提交测试反馈。
 
-### 打分是有界的
+### 再用自己的文库跑一期
 
-7 个分量各自压到 [0, 1]，权重和为 1，所以总分也在 [0, 1]，`must_read` / `consider`
-阈值跨轮次可比。完整公式、饱和参数和设计理由见 **[docs/scoring-model.md](docs/scoring-model.md)**。
-
-### 画像来自本地库，不是云端
-
-Zotero Web API 只返回**已同步到 zotero.org** 的条目。本库 4399 篇里有 3881 篇
-`version = 0`，从未上云——只用 API 的话画像只覆盖 12%。所以画像改为本地生成：
+1. 把 [config/zotero.yaml](config/zotero.yaml) 的 `local.data_dir` 改为**包含** `zotero.sqlite` 的目录。检查或清空示例库专用的集合键和排除 DOI。
+2. 在项目根目录的 `.env` 中设置 `EMBEDDING_API_KEY`，建议一并设置 `OPENALEX_API_KEY`。默认使用硅基流动的 `Qwen/Qwen3-Embedding-8B`（1,024 维）。首次编码和后续检索可能产生费用。
+3. 在独立工作副本中运行以下命令。若当天已有同名报告，请先保留副本。
 
 ```bash
 python -m src.cli profile --local --bundle
+python -m src.cli verify-profile
+python -m src.cli watch --prebuilt-profile --rss --report --top 20 --defer-history
+python -m src.cli notify --dry-run
 ```
 
-直接读 `zotero.sqlite`（先复制再只读打开，绝不写入你的库），产出 `data/profile-bundle.tar.gz`，
-上传为 **draft release** 供 CI 取用。用 draft 是因为 bundle 含全库标题摘要，而本仓库是公开的。
+| 产物 | 用途 |
+| :--- | :--- |
+| `data/profile-bundle.tar.gz` | 含文库元数据、向量索引和画像，供自己的工作流读取 |
+| `reports/report-YYYYMMDD.html` · `reports/feed.xml` | 当期网页和 RSS |
+| `reports/email-preview.eml` | 本地邮件预览，不连接 SMTP 发信 |
+| `reports/research-diagnostics.json` | 检查来源状态、覆盖缺口、反馈和预算 |
 
----
+`--prebuilt-profile` 让检索沿用刚生成的本地画像，`--defer-history` 只暂存本期记录。预览后不要执行 `commit-history`。如果只使用 Zotero 云端同步条目，可改用 `python -m src.cli profile --full`，并提供 `ZOTERO_USER_ID` 和 `ZOTERO_API_KEY`。
 
-## 日常维护
+<a id="deploy"></a>
 
-| 什么时候 | 做什么 |
-|---|---|
-| 每周四 13:00 | 本机计划任务"ZotWatch Profile Refresh"自动刷新画像并上传（`tools/refresh_profile.ps1`），电脑没开机就沿用上一版 |
-| 每周四 15:00 | cron-job.org 触发推送，约 15:15–15:30 收到邮件；见 [docs/precise-schedule.md](docs/precise-schedule.md) |
-| 网页提示"画像已超过 14 天未更新" | 检查本机计划任务，或手动运行下面的刷新命令 |
-| 想改推荐口径 | 调 `config/scoring.yaml` 的权重/阈值，或 `config/sources.yaml` 的期刊与关键词 |
-| 收到不相关的推荐 | 点报告里的反馈链接开 Issue，下轮生效 |
+## 📬 部署自己的周报
 
-### 刷新画像
+**先在自己的仓库完成配置，再启用定时运行。** 只订阅公开周报的读者不需要以下步骤。
 
-```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File tools\refresh_profile.ps1
-```
+### 1. 换成你的研究问题
 
-计划任务由 `tools\install_refresh_task.ps1` 创建（重复运行即更新；删除：`Unregister-ScheduledTask -TaskName 'ZotWatch Profile Refresh' -Confirm:$false`）。
-刷新脚本等价于 `python -m src.cli profile --local --bundle` + `verify-profile` + `gh release upload profile-latest data/profile-bundle.tar.gz --clobber`，另外会保留上一版为 `data/profile-bundle.prev.tar.gz`（回滚方法见脚本开头），日志在 `logs/`。
-不刷新也能跑，只是新加入文库的论文暂时不影响排序，且可能被当成新论文再推一次。
+| 想改什么 | 从哪里入手 |
+| :--- | :--- |
+| 论文从哪里来 | [sources.yaml](config/sources.yaml) 的期刊、ISSN、查询、词组及排除短语；[network.yaml](config/network.yaml) 的来源预算 |
+| 什么算相关 | [research.yaml](config/research.yaml) 的 `facets`、`terms`、`semantic_query` 和迁移提示；[scoring.yaml](config/scoring.yaml) 的优先级、阈值和白名单 |
+| 跟踪谁、从哪些文献出发 | [authors.yaml](config/authors.yaml)、[citations.yaml](config/citations.yaml)、[entity-tracking.json](config/entity-tracking.json) |
+| 谁能影响你的排序 | 将 [research.yaml](config/research.yaml) 的 `feedback_owner`、`feedback_repository` 改为自己的用户名和 `owner/repo`；本地显式反馈见 [feedback.yaml](config/feedback.yaml) |
 
-### 手动触发
+新副本会继承示例报告、翻译缓存和投递记录。**仅在首次初始化自己的副本时**，用 `{"version":1,"sent":{}}` 初始化 `data/watch-state/state.json`，用 `{}` 初始化同目录的 `scheduled-deliveries.json`，并检查 `reports/`、`data/zh-cache.json` 与 `data/watch-state/aminer-shadow/` 中哪些内容要保留。正在投递的仓库不要重置历史。
 
-Actions → **Weekly Watch & RSS** → Run workflow。勾选 `dry_run` 可演练：
-照常检索打分出报告，但**不发邮件、不部署 Pages、不记录推送历史**。
+### 2. 交给 GitHub Actions
 
----
+在自己的仓库把 Pages 的发布源设为 **GitHub Actions**，确保工作流有权写入投递记录、创建发送占位标签并部署 Pages。在 **Settings → Secrets and variables → Actions** 中配置仓库 Secrets：
 
-## 首次部署
+| 用途 | 配置 |
+| :--- | :--- |
+| 向量与中文化 | `EMBEDDING_API_KEY`，现有工作流在演练时也会检查；翻译默认复用它 |
+| 画像（二选一） | 上传本地画像包，或设置 `ZOTERO_USER_ID`、`ZOTERO_API_KEY` 使用已同步条目 |
+| 正式发信 | `EMAIL_TO`、`SMTP_HOST`、`SMTP_USERNAME`、`SMTP_PASSWORD`；`SMTP_PORT` 默认 587，`SMTP_FROM` 默认同用户名 |
+| 检索与监测 | 建议配置 `OPENALEX_API_KEY`；按需设置 `OPENALEX_MAILTO`、`CROSSREF_MAILTO`、`AMINER_API_KEY`、`HC_PING_URL` |
 
-1. **Fork 本仓库**，在 Settings → Pages 把 Source 设为 **GitHub Actions**。
-
-2. **配置 Secrets**（Settings → Secrets and variables → Actions）：
-
-   | 名称 | 用途 |
-   |---|---|
-   | `ZOTERO_API_KEY` | Zotero [个人设置](https://www.zotero.org/settings/security) → Create new private key，Personal Library 给读权限 |
-   | `ZOTERO_USER_ID` | 同页面 `User ID: ...` |
-   | `EMBEDDING_API_KEY` | 嵌入服务的 key，见 `config/embedding.yaml` |
-   | `EMAIL_TO` | 收件人，多个用逗号分隔 |
-   | `SMTP_HOST` / `SMTP_PORT` / `SMTP_USERNAME` / `SMTP_PASSWORD` / `SMTP_FROM` | 发信账户 |
-   | `CROSSREF_MAILTO` / `OPENALEX_MAILTO` | 礼貌标注邮箱（可选但建议） |
-
-   **`EMAIL_TO` 要存成 Secret，不要存成 Variable**：公开仓库的 Actions 日志也是公开的，
-   只有 Secret 会被打码，Variable 会把邮箱明文写进日志。
-
-   缺 `EMBEDDING_API_KEY` 或 `EMAIL_TO` 时，工作流在**开头**就报错退出，
-   而不是跑完 40 分钟、Pages 都部署完了才在最后一步失败。
-
-3. **改配置**：`config/sources.yaml` 的关键词和期刊、`config/research.yaml` 的研究方向，
-   都是按 TC4 钛合金本构与断裂写的，换方向必须改。
-
-4. **生成画像**：本地 `python -m src.cli profile --local --bundle` 后上传 release，
-   或者直接跑一次工作流让它走 Web API 路径（只覆盖已同步的部分）。
-
-5. Actions → 启用 workflow → Run workflow。
-
-订阅地址：`https://<用户名>.github.io/ZotWatch/feed.xml`，
-历史推送在 `https://<用户名>.github.io/ZotWatch/archive.html`。
-
----
-
-## 本地运行
+本地画像方案：先在**自己的仓库**创建名为 `profile-latest` 的 **Draft Release**，将同名标签对应的草稿保持为未发布状态，附件名为 `profile-bundle.tar.gz`。也可在已登录 GitHub CLI 的副本中执行：
 
 ```bash
-git clone https://github.com/lwz20210407/ZotWatch.git && cd ZotWatch
-pip install -r requirements.txt
-
-python -m src.check_config                      # 配置自检，不联网
-python -m src.cli profile --local --bundle      # 从本地 zotero.sqlite 建画像
-python -m src.cli watch --rss --report --top 20 # 检索打分出报告
-python -m src.cli notify --dry-run              # 只生成邮件到 reports/email-preview.eml
+# 先确认显示的是自己的仓库。首次创建草稿，之后只更新附件。
+gh repo view --json nameWithOwner
+gh release create profile-latest data/profile-bundle.tar.gz --draft --title "ZotWatch profile"
 ```
 
-密钥放仓库根目录的 `.env`（已 gitignore）：
+后续更新前先确认仍是草稿，再执行 `gh release upload profile-latest data/profile-bundle.tar.gz --clobber`。Windows 自动化可参考 [刷新脚本](tools/refresh_profile.ps1) 和 [任务注册脚本](tools/install_refresh_task.ps1)；**先改刷新脚本的 `--repo` 目标**，并检查其 `.venv` 路径。工作流下载不到包时会尝试 Web API；包已下载但校验失败会停止。
 
+> [!IMPORTANT]
+> 本地建画像不等于数据全程留在本地。默认远程编码会发送题名、摘要等文本。网页「方法对比」还会尝试从开放获取 PDF 提取片段交给模型，无可用全文时退回摘要；不需要时把 `method_comparison` 设为 `false`。中文化另由 [translation.yaml](config/translation.yaml) 控制。不要公开画像包或提交 `.env`。报告、库内相近论文、反馈 Issue、缓存和运行产物都可能暴露阅读偏好，启用前请检查可见范围。
+
+### 3. 先演练，再订阅
+
+打开 **Actions → Weekly Watch & RSS → Run workflow**，选择 `main`。首次请勾选 `dry_run`，完成后在运行页下载 `watch-state-v1`，检查 `reports/` 中的网页和邮件预览。
+
+| 目的 | `dry_run` | `trigger` | 结果 |
+| :--- | :---: | :---: | :--- |
+| 看下一期效果 | `true` | 任意 | 真实检索，可能消耗 API 配额；不发信、不部署、不记已投递 |
+| 正式投递或安全补发 | `false` | `scheduled` | 按北京时间 ISO 周检查，已发送或已有发送占位就跳过 |
+| 刻意另发一期 | `false` | `manual` | **绕过每周去重**。手动界面默认是这个组合，不要用来试跑或补发 |
+
+本仓库每周四的安排（北京时间）：**13:00** 本机计划刷新画像 → **15:30** cron-job.org 主触发 → **17:00** 外部备用。GitHub 自带定时器另在 **15:30、17:30、19:30** 计划触发。它们共用同一个工作流，时间是启动计划，不是到信承诺。复制仓库不会复制外部任务。
+
+[定时器与故障恢复](docs/precise-schedule.md) · [一次真实的防重跳过记录](https://github.com/lwz20210407/ZotWatch/actions/runs/51577367858) · [返回顶部 ↑](#top)
+
+<a id="faq"></a>
+
+## 💡 常见问题
+
+**今天没收到邮件，能直接重跑吗？**
+
+先看[运行记录][runs]。外部定时器收到 HTTP 204 只说明 GitHub 接受了请求。若 `guard` 成功而 `watch` 跳过，查当周的[投递记录](data/watch-state/scheduled-deliveries.json)及 `zotwatch-mail-YYYY-Www` 标签。标签表示尝试发送，不证明邮件已到达。结果不明时先查收件箱和 SMTP 日志，不要删标签强发。
+
+**邮件到了，网页为什么还是上期？**
+
+工作流先发信、记账，再部署 Pages。部署失败会单独重试一次。先检查 `Deploy Pages` 及后续步骤，不要为更新网页重新发信。
+
+**改了研究方向，要重算全库吗？**
+
+只改方向词时，Actions 会基于已有文库向量重新计算方向画像。新增文献、调整集合范围或更换编码器时，重新构建、校验并上传画像包。只改阈值可先演练对比。
+
+**怎么排查漏掉的论文？**
+
+先看来源和时间窗口，再看主题门、文库去重、已推送历史与反馈，最后检查分数和方向名额。不要只降阈值：根本没有抓到的论文，调分也找不回来。
+
+## 🗂️ 开发与延伸阅读
+
+| 任务 | 文档与代码 |
+| :--- | :--- |
+| 扩展检索 | [主题监测](docs/topic-monitoring.md) · [作者追踪](docs/author-tracking.md) · [引文发现](docs/citation-discovery.md) · [分方向推荐](docs/reliable-discovery.md) |
+| 排查失败 | [候选向量与恢复](docs/ranking-resilience.md) · [检索预算](src/network_budget.py) · [发送保护](src/weekly_delivery.py) |
+| 调整阅读体验 | [网页](src/report_html.py) · [邮件](src/digest_email.py) · [RSS](src/rss_writer.py) · [样例渲染](tools/preview_report.py) |
+| 用 AMiner 做对照 | [接入方式](docs/aminer-integration.md) · [身份与反馈](docs/aminer-feedback-quality.md) · [按需高级检索](docs/aminer-advanced-research.md) |
+| 单独研究一个专题 | [专题工作流](docs/research-workflow.md) · [证据工作台](docs/research-dossiers.md) · [私有归档](docs/research-archive.md) · [研究助手](docs/research-assistant.md) |
+
+修改规则前，建议准备一篇应排除的论文和一篇措辞接近、必须保留的论文。[12 月 24 日回归测试](tests/test_feedback_1224.py)展示了如何同时验证主榜、重点作者新作和跨材料方法。
+
+```bash
+python -m src.check_config
+python -B tools/run_offline_tests.py
 ```
-ZOTERO_API_KEY=...
-ZOTERO_USER_ID=...
-EMBEDDING_API_KEY=...
-```
 
-嵌入走远程 API，因此**不需要装 `sentence-transformers` 和 torch**。
-只有把 `config/embedding.yaml` 的 `provider` 改成 `local` 时才需要。
+## 🙌 来源与许可
 
----
+本项目基于 [Yorks0n/ZotWatch](https://github.com/Yorks0n/ZotWatch) 的 Zotero 画像与文献推荐工作，进一步面向每周订阅，加入本地画像、研究方向排序、方法对比、引文追溯及投递保护。感谢上游作者。
 
-## 配置文件
+代码按 [MIT License](LICENSE) 发布。论文、摘要和第三方数据的权利归相应权利人。遇到问题可[提交 Issue](https://github.com/lwz20210407/ZotWatch/issues)，附报告日期、DOI、预期与实际结果即可，请勿附密钥、画像包或私人笔记。
 
-| 文件 | 内容 |
-|---|---|
-| `config/zotero.yaml` | Web API 参数；`local.data_dir` 指向本地 Zotero 数据目录 |
-| `config/embedding.yaml` | 编码器。默认 OpenAI 兼容远程 API，1024 维；含离线回退设置 |
-| `config/scoring.yaml` | 权重、阈值、饱和参数、研究优先级规则、期刊白名单 |
-| `config/sources.yaml` | 检索关键词、追踪期刊、时间窗口（30 天）、分页与限速 |
-| `config/research.yaml` | 7 个研究方向画像、语义查询、多样性与反馈参数 |
-| `config/authors.yaml` | 重点关注作者（OpenAlex ID） |
-| `config/citations.yaml` | 引文追踪种子论文 |
-| `config/network.yaml` | API 预算上限与缓存时长 |
+<div align="center">
 
-`research_priorities` 是**首个命中生效**，所以系数必须自上而下递减；
-`python -m src.check_config` 会检查这一点和权重求和，CI 每次提交都跑。
+**[最新周报][weekly]　·　[往期周报][archive]　·　[订阅 RSS][feed]　·　[返回顶部 ↑](#top)**
 
----
+</div>
 
-## 阈值标定
-
-换编码器后相似度分布会变，需要按实测重标。每轮运行日志会打印：
-
-```text
-Score distribution over 1029 ranked works: p50=0.533 p75=0.623 p90=0.681 p99=0.767 max=0.798
-Label counts: {'must_read': 68, 'consider': 716, 'ignore': 245}
-```
-
-`must_read` 长期为 0 或过多时，参照 p90/p99 调 `config/scoring.yaml` 的 `thresholds`。
-
----
-
-## 与上游的差异
-
-| 方面 | 上游 | 本仓库 |
-|---|---|---|
-| 触发 | `push` + 定时 | 仅定时 + 手动（push 触发会导致每次提交都发一封"周报"并污染推送历史） |
-| 打分 | 各分量量纲不一，引用项无上界 | 全部压到 [0, 1]，引用在 50 次饱和；时效改连续衰减 |
-| 画像来源 | Zotero Web API | 本地 `zotero.sqlite` 全库（API 只能看到 12%） |
-| 编码器 | 本地 `all-MiniLM-L6-v2` | 远程 API，CI 不下载模型，依赖去掉 torch |
-| 向量缓存 | 每轮全库重算 | 按 `(模型签名, item version)` 缓存，只重算变动项 |
-| 去重 | `token_set_ratio`，子集标题被误判为重复 | `token_sort_ratio` + 长度守卫，抑制记录提到 INFO |
-| 邮件 | 正文是链接，报告在附件 | 报告即正文（`multipart/alternative`），带线程化和重试 |
-| 推送历史 | 90 天过期的 CI artifact | 提交进仓库 |
-| 历史报告 | 每次部署被覆盖 | 入库并提供 `archive.html` |
-| 收件人 | 硬编码在 workflow | Secret |
-| 测试 | 19 个 | 111 个，含缺陷回归用例 |
-
----
-
-## 常见问题
-
-- **推荐为空或太少**：先看报告顶部的漏斗（抓取 → 主题通过 → 去重后 → 推送）定位卡在哪步，
-  再检查时间窗口、预印本比例上限，或调 `thresholds`。
-- **推荐跑偏**：多半是画像太旧或覆盖不全，刷新一次 bundle。
-- **缓存过旧**：删 `data/cache/candidate_cache.json` 强制刷新。
-- **本地报错找不到时区**：Windows 需要 `tzdata`（已在 `requirements.txt`）；
-  缺失时会退回固定 +08:00，不影响出图。
-- **换了模型后 CI 报签名不匹配**：说明 release 里的画像还是旧模型建的，
-  本地重跑 `profile --local --bundle` 再上传。
-
----
-
-## 相关文档
-
-- [按需高级学术研究](docs/aminer-advanced-research.md)：收费接口显式开关、持久预算、深检索/引文扩展、实体资料、实验记录与纯缓存模式。
-
-- [AMiner 能力接入边界](docs/aminer-capabilities.md)：区分 API、MCP、Skills、项目实现与实际验证；专利明确不接入。
-
-- [学者、机构与期刊追踪闭环](docs/entity-tracking.md)：确认身份、有限定向检索、匹配证据、反馈统计与停用。
-
-- [统一专题研究流程](docs/research-workflow.md)：限免发现、画像去重/评分、恢复运行、证据与私有归档。
-
-- [专题归档与周报关联](docs/research-archive.md)：本地证据包、显式公开目录、身份关联与撤回。
-
-- [反馈驱动的检索调度](docs/feedback-scheduling.md)：明确偏好、轮换探索和查询效果记录。
-
-- [候选向量恢复与独立验收](docs/ranking-resilience.md)：跨运行缓存、超时恢复、可选来源失败隔离。
-
-- [按需专题证据工作台](docs/research-dossiers.md)：候选选择、本地全文定位、方法线索比较与可核验引用。
-
-- [AMiner 身份反馈与实体核查](docs/aminer-feedback-quality.md)：无 DOI 反馈、适用性确认、原因统计与限免实体查询。
-
-- [AMiner 限免发现与独立对照](docs/aminer-integration.md)：可选的方向推荐、短语搜索、批量信息补全；包含开关、凭据与故障回退说明。
-
-- [打分模型](docs/scoring-model.md)
-- [引文发现](docs/citation-discovery.md)
-- [研究助手功能](docs/research-assistant.md)
-- [可靠检索与分问题推荐](docs/reliable-discovery.md)
-- [作者追踪](docs/author-tracking.md)
-- [主题监测](docs/topic-monitoring.md)
-
-自动周报只使用标题、摘要和引文元数据，**不获取正文**。按需证据工作台可读取用户明确提供的本地全文。
-
-## 许可证
-
-[MIT License](LICENSE)，与上游一致。
+[weekly]: https://lwz20210407.github.io/ZotWatch/
+[archive]: https://lwz20210407.github.io/ZotWatch/archive.html
+[feed]: https://lwz20210407.github.io/ZotWatch/feed.xml
+[card]: https://lwz20210407.github.io/ZotWatch/report-20261224.html#p1
+[methods]: https://lwz20210407.github.io/ZotWatch/report-20261224.html#methods
+[lineage]: https://lwz20210407.github.io/ZotWatch/report-20261224.html#lineage
+[runs]: https://github.com/lwz20210407/ZotWatch/actions/workflows/daily_watch.yml

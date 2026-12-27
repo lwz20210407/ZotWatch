@@ -1,97 +1,119 @@
-# ZotWatcher
+<a id="top"></a>
 
-ZotWatcher is a workflow that builds a personal interest profile from Zotero data and continuously monitors academic sources for newly published literature recommendations. It runs daily on GitHub Actions, generates RSS/HTML reports for the latest candidate papers, and can also be executed manually on a local machine when needed.
+<div align="center">
 
-## Overview
-- **Zotero sync**: Fetches library items through the Zotero Web API and incrementally updates the local profile.
-- **Profile building**: Vectorizes library items, extracts high-frequency authors and journals, and tracks recently active journals.
-- **Candidate collection**: Pulls data from sources such as Crossref, arXiv, and optionally bioRxiv/medRxiv, while also performing targeted retrieval for high-interest journals.
-- **Deduplication and scoring**: Produces ranked recommendations by combining semantic similarity, time decay, citation/Altmetric signals, SJR journal metrics, and whitelist boosts.
-- **Publishing outputs**: Generates `reports/feed.xml` for RSS subscription, publishes it through GitHub Pages, and can also generate HTML reports or push results back to Zotero.
+**🌐 [简体中文](README.md) · English**
 
-## Quick Start
-1. Sign in to GitHub and open the repository page: [ZotWatch](https://github.com/Yorks0n/ZotWatch)
+# ZotWatch · Weekly Literature Watch
 
-2. Click the **Fork** button at the top to create your own copy under your GitHub account: **Fork - Create fork**
+### A Weekly Research Digest Built on Your Zotero Library
 
-3. In your forked ZotWatch repository, open **Settings**. In the left sidebar, expand **Secrets and variables** and click **Action**.
-   ![image1](images/image1.png)
+**Find new papers, compare experimental methods and follow references back to the work you missed.**
 
-4. Click the **New repository secret** button on the right and add the required repository secrets.
-   ![image2](images/image2.png)
+[![CI](https://github.com/lwz20210407/ZotWatch/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/lwz20210407/ZotWatch/actions/workflows/ci.yml)
+![Python](https://img.shields.io/badge/Python-3.11-3776ab?style=flat-square&logo=python&logoColor=white)
+![Zotero](https://img.shields.io/badge/Zotero-RIS%20%2B%20SQLite-b92028?style=flat-square&logo=zotero&logoColor=white)
+![Sources](https://img.shields.io/badge/OpenAlex-Crossref-087f7c?style=flat-square)
+[![RSS](https://img.shields.io/badge/RSS-Subscribe-e77818?style=flat-square&logo=rss&logoColor=white)][feed]
+[![License](https://img.shields.io/badge/License-MIT-2ea44f?style=flat-square)](LICENSE)
 
-5. Add the following key-value pairs:
+**[Latest issue][weekly] · [Archive][archive] · [RSS][feed] · [Workflow runs][runs] · [Run locally](#quick) · [Deploy](#deploy)**
 
-   - `ZOTERO_API_KEY`: Required to access your Zotero library data. Log in to your Zotero account at the [account settings page](https://www.zotero.org/settings/), then go to **Settings - Security - Applications** and click **Create new private key**. Enable **Allow library access** for Personal Library, set **Default Group Permissions** to **Read Only**, and save to get the API key.
-   - `ZOTERO_USER_ID`: This ID can be found on the line below the **Create new private key** button in **Settings - Security - Applications**, which reads `User ID: Your user ID for use in API calls is ******`.
-   - `OPENALEX_MAILTO`: An email address used as a polite identifier for some API requests.
-   - `CROSSREF_MAILTO`: An email address used as a polite identifier for some API requests.
-     ![image3](images/image3.png)
+<a href="https://lwz20210407.github.io/ZotWatch/report-20261224.html"><img src="docs/assets/readme/issue-19.png" width="100%" alt="Issue 19: filter by topic, read the bilingual paper card, or jump to a paper in the index"></a>
 
-6. Return to your repository homepage, click **Settings**, then select **Pages** from the left sidebar. Set **Source** to **GitHub Actions** so the generated RSS page can be published directly through GitHub Pages.
+<sub>Issue 19 · 24 December 2026 · 4,422 library items · 6,719 candidates · 1,717 after deduplication · 32 included · 4 must-reads</sub>
 
-   ![image4](images/image4.png)
+</div>
 
-7. Next, click the **Actions** tab at the top and make sure GitHub Actions is enabled.
-   ![image5](images/image5.png)
+> **Just want to follow this topic?** Read the [published digest][weekly] or add `https://lwz20210407.github.io/ZotWatch/feed.xml` to your feed reader. No account or library upload is required. The public edition uses the maintainer’s research profile. Run your own copy for a personalized ranking and email delivery.
 
-8. Click **Daily Watch & RSS** on the left. By default, workflows in a forked repository are disabled, so click **Enable workflow** on the right to activate it.
-   ![image6](images/image6.png)
+## 🔬 How to read an issue
 
-9. The repository should then run automatically every day at 6:00 AM. To run it immediately, click **Run workflow**. The first run performs a full vector database build, so it may take some time. You can check the status under **All workflows**.
+[Paper 01 in issue 19][card] asks how processing affects ductile fracture in laser powder bed-fused Ti–6Al–4V. For someone calibrating a modified Mohr–Coulomb model, a key question is **which experiments were held out for validation**.
 
-   ![image7](images/image7.png)
+The [comparison table][methods] separates smooth-bar, 3 mm notch and compression tests used for calibration from the 12 mm notch geometry used for validation. This row is based on the abstract. Use the [paper](https://doi.org/10.1016/j.rineng.2026.114805) to check specimen geometry, stress paths and parameter values before reusing them.
 
-10. After the workflow finishes, go to **Settings - Pages** to find your site URL. Opening that URL directly will not show the RSS feed. Copy the URL and append `/feed.xml` to the end, for example: `https://[username].github.io/ZotWatch/feed.xml`. This URL can be imported into Zotero RSS subscriptions or any RSS reader you prefer.
-    ![image8](images/image8.png)
+[![Method comparison with separate columns for calibration and validation](docs/assets/readme/comparison.png)][methods]
 
-11. The upstream repository of this project is regularly updated to fix bugs and optimize performance. Therefore, if you see an update notification, you can click **Update branch** at the top to update to the latest version.
-   ![image-20260306112507934](images//image-20260306112507934.png)
+Follow [shared references][lineage] to see which papers cite the same source. The links lead back to the numbered cards. Select papers to export a batch of RIS records for Zotero.
 
-## Run Locally
-1. **Clone the repository and prepare the environment**
-   ```bash
-   git clone <your-repo-url>
-   cd ZotWatcher
-   mamba env create -n ZotWatcher --file requirements.txt  # or install with pip
-   conda activate ZotWatcher
-   ```
+[![Common references in chronological order, with citing paper numbers and library matches](docs/assets/readme/origins.png)][lineage]
 
-2. **Configure environment variables**
-   Create a `.env` file in the repository root, or use GitHub Secrets. At minimum, include:
-   - `ZOTERO_API_KEY`: Zotero Web API access key
-   - `ZOTERO_USER_ID`: Zotero user ID (numeric)
-   Optional:
-   - `ALTMETRIC_KEY`: Used to fetch Altmetric data
-   - `OPENALEX_MAILTO` / `CROSSREF_MAILTO`: Override the default contact email for monitoring requests
+## 🎯 What gets recommended?
 
-3. **Run locally**
-   ```bash
-   # Initial full profile build
-   python -m src.cli profile --full
+The example configuration follows **LPBF/SLM Ti–6Al–4V**, from experiments through constitutive and failure modeling to impact validation. Temperature, strain rate and stress state are independent topics. Parameter identification in aluminum or ductile fracture in steel can be just as useful as a titanium paper.
 
-   # Daily watch run (generate RSS + HTML)
-   python -m src.cli watch --rss --report --top 20
-   ```
+| Stage | Current behavior | Configuration |
+| :--- | :--- | :--- |
+| Profile | Index titles and abstracts from a read-only copy of the local library, or use synced items from the Zotero API. | [Zotero](config/zotero.yaml) · [Embeddings](config/embedding.yaml) |
+| Discovery | Search OpenAlex and Crossref over a 30-day window. Rotate sources within request budgets. AMiner defaults to a separate shadow comparison. | [Sources](config/sources.yaml) · [Budget](config/network.yaml) |
+| Selection | Filter by topic, remove duplicates and previously sent papers, then balance the main list across research questions. | [Facets](config/research.yaml) · [Scoring](config/scoring.yaml) |
+| Additional sections | Merge watched authors, classic references and older method discoveries without counting the same work twice. | [Authors](config/authors.yaml) · [Citations](config/citations.yaml) |
 
-## Project Structure
-```text
-├─ src/                   # Main workflow modules
-├─ config/                # YAML configuration, including APIs and scoring weights
-├─ data/                  # Profile/cache/metric files (not version controlled)
-├─ reports/               # Generated RSS/HTML outputs
-└─ .github/workflows/     # GitHub Actions configuration
+The main list has up to 20 papers. Other sections explain why the issue can be longer. Semantic relevance accounts for 68% of the base score. When facet profiles exist, it blends library neighbors (40%) with the closest facet (60%). Author tracking does not boost the main score. See [ranking code](src/score_rank.py) and [priority rules](src/topic_matching.py).
+
+<a id="quick"></a>
+
+## 🚀 Run locally
+
+In an isolated Python 3.11 environment:
+
+```bash
+git clone https://github.com/lwz20210407/ZotWatch.git
+cd ZotWatch
+python -m pip install -r requirements.txt -r requirements-research.txt
+python -m src.check_config
+python tools/preview_report.py --open
 ```
 
-## Custom Configuration
-- `config/zotero.yaml`: Zotero API settings (`user_id` may be written as `${ZOTERO_USER_ID}` and injected through `.env` or GitHub Secrets).
-- `config/sources.yaml`: Data source toggles, categories, and time windows (default: 7 days).
-- `config/scoring.yaml`: Weights for similarity, journal quality, and related factors, with support for manual whitelists.
+The fixture preview writes `reports/preview/preview-web.html` and `preview-mail.html`. No Zotero account is needed. Leave `EMBEDDING_API_KEY` unset to avoid calling the translation service.
 
-## FAQ
-- **Cache is stale**: Candidate lists are cached for 12 hours by default. Delete `data/cache/candidate_cache.json` to force a refresh.
-- **No targeted retrieval for active journals**: Make sure `profile --full` has been run so that `data/profile.json` is generated.
-- **No recommendations returned**: Check whether all candidates fall outside the 7-day window, or whether the preprint ratio limit is too strict. You can adjust `--top`, the day threshold in `_filter_recent`, or `max_ratio`.
+To use your library, set `local.data_dir` in [zotero.yaml](config/zotero.yaml) to the directory containing `zotero.sqlite`. Review collection keys and exclusions. Put `EMBEDDING_API_KEY` in an untracked `.env` and preferably set `OPENALEX_API_KEY`. Run in a separate working copy: generated files may replace same-day output.
 
-## License
-This project is licensed under the [MIT License](LICENSE).
+```bash
+python -m src.cli profile --local --bundle
+python -m src.cli verify-profile
+python -m src.cli watch --prebuilt-profile --rss --report --top 20 --defer-history
+python -m src.cli notify --dry-run
+```
+
+Inspect `reports/report-YYYYMMDD.html`, `reports/feed.xml` and `reports/email-preview.eml`. The last command does not send email. Leave the staged history uncommitted for previews.
+
+<a id="deploy"></a>
+
+## 📬 Deploy your own weekly digest
+
+1. In **your own copy**, adapt the research topics, tracked entities, author IDs, seed papers, scoring rules and the `feedback_owner` / `feedback_repository` settings. Initialize a new copy’s [paper history](data/watch-state/state.json) to `{"version":1,"sent":{}}` and [weekly ledger](data/watch-state/scheduled-deliveries.json) to `{}`. Review inherited reports and caches before publishing. Never reset a live deployment this way.
+2. Enable GitHub Actions and set the Pages source to **GitHub Actions**. Allow the workflow to write delivery history and reservation tags. Set repository secrets as below.
+3. Upload `data/profile-bundle.tar.gz` as an asset of a **draft** release tagged `profile-latest`. Keep it unpublished. Alternatively, provide the Zotero API credentials for synced items. If the download fails, the workflow attempts the API path. The Windows [refresh script](tools/refresh_profile.ps1) targets this repository explicitly: change `--repo` before using it.
+4. In **Actions → Weekly Watch & RSS → Run workflow**, select `main` and **check `dry_run`**. Inspect the `watch-state-v1` artifact. This uses real API calls but skips email, Pages deployment and delivery accounting.
+
+| Secret | Purpose |
+| :--- | :--- |
+| `EMBEDDING_API_KEY` | Required by the workflow, also used for translation by default |
+| `ZOTERO_USER_ID`, `ZOTERO_API_KEY` | Only for the synced-library path |
+| `EMAIL_TO`, `SMTP_HOST`, `SMTP_USERNAME`, `SMTP_PASSWORD` | Real delivery; `SMTP_PORT` defaults to 587 and `SMTP_FROM` to the username |
+| `OPENALEX_API_KEY`, `OPENALEX_MAILTO`, `CROSSREF_MAILTO`, `AMINER_API_KEY`, `HC_PING_URL` | Source credentials, contact addresses and optional heartbeat |
+
+> [!WARNING]
+> Use `trigger=scheduled` with `dry_run=false` for a real weekly delivery or retry. The manual dispatch default, `trigger=manual`, **bypasses weekly deduplication**. If SMTP acceptance is uncertain, check the mailbox and provider logs before retrying.
+
+This deployment uses cron-job.org on Thursdays at 15:30 and 17:00 Beijing time. GitHub also schedules runs at 15:30, 17:30 and 19:30. The external jobs are not copied when you fork. Scheduled runs check the Beijing ISO week and a pre-send reservation. Email precedes Pages deployment. [Delivery workflow](.github/workflows/daily_watch.yml) · [Scheduling notes in Chinese](docs/precise-schedule.md)
+
+**Privacy and cost.** The default remote encoder receives paper text and may incur charges. Ranking relies on metadata. The web-only comparison can also send excerpts of open-access PDFs to a model; disable `method_comparison` in [research.yaml](config/research.yaml) to skip it. Review [translation settings](config/translation.yaml), reports, artifacts, feedback and caches before sharing. Never publish the profile bundle or commit credentials.
+
+## 🛠 Development and license
+
+Run `python -m src.check_config` and `python -B tools/run_offline_tests.py` before proposing changes. [Feedback regression examples](tests/test_feedback_1224.py) cover both the main list and watched authors.
+
+Based on [Yorks0n/ZotWatch](https://github.com/Yorks0n/ZotWatch). Code is available under the [MIT License](LICENSE). Third-party papers and metadata remain subject to their respective terms.
+
+[Back to top ↑](#top)
+
+[weekly]: https://lwz20210407.github.io/ZotWatch/
+[archive]: https://lwz20210407.github.io/ZotWatch/archive.html
+[feed]: https://lwz20210407.github.io/ZotWatch/feed.xml
+[card]: https://lwz20210407.github.io/ZotWatch/report-20261224.html#p1
+[methods]: https://lwz20210407.github.io/ZotWatch/report-20261224.html#methods
+[lineage]: https://lwz20210407.github.io/ZotWatch/report-20261224.html#lineage
+[runs]: https://github.com/lwz20210407/ZotWatch/actions/workflows/daily_watch.yml

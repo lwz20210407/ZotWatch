@@ -2,8 +2,10 @@
 
 ## 2026-12-24 复核与故障处理
 
-当前 cron-job.org 只有一个外部任务：周四 15:30 北京时间，12 月 24 日 15:30:29 收到 204。
-这只是 GitHub 接受了触发，不表示发信成功。下面的双任务是**建议配置**，并非现状。
+本仓库的 cron-job.org 主任务与备用任务均已启用：每周四北京时间 **15:30 / 17:00**。
+12 月 24 日 15:30:29 主任务收到 204，仅表示 GitHub 接受了触发，并不表示发信成功。
+当天完成补发后，新建的 17:00 备用任务于 19:40 手动[试运行一次](https://github.com/lwz20210407/ZotWatch/actions/runs/51577367858)，
+确认 `guard` 识别 2026-W52 已投递，`watch`、`alert` 均跳过。外部任务不随仓库副本迁移。
 GitHub cron 另在 15:30 / 17:30 / 19:30 兜底，可能晚到。补发请用 main、trigger=scheduled、
 dry_run=false，先查当周 ledger 和 zotwatch-mail-YYYY-Www 标签。切勿用 manual 补发；
 不删除结果不明的 SMTP 占位。仅 Watch 已成功、发信明确跳过的失败批次才能用 recover_run。
@@ -35,7 +37,9 @@ workflow 里的 guard 按北京时间 ISO 周去重：
 - 外部定时器触发时带 `trigger=scheduled`，和 GitHub cron 一样受门控。
 - 本周第一次成功投递后，写入 `data/watch-state/scheduled-deliveries.json`。
 - 之后再来的触发（兜底 cron、第二个外部作业）读到这条记录，几秒内退出。
-- 手动运行（`trigger=manual`）和 dry run 不受门控，也不写记录，不会吞掉周四的推送。
+- 演练（`dry_run=true`）不检查周记录，也不发信、不记账。
+- 正式手动运行（`trigger=manual`）不检查或写入周投递记录，但会发信并写入论文历史，
+  使用独立的运行 ID 占位。不能用它模拟周去重或安全补发。
 
 正式周报先发邮件并记录投递，再部署 Pages。Pages 部署失败时会单独重试一次。
 每周正式邮件在 SMTP 提交前创建 `zotwatch-mail-YYYY-Www` 标签作为发送占位。即使投递后 Git 写回失败，后续周四触发也会识别该标签。认证前失败与 SMTP 明确拒绝接受时，可继续自动重试。如果连接中断导致投递结果不明，先核对 SMTP 日志或收件箱，再由维护者决定是否清理占位。
@@ -48,28 +52,28 @@ workflow 里的 guard 按北京时间 ISO 周去重：
 
 GitHub → Settings → Developer settings → Fine-grained tokens → Generate new token：
 
-- Resource owner：`lwz20210407`
+- Resource owner：自己的仓库所有者（本仓库为 `lwz20210407`）
 - Repository access：Only select repositories → `ZotWatch`
 - Repository permissions：只开 **Actions: Read and write**（Metadata: Read 会自动带上）
-- Expiration：按需。注意 token 一年不用会被 GitHub 自动吊销；每周调用一次就不会。
+- Expiration：按需设置，到期前更新两个作业的凭据。
 
-不要用 classic token，也不要给 Contents 权限。这个 token 泄露后，最多能触发、取消或删除 Actions 运行，
-推不了代码、读不了 secrets。
+只授权目标仓库所需的 Actions 权限，不额外授予 Contents 写权限。不要把令牌写进仓库、截图或日志。
 
 ### 2. 在 cron-job.org 建两个作业
 
-注册 https://console.cron-job.org （邮箱注册，免费）。每个作业填：
+在 [cron-job.org 控制台](https://console.cron-job.org) 创建作业。下表以本仓库为例，使用自己的副本时请替换 URL 中的所有者和仓库名。
 
 | 字段 | 值 |
 |---|---|
 | URL | `https://api.github.com/repos/lwz20210407/ZotWatch/actions/workflows/daily_watch.yml/dispatches` |
-| 时间 | 自定义：每周四，**15:00**；时区 **Asia/Shanghai**（整个流程约 30 分钟，邮件约 15:30 到） |
+| 时间 | 自定义：每周四 **15:30**（`30 15 * * 4`）；时区 **Asia/Shanghai** |
 | Request method | POST |
 | Headers | `Authorization: Bearer github_pat_…`（Bearer、空格、token 本身，不加尖括号）<br>`Accept: application/vnd.github+json`<br>`X-GitHub-Api-Version: 2022-11-28`<br>`Content-Type: application/json` |
 | Body | `{"ref":"main","inputs":{"dry_run":"false","trigger":"scheduled"}}` |
 | 通知 | 勾选：执行失败时、失败后恢复时、作业被自动停用时 |
 
-第二个作业完全相同，只把时间改成 **周四 17:00**，作为重试。15:00 那次已经投递的话，它几秒内就退出。
+复制第一个作业，修改名称、时间为 **周四 17:00**（`0 17 * * 4`），启用并保存。
+保留 `trigger=scheduled`。如果本周已投递，工作流只做检查，不再生成或发送周报。
 
 **历史记录（2026-10-05，非当前状态）**：两个作业 15:00 / 17:00 已建好；token 只有 ZotWatch 仓库的
 Actions 读写权限。测试运行返回 204，GitHub 在请求的同一秒建好运行（run 37280475729），guard 判定正确。
@@ -101,5 +105,5 @@ curl -i -X POST https://api.github.com/repos/lwz20210407/ZotWatch/actions/workfl
 
 - cron-job.org 自己也不承诺准点，失败不重试，所以配两个作业，再加 GitHub cron 兜底。
 - GitHub Actions 整体故障时，外部触发也救不了；第 4 步的心跳至少能让你及时知道。
-- 周四 15:00 之前如果手动跑过一次**正式**运行，并且选了 `trigger=scheduled`，当周自动推送会被跳过。
+- 周四 15:30 之前如果已通过 `trigger=scheduled` **成功投递**，当周自动推送会被跳过。
   手动运行默认是 `manual`，不受影响。
