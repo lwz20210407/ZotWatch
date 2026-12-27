@@ -1,10 +1,12 @@
+<div lang="zh-CN">
+
 <a id="top"></a>
 
 <div align="center">
 
 <a href="https://lwz20210407.github.io/ZotWatch/"><img src="docs/assets/readme/brand.svg" width="100%" alt="ZotWatch · 每周文献追踪，点击阅读最新一期"></a>
 
-**简体中文 · [English](README.en.md)**
+**简体中文 · <a href="README.en.md" lang="en">English</a>**
 
 # ZotWatch · 基于 Zotero 的文献追踪与每周订阅
 
@@ -17,9 +19,9 @@
 [![RSS](https://img.shields.io/badge/RSS-Subscribe-e77818?style=flat-square&logo=rss&logoColor=white)][feed]
 [![License](https://img.shields.io/badge/License-MIT-2ea44f?style=flat-square)](LICENSE)
 
-**[📖 阅读最新周报][weekly]　·　[🗓 往期归档][archive]　·　[📡 订阅 RSS][feed]　·　[运行记录][runs]**
+**[📖 阅读最新周报][weekly] · [🗓 往期归档][archive] · [📡 订阅 RSS][feed] · [运行记录][runs]**
 
-[核心功能](#features)　·　[操作演示](#demo)　·　[网页图解](#gallery)　·　[定制订阅](#personalize)　·　[快速开始](#quick)　·　[自动部署](#deploy)　·　[常见问题](#faq)
+[核心功能](#features) · [操作演示](#demo) · [网页图解](#gallery) · [定制订阅](#personalize) · [快速开始](#quick) · [自动部署](#deploy) · [常见问题](#faq)
 
 </div>
 
@@ -50,7 +52,7 @@ ZotWatch 根据你的 Zotero 文库和订阅设置，每周检索公开学术数
 
 <a href="https://lwz20210407.github.io/ZotWatch/report-20261224.html"><img src="docs/assets/readme/walkthrough.gif" width="100%" alt="ZotWatch 操作演示：筛选论文、显示中文摘要、比较方法、回溯引文、批量导出 Zotero RIS"></a>
 
-<p align="center"><sub>33 秒操作演示　·　<a href="https://lwz20210407.github.io/ZotWatch/report-20261224.html">打开演示周报</a>　·　<a href="docs/assets/readme/walkthrough.gif">原始动图</a>　·　<a href="docs/assets/readme/issue-19.png">静态全景</a></sub></p>
+<p align="center">33 秒操作演示 · <a href="https://lwz20210407.github.io/ZotWatch/report-20261224.html">打开演示周报</a> · <a href="docs/assets/readme/walkthrough.gif">原始动图</a> · <a href="docs/assets/readme/issue-19.png">静态全景</a></p>
 
 <a id="gallery"></a>
 
@@ -68,14 +70,14 @@ ZotWatch 根据你的 Zotero 文库和订阅设置，每周检索公开学术数
 
 <table>
 <tr>
-  <td width="33%" valign="top"><b>本期概览</b><br><br><a href="docs/assets/readme/gallery/overview.png"><img src="docs/assets/readme/gallery/overview.png" width="100%" alt="本期概览 · 先看推送与必读数，再看候选和去重规模。"></a><br><sub>先看推送与必读数，再看候选和去重规模。</sub></td>
-  <td width="33%" valign="top"><b>专栏与快速筛选</b><br><br><a href="docs/assets/readme/gallery/shortcuts.png"><img src="docs/assets/readme/gallery/shortcuts.png" width="100%" alt="专栏与快速筛选 · 直达对比表或引文区，也可以只看必读。"></a><br><sub>直达对比表或引文区，也可以只看必读。</sub></td>
-  <td width="33%" valign="top"><b>本期期刊</b><br><br><a href="docs/assets/readme/gallery/journals.png"><img src="docs/assets/readme/gallery/journals.png" width="100%" alt="本期期刊 · 看本期论文集中在哪些期刊。"></a><br><sub>看本期论文集中在哪些期刊。</sub></td>
+  <td width="33%" valign="top"><b>本期概览</b><br><br><a href="docs/assets/readme/gallery/overview.png"><img src="docs/assets/readme/gallery/overview.png" width="100%" alt="本期概览 · 先看推送与必读数，再看候选和去重规模。"></a><br>先看推送与必读数，再看候选和去重规模。</td>
+  <td width="33%" valign="top"><b>专栏与快速筛选</b><br><br><a href="docs/assets/readme/gallery/shortcuts.png"><img src="docs/assets/readme/gallery/shortcuts.png" width="100%" alt="专栏与快速筛选 · 直达对比表或引文区，也可以只看必读。"></a><br>直达对比表或引文区，也可以只看必读。</td>
+  <td width="33%" valign="top"><b>本期期刊</b><br><br><a href="docs/assets/readme/gallery/journals.png"><img src="docs/assets/readme/gallery/journals.png" width="100%" alt="本期期刊 · 看本期论文集中在哪些期刊。"></a><br>看本期论文集中在哪些期刊。</td>
 </tr>
 <tr>
-  <td width="33%" valign="top"><b>本期目录</b><br><br><a href="docs/assets/readme/gallery/contents.png"><img src="docs/assets/readme/gallery/contents.png" width="100%" alt="本期目录 · 色点对应方向，点击题名跳到正文卡片。"></a><br><sub>色点对应方向，点击题名跳到正文卡片。</sub></td>
-  <td width="33%" valign="top"><b>兴趣画像</b><br><br><a href="docs/assets/readme/gallery/profile.png"><img src="docs/assets/readme/gallery/profile.png" width="100%" alt="兴趣画像 · 条形长度反映库内积累，不是本期推荐分。"></a><br><sub>条形长度反映库内积累，不是本期推荐分。</sub></td>
-  <td width="33%" valign="top"><b>往期与订阅</b><br><br><a href="docs/assets/readme/gallery/archive.png"><img src="docs/assets/readme/gallery/archive.png" width="100%" alt="往期与订阅 · 按日期和篇数找回旧刊，或复制 RSS 链接。"></a><br><sub>按日期和篇数找回旧刊，或复制 RSS 链接。</sub></td>
+  <td width="33%" valign="top"><b>本期目录</b><br><br><a href="docs/assets/readme/gallery/contents.png"><img src="docs/assets/readme/gallery/contents.png" width="100%" alt="本期目录 · 色点对应方向，点击题名跳到正文卡片。"></a><br>色点对应方向，点击题名跳到正文卡片。</td>
+  <td width="33%" valign="top"><b>兴趣画像</b><br><br><a href="docs/assets/readme/gallery/profile.png"><img src="docs/assets/readme/gallery/profile.png" width="100%" alt="兴趣画像 · 条形长度反映库内积累，不是本期推荐分。"></a><br>条形长度反映库内积累，不是本期推荐分。</td>
+  <td width="33%" valign="top"><b>往期与订阅</b><br><br><a href="docs/assets/readme/gallery/archive.png"><img src="docs/assets/readme/gallery/archive.png" width="100%" alt="往期与订阅 · 按日期和篇数找回旧刊，或复制 RSS 链接。"></a><br>按日期和篇数找回旧刊，或复制 RSS 链接。</td>
 </tr>
 </table>
 
@@ -218,7 +220,7 @@ python tools/preview_report.py --open
 
 <p align="center">
   <img src="docs/assets/readme/email.png" width="600" alt="无密钥模式下的邮件样例，包含完整周报入口和两篇必读论文的标题"><br>
-  <sub>本地样例邮件（节选），未调用翻译服务。这里的期号和篇目是演示数据。</sub>
+  本地样例邮件（节选），未调用翻译服务。这里的期号和篇目是演示数据。
 </p>
 
 ### 再用自己的文库跑一期
@@ -348,7 +350,9 @@ python -B tools/run_offline_tests.py
 
 <div align="center">
 
-**[最新周报][weekly]　·　[往期周报][archive]　·　[订阅 RSS][feed]　·　[返回顶部 ↑](#top)**
+**[最新周报][weekly] · [往期周报][archive] · [订阅 RSS][feed] · [返回顶部 ↑](#top)**
+
+</div>
 
 </div>
 

@@ -4,7 +4,7 @@
 
 <a href="https://lwz20210407.github.io/ZotWatch/"><img src="docs/assets/readme/brand.svg" width="100%" alt="ZotWatch · Weekly Research Digest — open the latest issue"></a>
 
-**[简体中文](README.md) · English**
+**<a href="README.md" lang="zh-CN">简体中文</a> · English**
 
 # ZotWatch · Weekly Literature Alerts for Zotero
 
@@ -50,7 +50,7 @@ Scan the shortlist in **email**, compare papers in the **web edition**, or subsc
 
 <a href="https://lwz20210407.github.io/ZotWatch/report-20261224.html"><img src="docs/assets/readme/walkthrough.gif" width="100%" alt="Filter papers, reveal translations, compare methods, trace shared references and export selected papers as RIS"></a>
 
-<p align="center"><sub>33-second walkthrough · <a href="https://lwz20210407.github.io/ZotWatch/report-20261224.html">Try the demo issue</a> · <a href="docs/assets/readme/walkthrough.gif">Full-size GIF</a> · <a href="docs/assets/readme/issue-19.png">Static overview</a></sub></p>
+<p align="center">33-second walkthrough · <a href="https://lwz20210407.github.io/ZotWatch/report-20261224.html">Try the demo issue</a> · <a href="docs/assets/readme/walkthrough.gif">Full-size GIF</a> · <a href="docs/assets/readme/issue-19.png">Static overview</a></p>
 
 <a id="gallery"></a>
 
@@ -68,14 +68,14 @@ On a wide screen, **filter on the left, read in the center and navigate on the r
 
 <table>
 <tr>
-  <td width="33%" valign="top"><b>Issue summary</b><br><br><a href="docs/assets/readme/gallery/overview.png"><img src="docs/assets/readme/gallery/overview.png" width="100%" alt="Issue summary · Compare the reading list with the original candidate pool."></a><br><sub>Compare the reading list with the original candidate pool.</sub></td>
-  <td width="33%" valign="top"><b>Shortcuts and filters</b><br><br><a href="docs/assets/readme/gallery/shortcuts.png"><img src="docs/assets/readme/gallery/shortcuts.png" width="100%" alt="Shortcuts and filters · Jump to methods or references, or show only must-reads."></a><br><sub>Jump to methods or references, or show only must-reads.</sub></td>
-  <td width="33%" valign="top"><b>Journals in this issue</b><br><br><a href="docs/assets/readme/gallery/journals.png"><img src="docs/assets/readme/gallery/journals.png" width="100%" alt="Journals in this issue · See which venues contributed the most papers."></a><br><sub>See which venues contributed the most papers.</sub></td>
+  <td width="33%" valign="top"><b>Issue summary</b><br><br><a href="docs/assets/readme/gallery/overview.png"><img src="docs/assets/readme/gallery/overview.png" width="100%" alt="Issue summary · Compare the reading list with the original candidate pool."></a><br>Compare the reading list with the original candidate pool.</td>
+  <td width="33%" valign="top"><b>Shortcuts and filters</b><br><br><a href="docs/assets/readme/gallery/shortcuts.png"><img src="docs/assets/readme/gallery/shortcuts.png" width="100%" alt="Shortcuts and filters · Jump to methods or references, or show only must-reads."></a><br>Jump to methods or references, or show only must-reads.</td>
+  <td width="33%" valign="top"><b>Journals in this issue</b><br><br><a href="docs/assets/readme/gallery/journals.png"><img src="docs/assets/readme/gallery/journals.png" width="100%" alt="Journals in this issue · See which venues contributed the most papers."></a><br>See which venues contributed the most papers.</td>
 </tr>
 <tr>
-  <td width="33%" valign="top"><b>Contents</b><br><br><a href="docs/assets/readme/gallery/contents.png"><img src="docs/assets/readme/gallery/contents.png" width="100%" alt="Contents · Dots identify topics. A title jumps to its paper card."></a><br><sub>Dots identify topics. A title jumps to its paper card.</sub></td>
-  <td width="33%" valign="top"><b>Library profile</b><br><br><a href="docs/assets/readme/gallery/profile.png"><img src="docs/assets/readme/gallery/profile.png" width="100%" alt="Library profile · Bar lengths represent library counts, not scores."></a><br><sub>Bar lengths represent library counts, not scores.</sub></td>
-  <td width="33%" valign="top"><b>Archive and RSS</b><br><br><a href="docs/assets/readme/gallery/archive.png"><img src="docs/assets/readme/gallery/archive.png" width="100%" alt="Archive and RSS · Revisit a dated issue or copy the feed link."></a><br><sub>Revisit a dated issue or copy the feed link.</sub></td>
+  <td width="33%" valign="top"><b>Contents</b><br><br><a href="docs/assets/readme/gallery/contents.png"><img src="docs/assets/readme/gallery/contents.png" width="100%" alt="Contents · Dots identify topics. A title jumps to its paper card."></a><br>Dots identify topics. A title jumps to its paper card.</td>
+  <td width="33%" valign="top"><b>Library profile</b><br><br><a href="docs/assets/readme/gallery/profile.png"><img src="docs/assets/readme/gallery/profile.png" width="100%" alt="Library profile · Bar lengths represent library counts, not scores."></a><br>Bar lengths represent library counts, not scores.</td>
+  <td width="33%" valign="top"><b>Archive and RSS</b><br><br><a href="docs/assets/readme/gallery/archive.png"><img src="docs/assets/readme/gallery/archive.png" width="100%" alt="Archive and RSS · Revisit a dated issue or copy the feed link."></a><br>Revisit a dated issue or copy the feed link.</td>
 </tr>
 </table>
 
@@ -212,7 +212,7 @@ The fixture preview writes `reports/preview/preview-web.html` and `preview-mail.
 
 <p align="center">
   <img src="docs/assets/readme/email.png" width="600" alt="Local email preview with a link to the full issue and the two must-read titles"><br>
-  <sub>Sample email without translation credentials. The issue number and papers are fixture data.</sub>
+  Sample email without translation credentials. The issue number and papers are fixture data.
 </p>
 
 To use your library, set `local.data_dir` in [zotero.yaml](config/zotero.yaml) to the directory containing `zotero.sqlite`. Review collection keys and exclusions. Put `EMBEDDING_API_KEY` in an untracked `.env` and preferably set `OPENALEX_API_KEY`. Run in a separate working copy: generated files may replace same-day output.
