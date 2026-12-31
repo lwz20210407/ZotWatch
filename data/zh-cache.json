@@ -1983,5 +1983,135 @@
 "title_zh": "12.7 mm API弹冲击下冷轧装甲级钢的弹道性能与失效行为",
 "tldr": "研究冷轧装甲级钢在12.7 mm API弹冲击下的弹道性能和失效行为，得到其抗冲击特性。",
 "abstract_zh": ""
+},
+"eabc28abdf7057cd": {
+"title_zh": "过去十年的共晶高熵合金研究进展、挑战与展望",
+"tldr": "综述共晶高熵合金设计与加工方法，分析其相组成、微观结构异质性和界面特性对性能的影响。",
+"abstract_zh": "共晶高熵合金（EHEAs）结合多组元合金设计与共晶凝固，能够开发出具有可调机械和功能特性的多相微观结构。过去十年，合金设计和加工技术的进步扩展了EHEA的成分范围，并揭示了相组成、微观结构异质性和界面特性在决定其性能中的关键作用。本文批判性地考察了基于经验热物理准则、CALPHAD、机器学习和高通量筛选的合金设计策略，重点分析其预测能力、局限性和实验验证。系统讨论了铸造、定向凝固、热机械加工、增材制造和粉末冶金对相选择和分层微观结构演化的效应。特别关注不同温度和尺度下的力学行为与变形机制，包括应变分区、界面相互作用、析出强化和损伤演化。同时评估了摩擦学、氧化、腐蚀和电化学与催化性能的进展，考虑了材料形式、测试条件和当前应用阶段。尽管取得了显著进展，仍存在一些基本挑战，包括在高维系统中预测共晶成分、控制相界化学、分层微观结构的长期稳定性、损伤定位以及在规模化过程中微观结构的均匀性。解决这些挑战对于建立可靠的加工-微观结构-性能关系并推动EHEAs在工程应用中的发展至关重要。"
+},
+"dceafadbac2e13e9": {
+"title_zh": "金属中由内部氢压引起的气泡生长建模",
+"tldr": "基于GTN模型模拟氢压与机械载荷共同作用下金属气泡生长行为，揭示氢压对延性的影响。",
+"abstract_zh": "本研究提出了一种GTN模型的改进形式，用于模拟在内部氢压和外部机械载荷共同作用下金属中气泡的生长。采用瞬态氢在孔洞中的捕获来评估内部氢压的演变。当内部压力超过位错环穿刺阈值时，氢诱导的气泡内部压力会加速气泡生长。基于Greenwood平衡模型对小气泡和广义塑性理论对大气泡的环穿刺压力进行了修正，考虑了材料的变形历史。该模型通过UMAT和UMATHT子程序在Abaqus有限元软件中实现。通过在不同载荷条件下对氢充电管道钢进行拉伸试验的模拟，展示了模型的响应。结果表明，内部氢压促进的气泡生长会导致延性显著降低。"
+},
+"c8e78dbec4d7d358": {
+"title_zh": "使用CT和GTN模型分析降解挤压Mg-10Gd在恒位移C环测试中的应变分布",
+"tldr": "通过CT和GTN模型研究Mg-10Gd在生物降解条件下的应变分布与形态变化关系。",
+"abstract_zh": "镁基可降解骨植入物因其在骨治疗中的潜力而受到高度关注。它们不仅表现出优异的机械性能，与骨相容性良好，还允许临时植入物在治疗成功后自行溶解。然而，镁在生物条件下的降解过程复杂且尚未完全理解。除了合金成分和化学环境等因素外，施加的载荷对降解的影响也需要更深入的研究，因为显然植入材料在人体内会受到载荷作用。为此，样品在接近生理条件的环境下经历静态拉伸和压缩应变后进行降解。通过扫描2D X射线衍射研究样品在C环形状下的应变分布变化，随后利用Gurson-Tvergaard-Needleman（GTN）模型模拟观察到的应变行为，同时利用微计算机断层扫描（CT）跟踪结构变化。这使得样品的应变分布与其降解过程中发生的形态变化之间建立了关联。研究表明，拉伸和压缩应变会引发不同的降解响应，从强烈的均匀降解到应力腐蚀裂纹。"
+},
+"85e85cae9684878f": {
+"title_zh": "AZ31镁合金在低温小变形下的各向异性塑性适应机制研究",
+"tldr": "通过实验和VPSC模拟揭示AZ31镁合金在低温小变形下的各向异性塑性适应与变形模式竞争机制。",
+"abstract_zh": "揭示六方密堆积金属在亚零度条件下的早期变形机制对于低温尺寸成形和性能优化至关重要。本研究系统地考察了在25 °C至−196 °C温度范围内，沿轧制方向（RD）和法向方向（ND）对具有强基面织构的AZ31镁合金板进行0.05小压缩应变时的各向异性塑性适应和织构演化。实验观察和VPSC模拟表明，变形模式之间临界解析切应力（CRSS）比值的温度依赖性变化在低温小变形下的各向异性塑性适应、变形模式竞争和织构演化中起关键作用。在RD压缩（⊥c轴）过程中，VPSC建模显示冷却至−196 °C使估计的CRSSTTW/CRSSbasal比值从16降至10，加速了{10-12}张力孪生（TTW）并强化了孪生织构。此外，估计的孪生-孪生相互作用边界长度分数增加（7.4°, 60°, 和60.4°）表明低温变形可能促进孪生-孪生相互作用，这与孪生诱导晶粒细化共同作用，可能提高流动应力。在ND压缩（||c轴）过程中，VPSC分析表明CRSSpyramidal/CRSSbasal比值从44降至35，增强了由锥面滑移引起的应变适应，导致了明显的双峰基面织构和频繁的非Schmid TTW激活。本研究揭示了低温小应变变形机制的基本准则，为镁合金低温精密加工和微观结构调控提供了关键的定量指导。"
+},
+"6b531e7b3776e8fa": {
+"title_zh": "Q355B钢不同厚度的Johnson-Cook模型校准",
+"tldr": "校准不同厚度Q355B钢的Johnson-Cook模型，以准确描述其力学响应。",
+"abstract_zh": ""
+},
+"719dd88d3f414939": {
+"title_zh": "EN AW 2024 T351铝合金的缺口和应变率依赖性Johnson-Cook参数校准研究",
+"tldr": "校准EN AW 2024 T351铝合金的Johnson-Cook参数，以描述其力学和热响应的应变率和缺口效应。",
+"abstract_zh": ""
+},
+"cab219487116c3b1": {
+"title_zh": "基于改进Johnson–Cook模型的LA103Z Mg-Li合金切削过程中的热力学行为研究",
+"tldr": "通过改进Johnson–Cook模型研究LA103Z Mg-Li合金在切削过程中的热力学行为。",
+"abstract_zh": ""
+},
+"9de07b38ceb1f94d": {
+"title_zh": "基于Johnson–Cook模型的A508-III钢动态断裂行为研究",
+"tldr": "利用Johnson–Cook模型分析A508-III钢的动态断裂行为，揭示其断裂机制。",
+"abstract_zh": ""
+},
+"7750be389c1b2efe": {
+"title_zh": "基于Johnson-Cook模型的6061铝合金本构关系研究",
+"tldr": "研究6061铝合金的本构关系，采用Johnson-Cook模型，获得其在不同应变率下的力学性能参数。",
+"abstract_zh": ""
+},
+"1ada59ae1ae1a308": {
+"title_zh": "一种统一的Gurson型相场模型用于模拟延性金属的多模式断裂",
+"tldr": "提出统一的Gurson型相场模型，用于模拟延性金属的多模式断裂行为，提升模型的适用性和准确性。",
+"abstract_zh": ""
+},
+"741205ef05638517": {
+"title_zh": "基于符号回归和理论分析的新应变率依赖断裂模型",
+"tldr": "构建新应变率依赖断裂模型，结合符号回归和理论分析，提高对材料断裂行为的预测能力。",
+"abstract_zh": ""
+},
+"cd05c88bf0474f5c": {
+"title_zh": "通过原位热处理实现Ti-6Al-4V激光粉末床熔融成形中强度与延性的协同优化",
+"tldr": "对Ti-6Al-4V材料，通过激光粉末床熔融成形与原位热处理，实现强度与延性的协同优化。",
+"abstract_zh": ""
+},
+"950523ab08e6f03e": {
+"title_zh": "通过微压缩测试与有限元建模推断增材制造铝的本构行为",
+"tldr": "对增材制造AlSi10Mg材料，通过高通量微压缩测试与有限元建模，建立本构模型与全局结构响应的对应关系。",
+"abstract_zh": "This paper presents an integrated experimental–numerical framework for characterizing the constitutive behavior of additively manufactured AlSi10Mg produced by Laser Powder Bed Fusion (PBF‐LB/M). The mechanical response of PBF‐LB/M components is governed not only by the selected process parameters, but also by component geometry and size, which influence the local thermal history and consequently lead to variations in the resulting mechanical properties. To address the need for efficient size‐dependent material characterization, high‐throughput micro‐compression testing (MCT) of miniature cylindrical specimens directly attached to the build plate is employed as a rapid and material‐efficient screening methodology. The present study focuses on the development of a \"numerical bridge\" for translating experimentally measured force–displacement responses into intrinsic constitutive laws. Owing to the complex boundary conditions inherent to on‐plate MCT—including substrate‐induced lateral constraints and friction‐driven multiaxial stress states—a direct analytical conversion of the measured force–displacement data into stress–strain relationships is not feasible. To overcome this limitation, a finite element‐based inverse parameter identification strategy is established using a series of forward simulations with systematically varied constitutive parameters. The resulting numerical force–displacement responses are correlated with the experimental MCT data to establish a unique relationship between the measured global structural response and the underlying localized constitutive behavior. The proposed framework provides the physical and computational foundation for future extensions toward cyclic constitutive modeling and fracture mechanics‐based fatigue assessment of complex additively manufactured components."
+},
+"fbb74736ea860d36": {
+"title_zh": "316L、Ti-6Al-4V及双材料316L/Ti-6Al-4VDED试样的压缩力学响应",
+"tldr": "对316L、Ti-6Al-4V及双材料316L/Ti-6Al-4V试样，研究其准静态压缩响应，发现双材料试样具有良好的承载能力和变形能力。",
+"abstract_zh": "Directed energy deposition (DED) enables the fabrication of metallic components with tailored material compositions, yet the compressive response of dual-material combinations remains insufficiently characterized. This study comparatively investigates the quasi-static compressive response of AISI 316L stainless steel, Ti-6Al-4V, and a dual-material 316L/Ti-6Al-4V configuration fabricated by laser-based DED. The deposited specimens were machined and subjected to compression testing with reference to ASTM E9, while selected specimens were also examined under subsequent loading conditions. The three material systems exhibited distinct mechanical responses. The 316L specimens deformed predominantly by buckling, with apparent 0.2% offset yield stresses of 449–517 MPa and nominal final compressive strains of 35–45%. Among the specimens tested without prior loading, Ti-6Al-4V exhibited the highest apparent yield stresses (860–918 MPa), with fracture occurring along inclined shear planes at nominal compressive strains of 19–25%. The dual-material specimens exhibited apparent yield stresses of approximately 483 MPa, maximum recorded compressive stresses of 1287–1294 MPa, and substantial deformation capacity, reaching nominal final compressive strains of 43–44%. The apparent compressive moduli ranged from 9.42 to 11.03 GPa for 316L, 15.44 to 19.51 GPa for Ti-6Al-4V, and 10.22 to 10.70 GPa for the dual-material specimens tested without prior loading. Previously loaded specimens exhibited higher apparent yield stresses, reaching approximately 1252 MPa, and nominal final compressive strains of 13–32% during subsequent loading. Overall, the investigated dual-material configuration demonstrated a favorable combination of load-bearing capacity and compressive deformation capability, highlighting its potential for engineering applications requiring tailored mechanical performance."
+},
+"7eb14ba839bdd1dc": {
+"title_zh": "淬火30MnB5钢板在局部冲击载荷下的应力状态",
+"tldr": "对淬火30MnB5钢板，采用Johnson-Cook塑性模型与硬度测量，研究其在局部冲击载荷下的应力状态。",
+"abstract_zh": "Purpose. To establish the features of the stress state formation in a plate of quenched boron-bearing 30MnB5 steel under local impulsive loading using the Johnson-Cook plasticity model with parameters determined from in-house hardness measurements. Research methods. The explicit finite element method in Abaqus/Explicit, the Johnson-Cook plasticity model, computational and experimental identification of the yield stress from hardness with standardised hardness-to-strength conversion, and analytical estimation of elastic wave velocities. Results. The yield stress of the quenched steel estimated from hardness was adopted as the initial constant of the model. At the final stage of the simulation the plate passes into elastic bending with minimum stresses at the mid-plane, whereas stresses exceeding the yield stress are localised only in the contact zone. According to the model, the peak contact stress corresponds to an unrealistically large plastic strain, i.e. it is a local, discretisation-dependent quantity. Scientific novelty. For the first time for quenched 30MnB5 steel it is proposed to determine the initial yield stress of the Johnson-Cook model from hardness without dynamic tests, and it is shown that under local impulsive loading plastic flow is confined to the contact zone, while the rest of the plate deforms elastically according to the bending pattern with a neutral mid-plane. Practical value. The approach makes it possible to assess the stress state of protective and structural elements made of quenched boron steels when dynamic test data are unavailable, and it justifies the use of integral indicators instead of peak contact stresses."
+},
+"b6e7430b904712c3": {
+"title_zh": "低温暴露配置对AA6082-T6铝合金性能的影响",
+"tldr": "对AA6082-T6铝合金，研究其在-80°C开放和密封暴露下的机械、结构、摩擦学和腐蚀性能变化。",
+"abstract_zh": "The growing interest in hydrogen-powered aircraft has highlighted the need to understand the low-temperature performance of aerospace aluminium alloys. This study investigates the mechanical, structural, tribological and corrosion behaviour of AA6082-T6 following exposure at −80 °C for 24 and 48 h under open and sealed conditions. Characterisation involved tensile, hardness, XRD, wear, electrochemical and SEM analyses. At both durations, open exposure was associated with greater reductions in ultimate tensile strength (11.0–14.9%) than sealed exposure (4.9–9.8%). Predominantly ductile fracture characteristics and the FCC α-Al structure were retained across all conditions. Specific wear rate increased by 41.5–52.2% under open exposure, compared with 17.0–22.4% under sealed exposure. Corrosion rates increased from 0.029 mm year⁻¹ for the base material to 0.069–0.105 mm year⁻¹ under open exposure and 0.035–0.046 mm year⁻¹ under sealed exposure. Open specimens also exhibited visible frost formation and shorter post-exposure warming times. Overall, open exposure was associated with greater deterioration in retained mechanical, tribological and corrosion performance, highlighting the importance of exposure configuration alongside temperature and duration when assessing aluminium alloys for low-temperature applications."
+},
+"29a2191726476308": {
+"title_zh": "退火对热轧焊接Al/钢复合材料微观结构梯度和拉伸性能的影响",
+"tldr": "对热轧焊接Al/钢复合材料，研究退火对其微观结构梯度和拉伸性能的影响，发现退火显著改变其变形机制。",
+"abstract_zh": "Layered composite sheets are widely used in structural, automotive, energy, and aerospace engineering because they combine distinct properties such as high strength-to-weight ratios, corrosion resistance, and thermal conductivity that single materials cannot achieve alone. Hot roll bonding of aluminum to stainless steel is complicated by pronounced differences in flow stress and thermal softening behavior between the two metals. In this study, AA1070/STS304 laminates were hot-roll-bonded at 450 and 500 °C and annealed at 500 °C for up to 24 h. Flow-stress mismatch controlled the final geometry, yielding comparable total laminate thicknesses (∼2.2 mm) at 450 and 500 °C despite greater STS thinning at 500 °C. Electron backscatter diffraction and microhardness mapping showed a strong through-thickness gradient in the as-bonded Al layer caused by rolling. As-bonded laminates reached (163.3±25.0) MPa 0.2% offset yield strength (UTS=(223.8±1.3) MPa) due to strain hardening (39.1 HV0.1 in Al and 270.4 HV0.1 in STS) and interfacial constraint. Annealing caused rapid recrystallization in Al within 1 h, reducing bulk hardness by 41.7% (47.3% at the edges) to ∼22.8 HV0.1, while STS peaked at 302.2 HV0.1. Annealing shifted fracture from shear instability to ductile rupture, increasing fracture strain from 0.428±0.048 to 0.686±0.051 and improving formability."
+},
+"f2235df2681f5fcb": {
+"title_zh": "将晶粒尺寸效应整合到304HCu不锈钢蠕变变形的连续损伤力学模型中",
+"tldr": "对304HCu不锈钢，研究其在不同晶粒尺寸下的蠕变变形行为，并建立晶粒尺寸依赖的连续损伤力学模型。",
+"abstract_zh": "Grain size effect on creep deformation behaviour of 304HCu SS, at 180 MPa and 923 K, is discussed and modelled in the manuscript. Among the grain sizes (10, 20, 30, 60 and 180 µm) studied, the material exhibits maximum creep rupture life with lowest creep rate at 30 μm. Further, the 30 μm grain size shows less tendency for damage accumulation. Detailed microstructural investigations were carried out on initial and creep-tested samples to probe the grain size effect on creep behaviour, and modelled in the framework of a grain size-dependent continuum damage mechanics (CDM) approach. The microstructure-based damage in the present study pertains to creep cavitation damage due to precipitate decohesion in finer grain sizes (10–30 μm) and grain-boundary sliding (GBS) in coarser grain sizes (60–180 μm), and the same is considered in the CDM modelling. To address the grain size effect on creep cavitation and life, grain size-dependent damage parameter (‘ m ’) was formulated and incorporated in the CDM model. The values of all CDM parameters were optimized with an in-house developed code using a genetic algorithm. The fitted creep curves and life, using grain size-dependent CDM model, are in agreement with the experimental data. In addition, the model was also used to predict additional experimental results from creep tests conducted on grain sizes of 20 μm and 30 μm at a higher stress level of 200 MPa and at 923 K, and the simulated creep curves were also in par with the experimental creep curves."
+},
+"634b803bf026e53a": {
+"title_zh": "316LN奥氏体不锈钢应力状态依赖的延性断裂起始与失效特性",
+"tldr": "研究316LN奥氏体不锈钢在不同应力状态下的延性断裂起始与失效特性，通过实验和模拟分析其断裂行为。",
+"abstract_zh": ""
+},
+"5c1dc47fa8604a26": {
+"title_zh": "金属材料延性失效的相场断裂建模",
+"tldr": "开发相场断裂框架预测金属材料延性失效，结合实验验证其在结构和微观尺度的预测能力。",
+"abstract_zh": "延性断裂是金属构件在过载或冲击载荷下发生大塑性变形时的主要失效模式。其预测仍然具有挑战性，因为局部损伤模型存在病理网格依赖问题。本论文开发了一种用于金属材料延性失效的相场断裂框架，并评估其在结构和微观尺度上的预测能力。在模型中，当塑性功超过阈值时，会贡献于裂纹驱动力，并通过应力状态依赖的断裂准则进行加权。该模型在Abaqus中实现，用于隐式和显式分析，利用相场方程与热传导之间的类比关系。长裂纹路径通过连续到离散裂纹的转变来解决，其中裂纹元素的删除基于相场和元素畸变的综合准则。一旦对每种材料进行校准，该模型即可应用于具有复杂裂纹路径的延性撕裂实验，以及不同尺寸和裂纹深度的紧凑拉伸试样断裂韧性模拟。模拟结果再现了测量的力-位移响应、裂纹路径和损伤起始应变。显式实现显著降低了大型三维问题的计算成本。在微观结构中，相特定的延性阈值允许在不同加载条件下研究两种相和相界之间的损伤竞争。"
+},
+"9013963bd6b6bdf1": {
+"title_zh": "激光粉末床熔融工艺的集成模拟与多准则优化以增强Ti-6Al-4V合金的机械性能",
+"tldr": "通过集成模拟和多准则优化方法，优化激光粉末床熔融参数以提升Ti-6Al-4V合金的机械性能。",
+"abstract_zh": "激光粉末床熔融（LPBF）工艺参数对Ti-6Al-4V组件的机械性能和缺陷形成有显著影响。本研究通过集成模拟、优化和实验方法，对LPBF制造的Ti-6Al-4V试样的力学行为进行了研究。使用ANSYS进行热-结构模拟，评估了覆盖激光功率、扫描速度、 hatch距离和层厚的Taguchi L27参数组合。通过灰色关联分析（GRA）和理想解相似度法（TOPSIS）对模拟的最大温度、总变形和von Mises应力进行排名。随后，将最优条件（实验20和24）进行制造并实验表征。GRA试样表现出更高的抗拉强度（1428 vs. 1284 MPa）、抗压强度（1735 vs. 1636 MPa）、抗拉屈服强度（921.49 vs. 857.40 MPa）和抗压屈服强度（945.64 vs. 887.35 MPa）。它们还表现出更高的抗拉和抗压模量、延伸率、收缩率和硬度。GRA的平均相对密度为98.28%，TOPSIS为97.09%。FESEM显示GRA试样中融合相关缺陷较少且不明显，而XRD显示两种条件下的α/α′主导衍射图谱相似。研究结果提供了所选两个参数集的比较评估。"
+},
+"271f6332c5a4ceb9": {
+"title_zh": "通过原位激光热处理辅助LPBF实现局部微结构调控以实现多孔合金的取向选择性强化",
+"tldr": "通过原位激光热处理辅助LPBF实现多孔Ti6Al4V合金的局部微结构调控，提高其取向选择性强化性能。",
+"abstract_zh": "开发了一种局部原位激光热处理（LHT）辅助LPBF策略，以空间调控多孔Ti6Al4V的微结构和力学响应。通过调节激光能量输入，实现了两种不同的材料状态。原位LHT1条件产生细化的α/α′层状尺寸分布，将粗大层状的面积加权分数从13%降低至3%，并实现了1249.3 ± 20.2 MPa的抗拉强度。相比之下，原位LHT2产生了双峰微结构，得到1056.3 ± 18.4 MPa的极限抗拉强度（UTS）和15.6 ± 0.9%的延伸率。与LHT1相关的材料状态被选择性地引入到具有指定取向的晶格杆中。处理后的垂直和45°倾斜杆表现出微硬度分别提高了12.96%和18.48%。数字图像相关技术揭示了取向依赖的应变局部化和变形行为。DCL-45°配置实现了最高105.9 ± 0.8 MPa的峰值抗压应力和18.89 ± 0.83 kJ/kg的比能量吸收，分别比未处理DCL提高了30.0%和20.6%。这些结果展示了局部原位LHT辅助LPBF在集成空间选择性材料改性与结构设计方面的潜力，以调控建筑多孔金属结构的力学性能和能量吸收能力。"
+},
+"13d0503528a3e086": {
+"title_zh": "一种基于相态的工艺解析热-机械有限元框架用于激光粉末床熔融",
+"tldr": "提出一种基于相态的热-机械有限元框架，用于解析激光粉末床熔融过程中的工艺相关条件。",
+"abstract_zh": "激光粉末床熔融（LPBF或PBF-LB/M）可以制造复杂金属部件，但在需要解析局部热历史、重复相变、演化几何和真实扫描策略的预测模拟方面仍具挑战性。本工作引入了一种热-机械耦合的有限元框架，用于在激光扫描路径级别进行工艺尺度的LPBF模拟。该公式表示粉末沉积、熔化、凝固和蒸发，并通过相演化、热应变、温度依赖材料参数和耗散来耦合热和机械场，从而计算构建过程中的温度历史、相演化、残余应力和几何发展。采用了一种相态感知的本构描述，其中粉末为弹性，熔体为热粘弹性，固体材料为热粘塑性。传热包括传导和由于对流、辐射和蒸发的表面通量，为捕捉局部热历史、相变和应力演化的相互作用提供了热力学能量一致的基础。为了避免依赖预定义的最终几何，虚拟轨迹直接由工艺描述生成，包括GCode定义的扫描路径。该框架应用于从单个熔化轨迹到具有移动激光热源和各种真实扫描模式的多层模拟的问题，展示了其在工艺相关条件下的适用性。计算的轨迹宽度与相关实验数据进行比较。不同扫描策略的残余应力与另一种材料的数值参考模型进行比较。当前模型再现了趋势，但全面的实验验证仍需进一步工作。该有限元框架的预编译可执行文件，以及有意义的例子，可在GitHub上获取：https://github.com/jjcremmers/dawn。"
+},
+"4ac29c03f0ad336b": {
+"title_zh": "基于Johnson–Cook本构与损伤模型的贝叶斯校准框架用于直接时效合金718的正交切削",
+"tldr": "通过正交切削实验和贝叶斯校准框架，优化Johnson–Cook本构与损伤模型参数以提高模拟精度。",
+"abstract_zh": "可靠的切削模拟需要能够代表切削过程中芯片形成所经历的严重热机械条件的本构和损伤模型参数。传统材料测试无法完全再现这些条件，而直接使用有限元模拟进行逆向校准计算成本较高。本工作开发了一个基于代理模型的贝叶斯框架，用于从正交切削实验中校准直接时效合金718（DA718）的Johnson–Cook本构和损伤参数。评估了一个耦合欧拉-拉格朗日有限元模型，通过空间填充参数设计进行模拟。训练了高斯过程代理模型，以近似模拟的切削力、切削法向力和芯片厚度响应作为不确定Johnson–Cook参数的函数。分组交叉验证得到了切削力的预测系数Q2为0.9944，切削法向力为0.8658，平均芯片厚度为0.9261。随后，使用15种切削条件的测量数据进行贝叶斯校准，结合未变形芯片厚度h=10,20,50,80,100μm和切削速度vc=200,300,400m/min。研究了两种似然公式：密集公式和显式区分芯片形成区域的障碍公式。在校准条件下，直接FE评估得到密集公式下的切削力和切削法向力平均绝对百分比误差分别为33.0%和11.9%，而障碍公式分别为35.4%和11.3%。障碍公式缩小了多个本构参数的后验分布，而损伤参数仍较弱约束，最小芯片厚度被显著高估。该框架实现了计算可行、不确定性感知的校准，同时暴露了参数可识别性的局限性。"
+},
+"14ee87a03b14211b": {
+"title_zh": "使用多种失效准则预测双相钢的成形极限",
+"tldr": "通过Nakazima试验模拟和实验数据对比，研究双相钢DP600的成形极限，分析不同失效准则的影响。",
+"abstract_zh": "先进高强度钢如DP600因其强度与成形性之间的良好平衡，广泛应用于汽车工业。然而，准确预测其成形极限仍然具有挑战性，特别是在实验测试成本高昂且数值模拟高度依赖材料建模、接触条件和失效准则的情况下。在此背景下，成形试验的数值模拟，如Nakazima试验，成为支持工艺设计和减少开发时间的重要工具，前提是其预测结果能够可靠地与实验结果相关联。本研究通过Abaqus/Explicit对DP600钢的Nakazima试验进行了数值模拟，与实验数据进行比较。评估了两种失效准则：基于等效塑性应变和应力三轴度的延性损伤准则，以及由实验定义的成形极限曲线（FLC）驱动的成形极限图（FLD）准则。使用四分之一对称性模拟不同宽度的Nakazima试样以降低计算成本。材料行为通过Hollomon定律、Hill各向异性系数、摩擦条件和元素删除法进行描述。两种准则均再现了主要的实验趋势，但在预测成形极限，特别是小应变时存在差异。数值应变分布和厚度分布与实验观察结果表现出良好一致性，较窄的试样在冲头极处表现出更高的减薄现象。此外，提出了一种基于颈缩的FLC，其比基于断裂的曲线减少了17%，以实现比较性的数值分析。结果突显了在数值模拟中识别颈缩起始的挑战，并表明需要进一步改进接触建模、失效准则和网格细化以提高薄板金属成形模拟的预测精度。"
+},
+"5ea6abd2d52c400a": {
+"title_zh": "通过激光粉末床熔融制造的Ti-6Al-4V粉末合金样品的结构完整性分析",
+"tldr": "通过Taguchi L16设计评估激光粉末床熔融参数对Ti-6Al-4V合金结构完整性的影响。",
+"abstract_zh": "使用Taguchi L16设计通过激光粉末床熔融（L-PBF）制造Ti-6Al-4V试样，以评估激光功率（130–190 W）、扫描速度（600–1200 mm/s）和hatch距离（65–80 μm）的影响。体积能量密度（VED）范围为33.85至98.96 J/mm³。评估了相对密度、孔隙率、微结构和拉伸性能。通过阿基米德方法测量的相对密度范围为96.75%至99.51%，包括一个可能不一致的测量值。微结构表征显示主要为六方最密堆积（HCP）微结构，球形孔隙，不规则空洞，以及部分未熔粉末颗粒的特征。探索性方差分析表明，激光功率占相对密度变化的53.20%，而扫描速度占表观孔隙面积分数变化的82.88%。最高的平均极限抗拉强度（UTS）为1530.63 ± 208.44 MPa（190 W，1000 mm/s，70 μm hatch距离）。体积能量密度和相对密度均未表现出与UTS的显著线性相关性。这些发现强调了在评估L-PBF制造的Ti-6Al-4V合金的机械性能时，考虑单个工艺参数和互补的缺陷表征方法的重要性。"
 }
 }
