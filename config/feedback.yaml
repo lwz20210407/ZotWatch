@@ -1,3 +1,7 @@
 # Explicit user feedback only. CLI: python -m src.cli feedback --doi 10.x/y --rating transferable --facets inverse
 # Ratings: direct, transferable, mechanism, irrelevant, read.
-entries: []
+entries:
+  # #74 stored the exposure paper's DOI. Its displayed Chinese title described
+  # this separate laminate paper, also explicitly rejected by the owner.
+  - doi: "10.3390/met0004765944"
+    rating: irrelevant

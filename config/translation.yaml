@@ -1,16 +1,12 @@
-# Chinese titles shown under the English paper title.
-#
-# Best-effort: a failed or disabled translation simply leaves the English title,
-# it never breaks the digest. Results are cached in data/title-translations.json
-# keyed by a hash of the source title, so a paper only ever costs one call.
+# Chinese titles, reading notes and abstracts. Cache: data/zh-cache.json.
 enabled: true
 base_url: https://api.siliconflow.cn/v1
 model_name: Qwen/Qwen3-8B
 # Reuses the embedding key; set a different variable here to separate them.
 api_key_env: EMBEDDING_API_KEY
-# Each item returns a full translated abstract, so keep batches small.
-batch_size: 8
+# Isolate papers: a missing result cannot shift translations onto adjacent DOIs.
+batch_size: 1
 timeout_seconds: 180
-# Batches sent at once (2026-10-05: serial batches cost 5 of the weekly run's ~30 minutes).
+# Requests sent at once.
 # Set to 1 if the provider starts rate-limiting.
 concurrency: 3

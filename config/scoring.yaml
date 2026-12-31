@@ -339,6 +339,67 @@ research_priorities:
       - ["dislocation slip", "位错滑移"]
       - ["cryogenic hardening", "cryogenic deformation", "cryogenic strengthening",
          "低温硬化", "低温强化"]
+  # #71–#77: demote the subject of the title, not a material, load or solver.
+  # In particular, distinguish a simulation of the build from testing the part.
+  - name: "增材制造工艺优化与过程模拟"
+    multiplier: 0.55
+    match_fields: title
+    unless_title_terms: &mechanics_1231
+      ["constitutive", "plasticity", "flow stress", "strain hardening", "yield criterion",
+       "ductile fracture", "fracture model", "fracture criterion", "failure model",
+       "damage evolution", "damage model", "damage regularization", "post-necking",
+       "stress triaxiality", "stress state dependent", "Lode", "strain rate",
+       "inverse identification", "inverse calibration", "parameter identification",
+       "parameter calibration", "Johnson-Cook", "GISSMO", "FEMU", "LS-OPT",
+       "本构", "塑性模型", "延性断裂", "损伤演化", "应变率", "参数反演", "参数标定"]
+    required_groups:
+      - ["LPBF", "激光粉末床熔融"]
+      - ["optimization of LPBF process", "optimisation of LPBF process", "LPBF process optimization",
+         "LPBF process optimisation", "process-resolved thermo-mechanical", "成形过程热力耦合", "成形工艺优化"]
+  - name: "增材组织调控与定向强化"
+    multiplier: 0.55
+    match_fields: title
+    unless_title_terms: *mechanics_1231
+    required_groups:
+      - ["LPBF", "激光粉末床熔融"]
+      - ["microstructure tailoring", "microstructural tailoring", "组织调控"]
+      - ["orientation-selective strengthening", "in-situ laser heat treatment", "定向强化"]
+  - name: "低温暴露方式与服役性能"
+    multiplier: 0.55
+    match_fields: title
+    unless_title_terms: *mechanics_1231
+    required_groups:
+      - ["low-temperature exposure", "cryogenic exposure", "低温暴露"]
+      - ["exposure configuration", "exposure conditions", "暴露方式", "暴露条件"]
+  - name: "层板退火与组织梯度"
+    multiplier: 0.55
+    match_fields: title
+    unless_title_terms: *mechanics_1231
+    required_groups:
+      - ["annealing", "退火"]
+      - ["microstructural gradient", "microstructure gradient", "组织梯度"]
+      - ["roll bonded", "roll bonding", "轧制复合"]
+  - name: "共晶高熵合金综合综述"
+    multiplier: 0.55
+    match_fields: title
+    unless_title_terms: *mechanics_1231
+    required_groups:
+      - ["eutectic high entropy alloy", "共晶高熵合金"]
+      - ["past decade", "future perspectives", "progress and challenges", "研究进展"]
+  - name: "低温小变形滑移机制"
+    multiplier: 0.55
+    match_fields: title
+    unless_title_terms: *mechanics_1231
+    required_groups:
+      - ["plastic accommodation", "塑性协调"]
+      - ["cryogenic small deformation", "低温小变形"]
+  - name: "内氢压驱动的气泡生长"
+    multiplier: 0.55
+    match_fields: title
+    unless_title_terms: *mechanics_1231
+    required_groups:
+      - ["bubble growth", "gas bubble expansion", "气泡生长"]
+      - ["internal hydrogen pressure", "内氢压", "内部氢压"]
   # #36: a component-level load-capacity check can mention fracture in the
   # abstract without studying the material's fracture response or failure model.
   - name: "构件承载能力评估"

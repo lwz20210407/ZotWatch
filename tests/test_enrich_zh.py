@@ -18,7 +18,7 @@ from unittest.mock import patch
 
 import requests
 
-from src.enrich_zh import ChineseEnricher
+from src.enrich_zh import ChineseEnricher, _key
 from src.settings import TranslationConfig
 
 
@@ -28,8 +28,13 @@ def work(i: int):
 
 def reply(indices):
     """A well-formed model reply covering exactly the given slots."""
-    return [{"i": i, "title_zh": f"标题{i}", "tldr": f"结论{i}", "abstract_zh": f"摘要{i}"}
+    return [{"i": i, "source_title": f"Paper {i}", "title_zh": f"标题{i}", "tldr": f"结论{i}", "abstract_zh": f"摘要{i}"}
             for i in indices]
+
+
+def valid_batch(batch):
+    return [dict(reply([int(row["title"].split()[-1])])[0], i=i)
+            for i, row in enumerate(batch)]
 
 
 class EnrichmentTests(unittest.TestCase):
@@ -50,7 +55,7 @@ class EnrichmentTests(unittest.TestCase):
 
         def slow_post(batch, attempts=3):
             time.sleep(0.4)
-            return reply(range(len(batch)))
+            return valid_batch(batch)
         works = [work(i) for i in range(24)]
         with patch.object(enricher, "_post", side_effect=slow_post):
             started = time.monotonic()
@@ -79,7 +84,7 @@ class EnrichmentTests(unittest.TestCase):
             sizes.append(len(batch))
             if len(batch) > 4:
                 raise requests.Timeout("read timed out")
-            return reply(range(len(batch)))
+            return valid_batch(batch)
 
         with patch.object(ChineseEnricher, "_post", side_effect=post, autospec=False):
             enricher.enrich(works)
@@ -114,13 +119,57 @@ class EnrichmentTests(unittest.TestCase):
                 raise requests.Timeout("read timed out")
             if batch[0]["title"] == "Paper 0":
                 raise requests.Timeout("read timed out")
-            return reply([0])
+            return valid_batch(batch)
 
         with patch.object(ChineseEnricher, "_post", side_effect=post, autospec=False):
             ChineseEnricher(self.config, self.cache).enrich(works)
 
         self.assertNotIn("title_zh", works[0].extra)
-        self.assertEqual(works[1].extra["title_zh"], "标题0")
+        self.assertEqual(works[1].extra["title_zh"], "标题1")
+
+    def test_missing_middle_reindexed_rows_retry_only_unverified_papers(self):
+        calls = []
+        def post(batch, attempts=3):
+            calls.append([row["title"] for row in batch])
+            if len(batch) == 1:
+                return valid_batch(batch)
+            # Week 53: paper 2 omitted, then three through seven slid left.
+            shifted = valid_batch(batch[:2] + batch[3:])
+            return list(reversed(shifted))
+        works = [work(i) for i in range(8)]
+        with patch.object(ChineseEnricher, "_post", side_effect=post):
+            ChineseEnricher(self.config, self.cache).enrich(works)
+        self.assertEqual(calls[1:], [[f"Paper {i}"] for i in range(2, 8)])
+        self.assertEqual([w.extra["title_zh"] for w in works], [f"标题{i}" for i in range(8)])
+
+    def test_malformed_identity_or_english_echo_never_poison_cache(self):
+        row = reply([0])[0]
+        for rows in ([row, row], [None], [dict(row, i=True)], [dict(row, i="0")],
+                     [dict(row, i=-1)], [dict(row, i=1)], [dict(row, i=None)],
+                     [dict(row, source_title="Paper 1")], [dict(row, abstract_zh="Abstract 0")],
+                     [dict(row, tldr="")], [{k:v for k,v in row.items() if k != "i"}]):
+            with self.subTest(rows=rows), patch.object(ChineseEnricher, "_post", return_value=rows):
+                paper = work(0)
+                client = ChineseEnricher(self.config, self.cache)
+                client.enrich([paper])
+                self.assertEqual(paper.extra, {})
+                self.assertFalse(client.cache)
+
+    def test_repair_bad_cached_abstract_and_allow_title_only_source(self):
+        client = ChineseEnricher(self.config, self.cache)
+        paper = work(0)
+        key = _key(paper.title, paper.abstract, self.config.model_name)
+        client.cache[key] = dict(reply([1])[0], abstract_zh=paper.abstract)
+        with patch.object(client, "_post", return_value=reply([0])) as post:
+            client.enrich([paper])
+            post.assert_called_once()
+        self.assertEqual(paper.extra["abstract_zh"], "摘要0")
+        other = work(1)
+        other.abstract = None
+        with patch.object(client, "_post", return_value=[dict(reply([1])[0], i=0, abstract_zh="")]):
+            client.enrich([other])
+        self.assertEqual(other.extra["title_zh"], "标题1")
+        self.assertNotIn("abstract_zh", other.extra)
 
     def test_a_short_reply_costs_only_the_rows_it_dropped(self):
         """The model echoes an index per row; match on it rather than on position."""

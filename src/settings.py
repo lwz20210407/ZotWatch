@@ -200,7 +200,7 @@ class TranslationConfig(BaseModel):
     base_url: str = "https://api.siliconflow.cn/v1"
     model_name: str = "Qwen/Qwen3-8B"
     api_key_env: str = "EMBEDDING_API_KEY"
-    batch_size: int = Field(20, ge=1, le=60)
+    batch_size: int = Field(1, ge=1, le=60)
     timeout_seconds: float = Field(90.0, gt=0)
     # Batches translated at once. 1 restores the old serial behaviour, e.g. if the
     # provider starts returning 429.

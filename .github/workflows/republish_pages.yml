@@ -1,0 +1,53 @@
+name: Republish corrected reports (Pages only)
+
+on: workflow_dispatch
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Share the publication lock with the weekly run, not its mail or history steps.
+concurrency:
+  group: zotwatch-delivery
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Assemble the archive from committed public files
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          mkdir public
+          cp reports/feed.xml reports/report-????????.html public/
+          latest=$(ls -1 public/report-????????.html | sort | tail -n 1)
+          cp "$latest" public/index.html
+          echo "Publishing $latest and archive"
+          {
+            echo '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">'
+            echo '<meta name="viewport" content="width=device-width,initial-scale=1">'
+            echo '<title>ZotWatch 历史推送</title></head><body><h1>ZotWatch 历史推送</h1><ul>'
+            for file in $(ls -1 public/report-????????.html | sort -r); do
+              n=$(basename "$file")
+              [[ "$n" =~ ^report-[0-9]{8}\.html$ ]]
+              echo "<li><a href=\"$n\">${n%.html}</a></li>"
+            done
+            echo '</ul><p><a href="feed.xml">RSS</a></p></body></html>'
+          } > public/archive.html
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+      - uses: actions/deploy-pages@v4
+        id: deploy

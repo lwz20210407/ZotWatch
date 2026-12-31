@@ -18,6 +18,7 @@ import logging
 import os
 import re
 import threading
+from collections import Counter
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Dict, List, Optional, Sequence
@@ -42,15 +43,16 @@ SYSTEM_PROMPT = """你是材料与冲击动力学方向的科研助手。对每�
 200-600 m/s）。
 
 严格输出 JSON 对象：
-{"items": [{"i": 序号, "title_zh": "...", "tldr": "...", "abstract_zh": "..."}, ...]}
-items 顺序与输入一致、长度一致，不要输出任何其他文字。"""
+{"items": [{"i": 0, "source_title": "...", "title_zh": "...", "tldr": "...", "abstract_zh": "..."}]}
+逐条原样复制输入的整数 i 和英文 title（写入 source_title），不得重新编号。
+items 顺序与输入一致、长度一致。abstract_zh 不能照抄英文原文。"""
 
 CJK = re.compile(r"[㐀-鿿]")
 
 
 # Bump when the prompt or the model changes: a cached translation produced by a
 # different prompt is not the translation this code would produce now.
-PROMPT_VERSION = 2
+PROMPT_VERSION = 3
 
 # Long enough that no real abstract is cut. Crossref and OpenAlex abstracts top out
 # around 4k characters; this leaves headroom and still bounds the request.
@@ -97,6 +99,25 @@ def _parse(content: str) -> List[dict]:
         if isinstance(rows, list) and rows:
             return rows
     raise ValueError("no JSON payload in reply")
+
+
+def _valid_translation(row, abstract) -> bool:
+    """Reject partial records, including an English abstract in a Chinese field."""
+    if not isinstance(row, dict):
+        return False
+    for field in ("title_zh", "tldr", "abstract_zh"):
+        text = row.get(field, "")
+        if not isinstance(text, str):
+            return False
+        if field == "abstract_zh" and not (abstract or "").strip():
+            if text.strip():
+                return False
+            continue
+        if not CJK.search(text):
+            return False
+        if field == "abstract_zh" and len(CJK.findall(text)) * 10 < len(text.strip()):
+            return False
+    return True
 
 
 class ChineseEnricher:
@@ -187,6 +208,10 @@ class ChineseEnricher:
         repeating an oversized request -- and only a single paper, where a timeout
         really can be transient, gets the full retry budget.
         """
+        # A title cannot disambiguate two versions with different abstracts.
+        # Never send such versions together in an opt-in multi-paper request.
+        if len(chunk) > 1 and len({item["title"] for item in chunk}) < len(chunk):
+            return sum(self._enrich_chunk([item]) for item in chunk)
         try:
             rows = self._post(chunk, attempts=3 if len(chunk) == 1 else 1)
         except Exception as exc:  # best effort; never break the digest
@@ -199,30 +224,37 @@ class ChineseEnricher:
                            len(chunk), exc.__class__.__name__)
             return self._enrich_chunk(chunk[:half]) + self._enrich_chunk(chunk[half:])
 
-        # Match on the index the model echoes back rather than on position, so a
-        # batch that returns fewer rows costs only the rows it dropped.
+        # Never guess identity from array position. With batching explicitly enabled,
+        # even consecutive indices can be wrong after a model omits a middle paper.
+        by_slot = {}
+        titles = Counter(out["source_title"] for out in rows
+                         if isinstance(out, dict) and isinstance(out.get("source_title"), str))
+        for out in rows:
+            slot = out.get("i") if isinstance(out, dict) else None
+            if type(slot) is not int or not 0 <= slot < len(chunk):
+                continue
+            by_slot[slot] = out if slot not in by_slot else None
+
         done = 0
-        for index, out in enumerate(rows):
-            try:
-                slot = int(out.get("i", index))
-            except (TypeError, ValueError):
-                slot = index
-            if not 0 <= slot < len(chunk):
+        for slot, source in enumerate(chunk):
+            out = by_slot.get(slot)
+            # A single-paper request has no alternative source. For a multi-paper
+            # reply require independent title evidence as well as a unique index.
+            if len(chunk) == 1:
+                verified = (len(rows) == 1 and out is not None
+                            and out.get("source_title", source["title"]) == source["title"])
+            else:
+                verified = (out is not None and out.get("source_title") == source["title"]
+                            and titles[source["title"]] == 1)
+            if not verified or not _valid_translation(out, source["abstract"]):
+                logger.warning("Unverified Chinese result at slot %d/%d; not caching",
+                               slot, len(chunk))
+                if len(chunk) > 1:
+                    done += self._enrich_chunk([source])
                 continue
-            row = {
-                "title_zh": str(out.get("title_zh") or "").strip(),
-                "tldr": str(out.get("tldr") or "").strip(),
-                "abstract_zh": str(out.get("abstract_zh") or "").strip(),
+            self.cache[source["key"]] = {
+                field: out.get(field, "").strip() for field in ("title_zh", "tldr", "abstract_zh")
             }
-            # An all-empty reply is a failure, not a translation. Caching it poisoned
-            # the entry permanently: the next run hit the empty cache and never retried,
-            # so the paper stayed English-only forever. Leave it uncached and it is
-            # attempted again the next time the paper comes round.
-            if not any(row.values()):
-                logger.warning("Empty translation for %r; not caching, will retry",
-                               (chunk[slot].get("title") or "")[:60])
-                continue
-            self.cache[chunk[slot]["key"]] = row
             self._dirty = True
             done += 1
         if done < len(chunk):
@@ -235,7 +267,7 @@ class ChineseEnricher:
         seen: set = set()
         for work in works:
             key = _key(work.title, work.abstract, self.config.model_name)
-            if key in self.cache or key in seen:
+            if key in seen or _valid_translation(self.cache.get(key), work.abstract):
                 continue
             seen.add(key)
             pending.append({"key": key, "title": work.title, "abstract": work.abstract})
@@ -263,16 +295,13 @@ class ChineseEnricher:
             self.save()
 
         for work in works:
-            row = self.cache.get(_key(work.title, work.abstract, self.config.model_name)) or {}
-            title_zh = row.get("title_zh") or ""
-            # Guard against the model echoing the English title back.
-            if title_zh and CJK.search(title_zh):
-                work.extra["title_zh"] = title_zh
-            if row.get("tldr"):
-                work.extra["tldr_zh"] = row["tldr"]
-            abstract_zh = row.get("abstract_zh") or ""
-            if abstract_zh and CJK.search(abstract_zh):
-                work.extra["abstract_zh"] = abstract_zh
+            row = self.cache.get(_key(work.title, work.abstract, self.config.model_name))
+            if not _valid_translation(row, work.abstract):
+                continue
+            work.extra["title_zh"] = row["title_zh"]
+            work.extra["tldr_zh"] = row["tldr"]
+            if row.get("abstract_zh"):
+                work.extra["abstract_zh"] = row["abstract_zh"]
 
     def save(self) -> None:
         if not self._dirty:
